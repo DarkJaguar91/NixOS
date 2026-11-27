@@ -6,9 +6,16 @@
 { inputs, ... }:
 {
   flake.modules.nixos.desktop =
-    { pkgs, ... }:
+    { pkgs, lib, ... }:
     {
       imports = [ inputs.noctalia.nixosModules.default ];
+
+      # Upstream adds Before=graphical-session.target for non-default targets,
+      # but umbriel-session.target is ordered *after* graphical-session.target
+      # (implicit from its BindsTo/Wants), so that forms an ordering cycle and
+      # systemd drops noctalia.service at login. After=umbriel-session.target
+      # is all the ordering it needs.
+      systemd.user.services.noctalia.before = lib.mkForce [ ];
 
       programs.noctalia = {
         enable = true;
