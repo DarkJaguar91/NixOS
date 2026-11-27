@@ -24,6 +24,7 @@ in
           backlight
           touchscreen-outputs
           xr-glasses
+          easyeffects
         ])
         ++ [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
