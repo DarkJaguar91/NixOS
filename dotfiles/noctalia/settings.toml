@@ -1,4 +1,4 @@
-config_version = 16
+config_version = 20
 
 [audio]
 enable_overdrive = true
@@ -481,7 +481,7 @@ wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "kcolorscheme", "kitty", "niri", "qt", "umbriel" ]
-    community_ids = [ "claude-code", "opencode", "discord", "neovim", "steam", "bat", "fzf", "yazi" ]
+    community_ids = [ "claude-code", "discord", "neovim", "steam", "bat", "fzf", "yazi" ]
 
 [wallpaper]
 directory = "/home/brandon/Pictures/Wallpapers"
@@ -490,19 +490,19 @@ directory = "/home/brandon/Pictures/Wallpapers"
     enabled = true
 
     [wallpaper.default]
-    path = "/home/brandon/Pictures/Wallpapers/Lofi-Cafe1.png"
+    path = "/home/brandon/Pictures/Wallpapers/Classroom.png"
 
     [wallpaper.last]
-    path = "/home/brandon/Pictures/Wallpapers/Lofi-Cafe1.png"
+    path = "/home/brandon/.cache/noctalia/mpvpaper/_home_brandon_Videos_Wallpapers_red_eyes_anime_girl_4k_wallsflow_com_mp4.jpg"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/brandon/Pictures/Wallpapers/Lofi-Cafe1.png"
+    path = "/home/brandon/Pictures/Wallpapers/IT_guy.png"
 
     [wallpaper.monitors.DP-2]
     path = "/home/brandon/Pictures/Wallpapers/Arch-chan_to.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/brandon/Pictures/Wallpapers/Lofi-Cafe1.png"
+    path = "/home/brandon/.cache/noctalia/mpvpaper/_home_brandon_Videos_Wallpapers_red_eyes_anime_girl_4k_wallsflow_com_mp4.jpg"
 
     [wallpaper.monitors.xr]
     path = "/home/brandon/Pictures/Wallpapers/Arch-chan_to.png"
