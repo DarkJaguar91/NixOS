@@ -19,7 +19,7 @@ modules/
   hosts/                   one file per machine: hardware facts + aggregate imports
   nixos/
     base/                  every host: nix/nh, boot, network, user, fish+tide,
-                           git, neovim (LazyVim), claude-code + opencode,
+                           git, neovim (LazyVim), claude-code,
                            dots helper
     desktop/               umbriel (flake), noctalia + noctalia-greeter
                            (flakes), pipewire, bluetooth, USB automount, fonts,

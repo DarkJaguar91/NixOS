@@ -6,7 +6,6 @@
     {
       environment.systemPackages = [
         pkgs.claude-code
-        pkgs.opencode
       ];
     };
 }
