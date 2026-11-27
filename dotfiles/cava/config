@@ -1,0 +1,46 @@
+# Tuned for music. Colours come from noctalia's theme template, which writes
+# ~/.config/cava/themes/noctalia (not tracked here).
+
+[general]
+# pick up edits to this file without restarting
+live-config = 1
+# kitty keeps up fine; makes the motion visibly smoother
+framerate = 120
+autosens = 1
+bars = 0
+# one-cell bars with no gap: many narrow bands that read as a smooth
+# spectrum silhouette rather than chunky blocks
+bar_width = 1
+bar_spacing = 0
+center_align = 1
+# 40 Hz catches kick drums and bass lines; past ~16 kHz music is mostly
+# empty and those bars would just sit flat
+lower_cutoff_freq = 40
+higher_cutoff_freq = 16000
+# stop the FFT after 30s of silence
+sleep_timer = 30
+
+[input]
+method = pipewire
+source = auto
+
+[output]
+method = noncurses
+# bars grow up and down from a centre line (noncurses only)
+orientation = horizontal
+horizontal_stereo = 1
+# mirrored around the centre, bass in the middle
+channels = stereo
+# kitty supports synchronized output; stops tearing at high framerates
+synchronized_sync = 1
+
+[color]
+theme = "noctalia"
+
+[smoothing]
+# monstercat: each bar falls off into its neighbours, which reads as
+# musical shapes instead of jagged noise
+monstercat = 1
+waves = 0
+# a touch more smoothing than default to keep thin bars from flickering
+noise_reduction = 80
