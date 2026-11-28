@@ -2,7 +2,7 @@
 { config, ... }:
 {
   flake.modules.nixos."hosts/DarkJaguar" =
-    { modulesPath, ... }:
+    { lib, modulesPath, ... }:
     {
       imports =
         (with config.flake.modules.nixos; [
@@ -20,6 +20,10 @@
 
       # Ryzen 9 9900X: 12C/24T desktop with fast storage; use all 12 cores.
       local.build.maxJobs = 12;
+
+      # A desktop never moves: pin the zone instead of asking geoclue.
+      services.automatic-timezoned.enable = lib.mkForce false;
+      time.timeZone = "America/Vancouver";
 
       boot.initrd.availableKernelModules = [
         "nvme"
