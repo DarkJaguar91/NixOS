@@ -3,12 +3,19 @@
 # default local.build.maxJobs=8 — right for this low-power mobile part; the 2
 # performance cores do the real work, so don't raise it just because nproc=12.
 { config, ... }:
+let
+  inherit (config.flake.modules) nixos;
+in
 {
   flake.modules.nixos."hosts/DJServer" =
-    { modulesPath, ... }:
+    {
+      config,
+      modulesPath,
+      ...
+    }:
     {
       imports =
-        (with config.flake.modules.nixos; [
+        (with nixos; [
           base
           nvidia
           netbird # mesh access alongside the PiKVM routing peer
@@ -120,7 +127,51 @@
         };
       };
 
-      services.openssh.enable = true;
+      services.openssh = {
+        enable = true;
+        openFirewall = false; # 22 is LAN + netbird only, see below
+      };
+
+      # Server ports are reachable only from the LAN (bond0 above) and the
+      # netbird mesh. The services in the server aggregate keep
+      # openFirewall = false; their ports are listed here instead.
+      # Still open on every interface: 80/443 (caddy.nix, public vhosts) and
+      # netbird's own WireGuard UDP port (services.netbird openFirewall).
+      networking.firewall.interfaces =
+        let
+          tcp = config.services.openssh.ports ++ [
+            2283 # immich
+            3005 # plex companion
+            5055 # seerr
+            6767 # bazarr
+            7878 # radarr
+            8080 # sabnzbd
+            8082 # homepage
+            8096 # jellyfin http
+            8324 # plex roku
+            8920 # jellyfin https
+            8989 # sonarr
+            9696 # prowlarr
+            32400 # plex
+            32469 # plex dlna
+          ];
+        in
+        {
+          bond0 = {
+            allowedTCPPorts = tcp;
+            # discovery broadcast/multicast only makes sense on the LAN
+            allowedUDPPorts = [
+              1900 # ssdp (plex + jellyfin dlna)
+              5353 # mdns (plex)
+              7359 # jellyfin client discovery
+              32410 # plex gdm
+              32412
+              32413
+              32414
+            ];
+          };
+          ${config.services.netbird.clients.default.interface}.allowedTCPPorts = tcp;
+        };
 
       # headless box with no geoclue-usable radios; base leaves the timezone
       # to automatic-timezoned only on desktop hosts

@@ -10,7 +10,7 @@
         services.immich = {
           enable = true;
           host = "0.0.0.0";
-          openFirewall = true; # 2283
+          openFirewall = false; # 2283, opened on LAN + netbird only (hosts/dj-server.nix)
           mediaLocation = "/media/photos";
           # null lifts the systemd device sandbox so ffmpeg can reach the
           # /dev/nvidia* nodes (select NVENC under Admin > Video Transcoding)

@@ -5,7 +5,7 @@
     # fine on the root disk (custom dirs fight the sandbox, see prowlarr)
     services.seerr = {
       enable = true;
-      openFirewall = true; # 5055
+      openFirewall = false; # 5055, opened on LAN + netbird only (hosts/dj-server.nix)
     };
   };
 }

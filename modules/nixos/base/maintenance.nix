@@ -4,6 +4,7 @@
     {
       hardware.enableRedistributableFirmware = true;
 
+      services.fwupd.enable = true; # LVFS firmware updates
       services.fstrim.enable = true;
       services.smartd = {
         enable = true;

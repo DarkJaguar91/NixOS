@@ -20,18 +20,19 @@ modules/
   nixos/
     base/                  every host: nix/nh, boot, network, user, fish+tide,
                            git, neovim (LazyVim), claude-code,
-                           dots helper
+                           maintenance (fwupd, smartd, fstrim), dots helper
     desktop/               umbriel (flake), noctalia + noctalia-greeter
                            (flakes), pipewire, bluetooth, USB automount, fonts,
                            kitty, firefox/discord/spotify, network timezone
     gaming/                latest kernel, Steam stack, Jovian SteamOS session
-                           (boots into Gaming Mode) + Decky Loader, xpadneo
+                           (a greeter session, no autostart) + Decky Loader, xpadneo
     hardware/              amd, amdgpu-gamemode-perf, nvidia, backlight, ASUS
-                           Z13 quirks (copilot key, touchpad kernel patch)
+                           Z13 quirks (copilot key, touchscreen outputs), XR glasses
     server/                DJServer: servarr stack, recyclarr, seerr, jellyfin +
                            plex, immich, caddy, homepage, auto-upgrade
     printing/              3D printing: FreeCAD, OpenSCAD, OrcaSlicer
-    laptop.nix             auto-cpufreq, fwupd
+    laptop.nix             power: auto-cpufreq unless hhd owns it (it does
+                           on the Z13), upower critical action
     netbird.nix            mesh VPN client (laptop + server)
 ```
 

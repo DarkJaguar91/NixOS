@@ -4,7 +4,7 @@
     { pkgs, lib, ... }:
     let
       toggle-screenrecord = pkgs.writeShellScriptBin "toggle-screenrecord" ''
-        PIDFILE="/tmp/umbriel-screenrecord.pid"
+        PIDFILE="''${XDG_RUNTIME_DIR:-/tmp}/umbriel-screenrecord.pid"
         MODE="''${1:-fullscreen}"
         VIDEOS_DIR="$HOME/Videos/Recordings"
         mkdir -p "$VIDEOS_DIR"

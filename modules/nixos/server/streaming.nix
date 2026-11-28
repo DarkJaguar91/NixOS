@@ -3,13 +3,12 @@
   flake.modules.nixos.server =
     { config, lib, ... }:
     {
-      users.groups.media = { };
       hardware.graphics.enable = true; # VAAPI transcoding
 
       services.plex = {
         enable = true;
         group = "media";
-        openFirewall = true; # 32400
+        openFirewall = false; # 32400, opened on LAN + netbird only (hosts/dj-server.nix)
         dataDir = "/fast/appdata/plex";
         # accelerationDevices defaults to "*"; NVENC just needs the driver
         # plus Plex Pass (enable HW transcoding in Plex settings)
@@ -18,7 +17,7 @@
       services.jellyfin = {
         enable = true;
         group = "media";
-        openFirewall = true; # 8096
+        openFirewall = false; # 8096, opened on LAN + netbird only (hosts/dj-server.nix)
         dataDir = "/fast/appdata/jellyfin";
       };
 

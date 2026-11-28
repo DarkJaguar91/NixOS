@@ -98,7 +98,7 @@
     {
       services.homepage-dashboard = {
         enable = true;
-        openFirewall = true; # 8082
+        openFirewall = false; # 8082, opened on LAN + netbird only (hosts/dj-server.nix)
         # disables host-header validation, which buys nothing on a service
         # that's only reachable over LAN/Netbird
         allowedHosts = "*";

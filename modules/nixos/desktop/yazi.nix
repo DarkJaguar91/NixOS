@@ -54,12 +54,6 @@
         save_mode=last
       '';
 
-      # Firefox only goes through the portal for file dialogs when asked to
-      programs.firefox = {
-        enable = true;
-        preferences."widget.use-xdg-desktop-portal.file-picker" = 1;
-      };
-
       # GTK apps (loupe, ...) otherwise open their own dialog outside a sandbox
       environment.sessionVariables.GDK_DEBUG = "portals";
     };

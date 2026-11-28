@@ -7,14 +7,14 @@
       sonarr = {
         enable = true;
         group = "media";
-        openFirewall = true; # 8989
+        openFirewall = false; # 8989, opened on LAN + netbird only (hosts/dj-server.nix)
         dataDir = "/fast/appdata/sonarr";
       };
 
       radarr = {
         enable = true;
         group = "media";
-        openFirewall = true; # 7878
+        openFirewall = false; # 7878, opened on LAN + netbird only (hosts/dj-server.nix)
         dataDir = "/fast/appdata/radarr";
       };
 
@@ -24,20 +24,20 @@
       # tiny (indexer defs) — keep it on the root disk.
       prowlarr = {
         enable = true;
-        openFirewall = true; # 9696
+        openFirewall = false; # 9696, opened on LAN + netbird only (hosts/dj-server.nix)
       };
 
       bazarr = {
         enable = true;
         group = "media";
-        openFirewall = true; # 6767
+        openFirewall = false; # 6767, opened on LAN + netbird only (hosts/dj-server.nix)
         dataDir = "/fast/appdata/bazarr";
       };
 
       sabnzbd = {
         enable = true;
         group = "media";
-        openFirewall = true; # 8080
+        openFirewall = false; # 8080, opened on LAN + netbird only (hosts/dj-server.nix)
         # stateDir is a name under /var/lib, not an absolute path — state
         # (config, queue metadata) stays on the root disk; downloads get
         # pointed at the media pool in the web UI

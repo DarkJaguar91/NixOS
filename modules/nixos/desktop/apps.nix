@@ -25,6 +25,13 @@
       programs.xfconf.enable = true; # thunar saves its preferences through xfconf
       services.tumbler.enable = true; # thumbnails
 
+      # Firefox only goes through the xdg portal (yazi picker, see yazi.nix)
+      # for file dialogs when asked to
+      programs.firefox = {
+        enable = true;
+        preferences."widget.use-xdg-desktop-portal.file-picker" = 1;
+      };
+
       # chromium/electron apps (discord, spotify, ...) run native wayland
       environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
