@@ -24,6 +24,10 @@ in
         ++ [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
       networking.hostName = "DJServer";
+
+      # Kiro Crew gateway on boot; dashboard stays on loopback:5476, reached
+      # over SSH (see base/kirocrew-gateway.nix).
+      local.kirocrew.gateway.enable = true;
       nixpkgs.hostPlatform = "x86_64-linux";
 
       boot.initrd.availableKernelModules = [
