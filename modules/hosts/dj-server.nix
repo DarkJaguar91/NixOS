@@ -28,6 +28,9 @@ in
       # Kiro Crew gateway on boot; dashboard stays on loopback:5476, reached
       # over SSH (see base/kirocrew-gateway.nix).
       local.kirocrew.gateway.enable = true;
+
+      # HolyArrs media manager, native (see server/holyarrs.nix).
+      local.holyarrs.enable = true;
       nixpkgs.hostPlatform = "x86_64-linux";
 
       boot.initrd.availableKernelModules = [
@@ -147,6 +150,7 @@ in
             2283 # immich
             3005 # plex companion
             5055 # seerr
+            6262 # holyarrs
             6767 # bazarr
             7878 # radarr
             8080 # sabnzbd
