@@ -78,6 +78,9 @@ in
         "fast"
         "media"
       ];
+      # Cap the ARC at 24 GiB (default is ~all RAM); it shrinks slowly under
+      # pressure, so apps like Ollama would otherwise fight it for memory.
+      boot.kernelParams = [ "zfs.zfs_arc_max=${toString (24 * 1024 * 1024 * 1024)}" ];
       services.zfs = {
         autoScrub.enable = true;
         trim.enable = true;
