@@ -56,6 +56,19 @@ stdenvNoCC.mkDerivation {
     substituteInPlace $app/resources/backend-dist/kirocrew-backend/bin/kirocrew \
       --replace-fail '#!/bin/bash' '#!${runtimeShell}'
 
+    # Remote ssh commands (token mint, diagnostics) are sh scripts, but ssh runs
+    # them through the remote login shell, which is fish here. Ship each one
+    # base64-encoded and run it with sh, so any login shell works.
+    substituteInPlace $app/resources/backend-dist/kirocrew-backend/lib/python3.12/site-packages/kiro_crew/instances/token_mint.py \
+      --replace-fail '        ssh_host,
+            remote_command,
+        ]' '        ssh_host,
+            "sh -c \"$(echo "
+            + __import__("base64").b64encode(remote_command.encode()).decode()
+            + " | base64 -d)\"",
+        ]'
+    rm -f $app/resources/backend-dist/kirocrew-backend/lib/python3.12/site-packages/kiro_crew/instances/__pycache__/token_mint.*.pyc
+
     # Start Electron directly instead of AppRun: AppRun sets APPIMAGE, which
     # turns on the self-updater and the app's own menu-entry/icon install.
     makeWrapper $app/kirocrew-desktop $out/bin/kirocrew-desktop \
