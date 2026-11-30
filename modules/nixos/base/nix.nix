@@ -1,3 +1,4 @@
+{ inputs, ... }:
 {
   flake.modules.nixos.base =
     {
@@ -30,16 +31,20 @@
         nix.package = pkgs.nixVersions.latest;
 
         nix.settings = {
-          experimental-features = [
-            "nix-command"
-            "flakes"
-          ];
+          # No flakes here (pins come from .tack); nix-command is kept for
+          # `nix build`/`nix eval`/`nix run` and nh.
+          experimental-features = [ "nix-command" ];
           auto-optimise-store = true;
           download-buffer-size = 268435456; # 256 MiB; large substitutions stall the default
 
           max-jobs = cfg.maxJobs;
           cores = 0; # each derivation may use all cores; parallelism is capped by max-jobs
         };
+
+        # nixpkgs' default NIX_PATH entry is nixpkgs=flake:nixpkgs, which
+        # needs flakes; point <nixpkgs> (nix-shell -p, update.sh shebangs) at
+        # the pinned nixpkgs this system was built from instead.
+        nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
 
         # auto-optimise-store only dedups paths as they're written; anything
         # already in the store (or un-hardlinked by GC) never gets re-linked.

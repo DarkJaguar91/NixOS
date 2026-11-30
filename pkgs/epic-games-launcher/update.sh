@@ -3,7 +3,7 @@
 # Pin ./sources.json to the build Epic's stable download link points at now.
 # The public link redirects to a versioned CDN URL; that URL is what we pin.
 # Run it, then rebuild:
-#   ./pkgs/epic-games-launcher/update.sh && sudo nixos-rebuild switch --flake .
+#   ./pkgs/epic-games-launcher/update.sh && nh os switch
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 

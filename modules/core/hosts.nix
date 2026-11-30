@@ -11,8 +11,6 @@
 {
   imports = [ inputs.flake-parts.flakeModules.modules ];
 
-  systems = [ "x86_64-linux" ];
-
   flake.nixosConfigurations = lib.pipe config.flake.modules.nixos [
     (lib.filterAttrs (name: _: lib.hasPrefix "hosts/" name))
     (lib.mapAttrs' (
