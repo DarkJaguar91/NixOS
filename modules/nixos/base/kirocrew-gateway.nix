@@ -36,8 +36,8 @@ in
 
         package = lib.mkOption {
           type = lib.types.package;
-          default = pkgs.callPackage ../../../pkgs/kirocrew/package.nix { };
-          defaultText = lib.literalExpression "pkgs.callPackage ./pkgs/kirocrew/package.nix { }";
+          default = pkgs.kirocrew;
+          defaultText = lib.literalExpression "pkgs.kirocrew";
           description = "Kiro Crew package providing the `kirocrew` CLI.";
         };
 

@@ -10,7 +10,7 @@
     {
       environment.systemPackages = [
         pkgs.claude-agent-acp
-        (pkgs.callPackage ../../../pkgs/kirocrew/package.nix { })
+        pkgs.kirocrew
       ];
 
       # Electron runtime libs for the prebuilt Kiro Crew binaries (merged with the

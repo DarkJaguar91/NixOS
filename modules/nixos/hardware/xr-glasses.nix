@@ -8,8 +8,7 @@
   flake.modules.nixos.xr-glasses =
     { lib, pkgs, ... }:
     let
-      xr-linux-driver = pkgs.callPackage ../../../pkgs/xr-linux-driver/package.nix { };
-      xr-viewer = pkgs.callPackage ../../../pkgs/xr-viewer/package.nix { };
+      inherit (pkgs) xr-linux-driver xr-viewer;
       # umbriel comes from the session's PATH, matching the running compositor
       xr-session = pkgs.writeShellApplication {
         name = "xr-session";

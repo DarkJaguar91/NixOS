@@ -25,8 +25,8 @@
 
         package = lib.mkOption {
           type = lib.types.package;
-          default = pkgs.callPackage ../../../pkgs/holyarrs/package.nix { };
-          defaultText = lib.literalExpression "pkgs.callPackage ./pkgs/holyarrs/package.nix { }";
+          default = pkgs.holyarrs;
+          defaultText = lib.literalExpression "pkgs.holyarrs";
           description = "HolyArrs package.";
         };
 

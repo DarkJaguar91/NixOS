@@ -6,7 +6,7 @@
     { pkgs, ... }:
     {
       environment.systemPackages = [
-        (pkgs.callPackage ../../../pkgs/epic-games-launcher/package.nix { })
+        pkgs.epic-games-launcher
       ];
     };
 }
