@@ -1,0 +1,49 @@
+# tack pins: `tack update [group]` moves them, `tack undo` reverts.
+# Groups match the module groups under modules/nixos/ (base, desktop, gaming,
+# server); nixpkgs is ungrouped, so `tack update nixpkgs` moves it alone.
+# A pin named like a pkgs/ folder fills that package's src and version (see
+# modules/core/packages.nix).
+
+[shorturls]
+gh = "github:{path}"
+
+[all_follow]
+nixpkgs     = "nixpkgs"
+nixpkgs-lib = "nixpkgs"
+
+[inputs.nixpkgs]
+url = "gh:NixOS/nixpkgs/nixos-unstable"
+
+[inputs.base.flake-parts]
+url = "gh:hercules-ci/flake-parts"
+
+# Loads every file under ./modules as a flake-parts module.
+[inputs.base.import-tree]
+url = "gh:vic/import-tree"
+
+# Kiro Crew release AppImage -> pkgs/kirocrew (desktop app and DJServer's gateway).
+[inputs.base.kirocrew]
+url    = "https://github.com/kirodotdev/KiroCrew/releases/download/{tag}/KiroCrew-{version}-x86_64.AppImage"
+type   = "fixed"
+unpack = "file"
+tag    = "v{version}"
+
+[inputs.desktop.noctalia]
+url = "gh:noctalia-dev/noctalia"
+
+[inputs.desktop.noctalia-greeter]
+url = "gh:noctalia-dev/noctalia-greeter"
+
+[inputs.desktop.umbriel]
+url        = "git+https://github.com/noctalia-dev/umbriel"
+submodules = true
+
+[inputs.gaming.jovian]
+url = "gh:Jovian-Experiments/Jovian-NixOS"
+
+# HolyArrs release binary -> pkgs/holyarrs.
+[inputs.server.holyarrs]
+url    = "https://github.com/HolyArrs/HolyArrs/releases/download/{tag}/holyarrs_{tag}_linux_amd64"
+type   = "fixed"
+unpack = "file"
+tag    = "{version}"
