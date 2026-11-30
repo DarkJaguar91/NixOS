@@ -1,6 +1,7 @@
 # NixOS Configuration
 
-Dendritic-style flake for three hosts, no home-manager.
+Dendritic-style config for three hosts: flake-parts modules, no flakes, no
+home-manager. Inputs are pinned with [tack](https://github.com/manic-systems/tack).
 
 | Host | Machine | Role |
 |---|---|---|
@@ -11,11 +12,14 @@ Dendritic-style flake for three hosts, no home-manager.
 ## Layout
 
 ```
-flake.nix                  flake-parts + import-tree; small, never grows
+default.nix                entry point: tack pins -> flake-parts + import-tree
+.tack/                     pins.toml (what to pin) + pins.lock.json (what is pinned)
+scripts/                   check.sh (eval every host), fmt.sh (format the tree)
+pkgs/                      local packages, each exposed as pkgs.<name>
 dotfiles/                  live-editable configs, symlinked into ~ (see below)
 modules/
   core/                    glue: meta (owner facts), hosts -> nixosConfigurations,
-                           formatter (nix fmt), per-host eval checks
+                           packages (pkgs/ overlay)
   hosts/                   one file per machine: hardware facts + aggregate imports
   nixos/
     base/                  every host: nix/nh, boot, network, user, fish+tide,
@@ -31,15 +35,28 @@ modules/
     server/                DJServer: servarr stack, recyclarr, seerr, jellyfin +
                            plex, immich, caddy, homepage, auto-upgrade
     printing/              3D printing: FreeCAD, OpenSCAD, OrcaSlicer
-    laptop.nix             power: auto-cpufreq unless hhd owns it (it does
+    laptop/                power: auto-cpufreq unless hhd owns it (it does
                            on the Z13), upower critical action
-    netbird.nix            mesh VPN client (laptop + server)
+    netbird/               mesh VPN client (laptop + server)
 ```
 
 Every file under `modules/` is a flake-parts module. Feature files contribute
 to named aggregates (`flake.modules.nixos.base`, `.desktop`, `.gaming`, ...);
 host files compose aggregates and become `nixosConfigurations` automatically.
 Adding a feature = adding one file. Nothing central to edit.
+
+`default.nix` feeds the tack pins to flake-parts as `inputs`, so modules use
+`inputs.<name>` exactly as they would in a flake; no `flake.nix` is involved.
+
+## Pins
+
+`.tack/pins.toml` groups pins like `modules/nixos/`: `base`, `desktop`,
+`gaming`, `server` (nixpkgs is ungrouped). A pin named like a `pkgs/` folder
+(`holyarrs`, `kirocrew`: fixed release downloads that follow tags) fills that
+package's `src` and `version`. `pkgs/epic-games-launcher` keeps its own
+`update.sh`, since Epic's version comes from a redirect, not a tag.
+`pkgs/xr-linux-driver` is bumped by hand: its cargo vendor hash changes with
+every tag.
 
 ## Dotfiles
 
@@ -59,16 +76,27 @@ Deliberately unmanaged runtime state:
 ## Usage
 
 ```sh
-nh os switch                    # rebuild current host (flake path is baked in)
-nh os switch -u                 # rebuild + update flake inputs
-sudo nixos-rebuild switch --flake ~/.config/NixOS#DarkJaguar   # explicit host
-nix flake check                 # evaluate all three hosts without building
-nix fmt                         # format the tree (nixfmt-rfc-style)
+nh os switch                    # rebuild this host (NH_FILE/NH_ATTRP point at it)
+nh os switch -f ~/.config/NixOS nixosConfigurations.DarkJaguar  # explicit host
+sudo nixos-rebuild switch -f ~/.config/NixOS -A nixosConfigurations.DarkJaguar
+
+tack update                     # move every pin, rewrite .tack/pins.lock.json
+tack update desktop             # move one group (or one pin: tack update holyarrs)
+tack look                       # show upstream drift without writing the lock
+tack undo                       # revert the last tack edit
+
+scripts/check.sh [host...]      # evaluate every (or the named) host without building
+scripts/fmt.sh                  # format the tree (nixfmt-tree / treefmt)
 ```
 
-DJServer additionally runs `system.autoUpgrade` daily against the pushed
-`dendritic` branch (no auto-reboot) — push from any machine and it picks up
-the change overnight. Desktops are rebuilt by hand.
+`tack` is in nixpkgs (`nix run nixpkgs#tack -- update`). Commit the lock
+after an update.
+
+DJServer additionally runs `repo-upgrade.timer` daily at 04:30 (no
+auto-reboot): it fast-forwards `~/.config/NixOS` on whatever branch is checked
+out there, as brandon, and switches to it. A dirty or diverged checkout skips
+the run. Push from any machine and it picks up the change overnight. Desktops
+are rebuilt by hand.
 
 ## Fresh install / reinstall
 
@@ -76,18 +104,17 @@ Disks are partitioned by hand; each host file carries its own `fileSystems`
 by UUID. Boot a NixOS ISO, partition/format/mount to `/mnt`, then:
 
 ```sh
-export NIX_CONFIG="experimental-features = nix-command flakes"
-
 # print the new disk UUIDs + kernel modules; copy them into
 # modules/hosts/<host>.nix and push before installing
 nixos-generate-config --root /mnt --show-hardware-config
 
-sudo nixos-install --flake github:DarkJaguar91/NixOS/dendritic#<host>
+nix-shell -p git --run 'git clone -b <branch> https://github.com/DarkJaguar91/NixOS /mnt/home/brandon/.config/NixOS'
+sudo nixos-install -f /mnt/home/brandon/.config/NixOS -A nixosConfigurations.<host>
 ```
 
 Then: set a password for brandon (`nixos-enter --root /mnt -c 'passwd
-brandon'` before rebooting), reboot, clone this repo to `~/.config/NixOS`,
-re-enroll netbird.
+brandon'` before rebooting), `chown -R` the clone to brandon after first
+boot, re-enroll netbird.
 
 First boot on a fresh setup: tide auto-configures on the first shell, LazyVim
 installs plugins on the first `nvim` launch.
