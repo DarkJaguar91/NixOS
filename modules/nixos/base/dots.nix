@@ -42,7 +42,7 @@ in
       options.dots = {
         root = lib.mkOption {
           type = lib.types.str;
-          default = "${meta.flakePath}/dotfiles";
+          default = "${meta.repoPath}/dotfiles";
           description = "Absolute path to this repo's dotfiles directory on the host.";
         };
 

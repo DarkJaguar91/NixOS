@@ -7,7 +7,7 @@
     {
       programs.nh = {
         enable = true;
-        flake = config.flake.meta.flakePath;
+        flake = config.flake.meta.repoPath;
         clean = {
           enable = true;
           extraArgs = "--keep 5 --keep-since 7d";

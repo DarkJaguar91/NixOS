@@ -10,6 +10,6 @@
 
     # Where this repo is checked out on every host. Dotfile symlinks point
     # here (not into the nix store) so configs stay live-editable.
-    flakePath = "/home/brandon/.config/NixOS";
+    repoPath = "/home/brandon/.config/NixOS";
   };
 }

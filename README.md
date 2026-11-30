@@ -14,7 +14,7 @@ Dendritic-style flake for three hosts, no home-manager.
 flake.nix                  flake-parts + import-tree; small, never grows
 dotfiles/                  live-editable configs, symlinked into ~ (see below)
 modules/
-  flake/                   glue: meta (owner facts), hosts -> nixosConfigurations,
+  core/                    glue: meta (owner facts), hosts -> nixosConfigurations,
                            formatter (nix fmt), per-host eval checks
   hosts/                   one file per machine: hardware facts + aggregate imports
   nixos/
