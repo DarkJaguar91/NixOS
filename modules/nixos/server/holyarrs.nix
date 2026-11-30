@@ -7,7 +7,7 @@
 #
 # Restart = always: an in-app restart or a backup restore exits (75) and
 # expects to be started again. The in-app updater can't replace a Nix store
-# binary; update with pkgs/holyarrs/update.sh instead.
+# binary; update with `tack update holyarrs` instead.
 {
   flake.modules.nixos.server =
     {

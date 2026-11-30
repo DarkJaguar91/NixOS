@@ -1,6 +1,6 @@
 # Kiro Crew (github:kirodotdev/KiroCrew), built from its release AppImage in
-# pkgs/kirocrew. Bump to the newest stable release with
-# `pkgs/kirocrew/update.sh`, then rebuild.
+# pkgs/kirocrew. Bump to the newest stable release with `tack update kirocrew`,
+# then rebuild.
 #
 # Kiro Crew drives the Claude Code ACP adapter installed here, found on PATH
 # once `agent.acp_backend` is set to "claude"; it signs in through ~/.claude.

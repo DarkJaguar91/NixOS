@@ -7,27 +7,24 @@
 # your uid, so root-owned paths show up as uid 65534 and the gateway's
 # ownership check refuses tools like gh.
 #
-# The version is pinned in ./sources.json; ./update.sh moves it to the newest
-# stable GitHub release. The app's own updater is left off because the store
-# is read-only.
+# src and version come from the `kirocrew` tack pin (.tack/pins.toml) through
+# modules/core/packages.nix; `tack update kirocrew` moves it to the newest
+# stable release. The app's own updater is left off because the store is
+# read-only.
 {
   lib,
+  src,
+  version,
   stdenvNoCC,
-  fetchurl,
   squashfsTools,
   makeWrapper,
   makeDesktopItem,
   copyDesktopItems,
   runtimeShell,
 }:
-let
-  source = lib.importJSON ./sources.json;
-in
 stdenvNoCC.mkDerivation {
   pname = "kirocrew";
-  inherit (source) version;
-
-  src = fetchurl { inherit (source) url hash; };
+  inherit version src;
 
   nativeBuildInputs = [
     squashfsTools

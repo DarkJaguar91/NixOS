@@ -1,20 +1,18 @@
 # HolyArrs, from the upstream release: one static Go binary with the web UI
 # built in (the same program the Docker image runs from `scratch`).
 #
-# The version is pinned in ./sources.json; ./update.sh pins the newest release.
+# src and version come from the `holyarrs` tack pin (.tack/pins.toml) through
+# modules/core/packages.nix; `tack update holyarrs` moves it to the newest
+# release.
 {
   lib,
+  src,
+  version,
   stdenvNoCC,
-  fetchurl,
 }:
-let
-  source = lib.importJSON ./sources.json;
-in
 stdenvNoCC.mkDerivation {
   pname = "holyarrs";
-  inherit (source) version;
-
-  src = fetchurl { inherit (source) url hash; };
+  inherit version src;
   dontUnpack = true;
 
   installPhase = ''
