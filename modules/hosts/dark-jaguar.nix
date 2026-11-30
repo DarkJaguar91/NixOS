@@ -46,6 +46,16 @@
           "dmask=0077"
         ];
       };
+      # 2 TB NVMe for games and bulk data. nofail: still boot if it dies.
+      fileSystems."/storage" = {
+        device = "/dev/disk/by-uuid/c6ad7265-5c71-4fe1-85a9-4e5e77282909";
+        fsType = "btrfs";
+        options = [
+          "compress=zstd"
+          "noatime"
+          "nofail"
+        ];
+      };
       swapDevices = [ { device = "/dev/disk/by-uuid/7863607d-0809-4418-bbe6-6f229ec1e7c0"; } ];
 
       system.stateVersion = "26.05";
