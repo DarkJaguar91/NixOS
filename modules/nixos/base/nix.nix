@@ -32,12 +32,11 @@
 
         nix.settings = {
           # No flakes here (pins come from .tack); nix-command is kept for
-          # `nix build`/`nix eval`/`nix run` and nh. fetch-tree is what
-          # `tack update` uses to lock git pins (umbriel).
-          experimental-features = [
-            "nix-command"
-            "fetch-tree"
-          ];
+          # `nix build`/`nix eval`/`nix run` and nh. Do NOT add fetch-tree
+          # globally: with builtins.fetchTree present, tack's resolver uses it
+          # for github pins, which then demands `flakes` and breaks every
+          # rebuild. Only the tack CLI gets fetch-tree (wrapper in nh.nix).
+          experimental-features = [ "nix-command" ];
           auto-optimise-store = true;
           download-buffer-size = 268435456; # 256 MiB; large substitutions stall the default
 

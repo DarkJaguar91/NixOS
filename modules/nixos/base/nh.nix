@@ -28,7 +28,18 @@ in
       environment.systemPackages = with pkgs; [
         nix-output-monitor
         nvd
-        tack # manage the repo's input pins (.tack/)
+        # tack manages the repo's input pins (.tack/). `tack update` needs
+        # builtins.fetchTree to lock git pins (umbriel), so only tack gets
+        # fetch-tree; system-wide it breaks evaluation (see nix.nix).
+        (symlinkJoin {
+          name = "tack-${tack.version}";
+          paths = [ tack ];
+          nativeBuildInputs = [ makeWrapper ];
+          postBuild = ''
+            wrapProgram $out/bin/tack \
+              --set NIX_CONFIG "extra-experimental-features = fetch-tree"
+          '';
+        })
       ];
     };
 }
