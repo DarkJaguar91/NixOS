@@ -1,18 +1,19 @@
 # Sonarr, Radarr, Prowlarr, SABnzbd — the download/automation stack.
 {
-  flake.modules.nixos.server = { lib, ... }: {
+  flake.modules.nixos.server = { config, lib, ... }: {
     users.groups.media = { };
 
     services = {
+      # Off while trying HolyArrs on its own; set back to true to restore.
       sonarr = {
-        enable = true;
+        enable = false;
         group = "media";
         openFirewall = false; # 8989, opened on LAN + netbird only (hosts/dj-server.nix)
         dataDir = "/fast/appdata/sonarr";
       };
 
       radarr = {
-        enable = true;
+        enable = false; # off while trying HolyArrs (see sonarr)
         group = "media";
         openFirewall = false; # 7878, opened on LAN + netbird only (hosts/dj-server.nix)
         dataDir = "/fast/appdata/radarr";
@@ -53,13 +54,21 @@
 
     # the sonarr module only creates dataDir when it's the default path
     # (radarr's module ships an equivalent rule; sonarr's doesn't)
-    systemd.tmpfiles.rules = [ "d /fast/appdata/sonarr 0700 sonarr media -" ];
+    systemd.tmpfiles.rules = lib.optional config.services.sonarr.enable "d /fast/appdata/sonarr 0700 sonarr media -";
 
     # Default umask 0022 makes library folders 755, so other media-group
     # services (holyarrs) can't create season folders or replace files.
     # mkForce: the upstream radarr module hard-codes 0022.
-    systemd.services = lib.genAttrs [ "sonarr" "radarr" "bazarr" "sabnzbd" ] (_: {
-      serviceConfig.UMask = lib.mkForce "0002";
-    });
+    systemd.services =
+      lib.genAttrs
+        (lib.filter (s: config.services.${s}.enable) [
+          "sonarr"
+          "radarr"
+          "bazarr"
+          "sabnzbd"
+        ])
+        (_: {
+          serviceConfig.UMask = lib.mkForce "0002";
+        });
   };
 }
