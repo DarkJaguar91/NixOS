@@ -6,6 +6,9 @@
 scale = 1.2
 position = [0, 0]
 vrr = "fullscreen"
+# SDR until a fullscreen game sends HDR metadata; advertised early so native
+# Wayland Proton (PROTON_ENABLE_HDR=1) sees it.
+hdr = "auto"
 
 # XR glasses: no entries here. xr-viewer positions the virtual screens (from
 # ~/.config/xr-session/layout.toml) and the glasses' own output while a
