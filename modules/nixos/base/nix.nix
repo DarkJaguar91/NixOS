@@ -32,8 +32,12 @@
 
         nix.settings = {
           # No flakes here (pins come from .tack); nix-command is kept for
-          # `nix build`/`nix eval`/`nix run` and nh.
-          experimental-features = [ "nix-command" ];
+          # `nix build`/`nix eval`/`nix run` and nh. fetch-tree is what
+          # `tack update` uses to lock git pins (umbriel).
+          experimental-features = [
+            "nix-command"
+            "fetch-tree"
+          ];
           auto-optimise-store = true;
           download-buffer-size = 268435456; # 256 MiB; large substitutions stall the default
 
