@@ -5,7 +5,7 @@
 [output."Tianma Microelectronics Ltd. TL134ADXP03 Unknown"]
 scale = 1.2
 position = [0, 0]
-vrr = "fullscreen"
+vrr = "fullscreen_any"
 # SDR until a fullscreen game sends HDR metadata; advertised early so native
 # Wayland Proton (PROTON_ENABLE_HDR=1) sees it.
 hdr = "auto"
