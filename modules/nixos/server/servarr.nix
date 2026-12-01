@@ -1,6 +1,6 @@
 # Sonarr, Radarr, Prowlarr, SABnzbd — the download/automation stack.
 {
-  flake.modules.nixos.server = {
+  flake.modules.nixos.server = { lib, ... }: {
     users.groups.media = { };
 
     services = {
@@ -54,5 +54,12 @@
     # the sonarr module only creates dataDir when it's the default path
     # (radarr's module ships an equivalent rule; sonarr's doesn't)
     systemd.tmpfiles.rules = [ "d /fast/appdata/sonarr 0700 sonarr media -" ];
+
+    # Default umask 0022 makes library folders 755, so other media-group
+    # services (holyarrs) can't create season folders or replace files.
+    # mkForce: the upstream radarr module hard-codes 0022.
+    systemd.services = lib.genAttrs [ "sonarr" "radarr" "bazarr" "sabnzbd" ] (_: {
+      serviceConfig.UMask = lib.mkForce "0002";
+    });
   };
 }
