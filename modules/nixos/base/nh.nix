@@ -28,6 +28,7 @@ in
       environment.systemPackages = with pkgs; [
         nix-output-monitor
         nvd
+        tack # manage the repo's input pins (.tack/)
       ];
     };
 }
