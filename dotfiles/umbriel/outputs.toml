@@ -5,6 +5,7 @@
 [output."Tianma Microelectronics Ltd. TL134ADXP03 Unknown"]
 scale = 1.2
 position = [0, 0]
+vrr = "fullscreen"
 
 # XR glasses: no entries here. xr-viewer positions the virtual screens (from
 # ~/.config/xr-session/layout.toml) and the glasses' own output while a

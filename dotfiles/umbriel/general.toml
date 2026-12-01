@@ -4,6 +4,9 @@ autostart = [
   "gsettings set org.gnome.desktop.interface color-scheme prefer-dark",
 ]
 xwayland = true
+# X11 games see real pixels (e.g. 3840x2160 at scale 1.25, not 3072x1728).
+# Takes effect after an umbriel restart.
+xwayland_native_resolution = true
 show_cheatsheet = true
 focus_on_activate = false
 

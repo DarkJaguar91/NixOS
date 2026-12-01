@@ -36,6 +36,16 @@ match.app_id = "^steam_app_"
 default_fullscreen = true
 default_workspace = 3
 
+# VRR for games on any screen (DarkJaguar's TV, the Z13 panel, ...) without
+# naming each output: on while the focused game is fullscreen.
+[[window_rule]]
+match.app_id = "^steam_app_"
+vrr = "fullscreen"
+
+[[window_rule]]
+match.content_type = "game"
+vrr = "fullscreen"
+
 [[window_rule]]
 match.app_id = "^steam_app_"
 match.title = "^HoYoPlay$"
