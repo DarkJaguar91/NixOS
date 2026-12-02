@@ -67,8 +67,6 @@
           printf 'HOMEPAGE_VAR_SONARR_KEY=%s\n' "$(xml_key /fast/appdata/sonarr/config.xml)"
           printf 'HOMEPAGE_VAR_RADARR_KEY=%s\n' "$(xml_key /fast/appdata/radarr/config.xml)"
           printf 'HOMEPAGE_VAR_PROWLARR_KEY=%s\n' "$(xml_key /var/lib/prowlarr/config.xml)"
-          printf 'HOMEPAGE_VAR_BAZARR_KEY=%s\n' \
-            "$(yq -r '.auth.apikey // ""' /fast/appdata/bazarr/config/config.yaml 2>/dev/null)"
           printf 'HOMEPAGE_VAR_SABNZBD_KEY=%s\n' \
             "$(sed -n 's/^api_key *= *//p' /var/lib/sabnzbd/sabnzbd.ini 2>/dev/null | head -n1)"
           printf 'HOMEPAGE_VAR_JELLYFIN_KEY=%s\n' \
@@ -249,17 +247,6 @@
                     type = "prowlarr";
                     url = "http://127.0.0.1:9696";
                     key = "{{HOMEPAGE_VAR_PROWLARR_KEY}}";
-                  };
-                };
-              }
-              {
-                Bazarr = {
-                  icon = "bazarr";
-                  href = "http://${lanHost}:6767";
-                  widget = {
-                    type = "bazarr";
-                    url = "http://127.0.0.1:6767";
-                    key = "{{HOMEPAGE_VAR_BAZARR_KEY}}";
                   };
                 };
               }

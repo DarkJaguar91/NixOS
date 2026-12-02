@@ -1,4 +1,4 @@
-# Sonarr, Radarr, Prowlarr, SABnzbd — the download/automation stack.
+# Sonarr, Radarr, Prowlarr, SABnzbd (Bazarr removed: HolyArrs does subtitles) — the download/automation stack.
 {
   flake.modules.nixos.server = { config, lib, ... }: {
     users.groups.media = { };
@@ -26,13 +26,6 @@
       prowlarr = {
         enable = true;
         openFirewall = false; # 9696, opened on LAN + netbird only (hosts/dj-server.nix)
-      };
-
-      bazarr = {
-        enable = true;
-        group = "media";
-        openFirewall = false; # 6767, opened on LAN + netbird only (hosts/dj-server.nix)
-        dataDir = "/fast/appdata/bazarr";
       };
 
       sabnzbd = {
@@ -64,7 +57,6 @@
         (lib.filter (s: config.services.${s}.enable) [
           "sonarr"
           "radarr"
-          "bazarr"
           "sabnzbd"
         ])
         (_: {

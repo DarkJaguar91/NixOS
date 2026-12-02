@@ -154,7 +154,6 @@ in
             3005 # plex companion
             5055 # seerr
             6262 # holyarrs
-            6767 # bazarr
             7878 # radarr
             8080 # sabnzbd
             8082 # homepage
