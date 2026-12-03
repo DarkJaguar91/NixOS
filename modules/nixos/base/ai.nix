@@ -6,6 +6,7 @@
     {
       environment.systemPackages = [
         pkgs.claude-code
+        pkgs.herdr-core
       ];
     };
 }
