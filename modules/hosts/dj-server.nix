@@ -25,10 +25,6 @@ in
 
       networking.hostName = "DJServer";
 
-      # Kiro Crew gateway on boot; dashboard stays on loopback:5476, reached
-      # over SSH (see base/kirocrew-gateway.nix).
-      local.kirocrew.gateway.enable = true;
-
       # HolyArrs media manager, native (see server/holyarrs.nix).
       local.holyarrs.enable = true;
       nixpkgs.hostPlatform = "x86_64-linux";

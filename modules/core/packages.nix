@@ -2,7 +2,7 @@
 # overlay on the base aggregate. Only package.nix is loaded: a folder that has
 # one is not searched further, so pkgs/xr-viewer/src and friends are ignored.
 # These win over a nixpkgs attribute of the same name (nixpkgs also ships
-# kirocrew and epic-games-launcher).
+# epic-games-launcher).
 #
 # A tack pin with the same name as the folder (inputs.<name>) is passed in as
 # `src` and `version`, so `tack update <name>` bumps the package; see the

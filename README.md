@@ -52,7 +52,7 @@ Adding a feature = adding one file. Nothing central to edit.
 
 `.tack/pins.toml` groups pins like `modules/nixos/`: `base`, `desktop`,
 `gaming`, `server` (nixpkgs is ungrouped). A pin named like a `pkgs/` folder
-(`holyarrs`, `kirocrew`: fixed release downloads that follow tags) fills that
+(`holyarrs`: a fixed release download that follows tags) fills that
 package's `src` and `version`. `pkgs/epic-games-launcher` keeps its own
 `update.sh`, since Epic's version comes from a redirect, not a tag.
 `pkgs/xr-linux-driver` is bumped by hand: its cargo vendor hash changes with

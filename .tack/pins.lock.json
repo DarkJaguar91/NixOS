@@ -4,7 +4,6 @@
     "holyarrs": "https://github.com/HolyArrs/HolyArrs/releases/download/{tag}/holyarrs_{tag}_linux_amd64",
     "import-tree": "github:vic/import-tree",
     "jovian": "github:Jovian-Experiments/Jovian-NixOS",
-    "kirocrew": "https://github.com/kirodotdev/KiroCrew/releases/download/{tag}/KiroCrew-{version}-x86_64.AppImage",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "noctalia": "github:noctalia-dev/noctalia",
     "noctalia-greeter": "github:noctalia-dev/noctalia-greeter",
@@ -44,14 +43,6 @@
     "narHash": "sha256-3/5wIhAFoezOJL6gWHLlz+N4KEJxc4JlMnhjqwtTXm8=",
     "lastModified": 1795879356,
     "public": true
-  },
-  "kirocrew": {
-    "type": "fixed",
-    "url": "https://github.com/kirodotdev/KiroCrew/releases/download/v0.14.0/KiroCrew-0.14.0-x86_64.AppImage",
-    "sha256": "sha256-mPdizsayfRwDaSHJ8WliUalADY5mSzYCeuBk72LgefQ=",
-    "unpack": "file",
-    "tag": "v0.14.0",
-    "version": "0.14.0"
   },
   "nixpkgs": {
     "type": "github",
