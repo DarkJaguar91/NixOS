@@ -490,16 +490,19 @@ directory = "/home/brandon/Pictures/Wallpapers"
     enabled = true
 
     [wallpaper.default]
-    path = "/home/brandon/Pictures/Wallpapers/Classroom.png"
+    path = "/home/brandon/Pictures/Wallpapers/astronaut-cinematic-3840x2160-25890.jpg"
 
     [wallpaper.last]
-    path = "/home/brandon/.cache/noctalia/mpvpaper/_home_brandon_Videos_Wallpapers_red_eyes_anime_girl_4k_wallsflow_com_mp4.jpg"
+    path = "/home/brandon/Pictures/Wallpapers/astronaut-cinematic-3840x2160-25890.jpg"
 
     [wallpaper.monitors.DP-1]
     path = "/home/brandon/Pictures/Wallpapers/IT_guy.png"
 
     [wallpaper.monitors.DP-2]
     path = "/home/brandon/Pictures/Wallpapers/Arch-chan_to.png"
+
+    [wallpaper.monitors.DP-3]
+    path = "/home/brandon/Pictures/Wallpapers/astronaut-cinematic-3840x2160-25890.jpg"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/brandon/.cache/noctalia/mpvpaper/_home_brandon_Videos_Wallpapers_red_eyes_anime_girl_4k_wallsflow_com_mp4.jpg"
