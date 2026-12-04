@@ -20,11 +20,11 @@
   },
   "holyarrs": {
     "type": "fixed",
-    "url": "https://github.com/HolyArrs/HolyArrs/releases/download/1.3.17/holyarrs_1.3.17_linux_amd64",
-    "sha256": "sha256-I2VHKH/Rgpl9hzE1uIKdahAanXx5/q/wU/T0Mambr4M=",
+    "url": "https://github.com/HolyArrs/HolyArrs/releases/download/1.3.22/holyarrs_1.3.22_linux_amd64",
+    "sha256": "sha256-+kyeIK5B00oolNILUeeEuuRUpju1XDBHGoN9hZduaVQ=",
     "unpack": "file",
-    "tag": "1.3.17",
-    "version": "1.3.17"
+    "tag": "1.3.22",
+    "version": "1.3.22"
   },
   "import-tree": {
     "type": "github",
