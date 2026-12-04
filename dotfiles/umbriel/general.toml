@@ -29,6 +29,7 @@ gap = 6
 
 [layout.scrolling]
 default_extent_fraction = 0.5
+scroll_step = 60
 
 [hot_corners.top_left]
 enabled = true

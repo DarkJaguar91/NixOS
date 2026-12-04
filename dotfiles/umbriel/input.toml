@@ -15,7 +15,6 @@ tap = true
 [input.mouse]
 accel_profile = "flat"
 sensitivity = 0.0
-scroll_wheel_step = 60
 
 [input.cursor]
 theme = ""
