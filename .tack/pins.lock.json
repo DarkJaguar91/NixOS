@@ -58,9 +58,9 @@
     "type": "github",
     "owner": "Jovian-Experiments",
     "repo": "Jovian-NixOS",
-    "rev": "1b668dd737b867260bd74c8059e18675502231c9",
-    "narHash": "sha256-PwGDOfZ6dsx2fA8iu/ZGabxt3SV0Nt5FP4RnHfeiVAw=",
-    "lastModified": 1796276875,
+    "rev": "558ff86ad63378942220ab0bc22b520e31857ee6",
+    "narHash": "sha256-7CM48KpIoCOfzi3/eutcp96hvusEwA3pM/JiD7sOd88=",
+    "lastModified": 1796462561,
     "public": true
   },
   "moonfin": {
@@ -84,9 +84,9 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "noctalia",
-    "rev": "2ddbb8b640534d74821305731b39848ed922d26f",
-    "narHash": "sha256-ALs9IZaPgUSIIUADFcVicxCC1TZwCaqDGbnaW1IbmmU=",
-    "lastModified": 1796348078,
+    "rev": "ba8189fbbecf07533fd9de86965d6afbaad59e63",
+    "narHash": "sha256-YO2lLHsZE0gJQwvDFA/cdVzH0zwVlilE13VI4OKkwcs=",
+    "lastModified": 1796490701,
     "public": true
   },
   "noctalia-greeter": {
@@ -102,9 +102,9 @@
     "type": "git",
     "url": "https://github.com/noctalia-dev/umbriel",
     "ref": "HEAD",
-    "rev": "b111b9e3ff631a238193ceaf58a1c461d52f2c15",
-    "narHash": "sha256-rD8tTuxLt7kq/7oP5jGvOIKWfe/NqCBINufRKbXu/ew=",
-    "lastModified": 1796346259,
+    "rev": "4dc4b5d03eabe185ad9a628153b059eacbe8af97",
+    "narHash": "sha256-YxUH393ftNH0Fu2P5aGx53iwqa6HS/PTt/1Bw324FLM=",
+    "lastModified": 1796494752,
     "submodules": true
   }
 }
