@@ -49,7 +49,7 @@
         cmd=${termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
         default_dir=$HOME
         create_help_file=0
-        env=TERMCMD=kitty --class termfilechooser --title 'Select file'
+        env=TERMCMD=kitty --class termfilechooser --title Select-file
         open_mode=suggested
         save_mode=last
       '';
