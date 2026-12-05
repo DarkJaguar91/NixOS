@@ -5,7 +5,7 @@
       environment.systemPackages = with pkgs; [
         chromium # WebUSB (e.g. openpuck configurator), which firefox lacks
         discord
-        fladder
+        moonfin # Jellyfin client, pkgs/moonfin
         kdePackages.breeze # breeze_cursors, see XCURSOR_THEME below
         file-roller
         loupe

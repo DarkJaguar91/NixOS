@@ -1,15 +1,16 @@
 {
   "$declared": {
     "flake-parts": "github:hercules-ci/flake-parts",
+    "herdr-core": "https://releases.herdr.dev/core/{version}/herdr-core-linux-x86_64.tar.gz",
+    "herdr-desktop": "https://releases.herdr.dev/app/{version}/herdr-app-linux-x86_64.tar.gz",
     "holyarrs": "https://github.com/HolyArrs/HolyArrs/releases/download/{tag}/holyarrs_{tag}_linux_amd64",
     "import-tree": "github:vic/import-tree",
     "jovian": "github:Jovian-Experiments/Jovian-NixOS",
+    "moonfin": "https://github.com/Moonfin-Client/Moonfin-Core/releases/download/{tag}/Moonfin_Linux_v{tag}.AppImage",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "noctalia": "github:noctalia-dev/noctalia",
     "noctalia-greeter": "github:noctalia-dev/noctalia-greeter",
-    "umbriel": "git+https://github.com/noctalia-dev/umbriel",
-    "herdr-core": "https://releases.herdr.dev/core/{version}/herdr-core-linux-x86_64.tar.gz",
-    "herdr-desktop": "https://releases.herdr.dev/app/{version}/herdr-app-linux-x86_64.tar.gz"
+    "umbriel": "git+https://github.com/noctalia-dev/umbriel"
   },
   "flake-parts": {
     "type": "github",
@@ -19,6 +20,22 @@
     "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
     "lastModified": 1796169493,
     "public": true
+  },
+  "herdr-core": {
+    "type": "fixed",
+    "url": "https://releases.herdr.dev/core/0.1.23/herdr-core-linux-x86_64.tar.gz",
+    "sha256": "sha256-wneaGD2NrlGD4Io0krf8sk6V1domOGQoNlqISpwCBm0=",
+    "unpack": "file",
+    "tag": "v0.1.23",
+    "version": "0.1.23"
+  },
+  "herdr-desktop": {
+    "type": "fixed",
+    "url": "https://releases.herdr.dev/app/0.1.20/herdr-app-linux-x86_64.tar.gz",
+    "sha256": "sha256-1Supe3KzGeBFe8z5dInL6ltjb9v7+OUHMvt9F8K80tQ=",
+    "unpack": "tarball",
+    "tag": "v0.1.20",
+    "version": "0.1.20"
   },
   "holyarrs": {
     "type": "fixed",
@@ -45,6 +62,14 @@
     "narHash": "sha256-PwGDOfZ6dsx2fA8iu/ZGabxt3SV0Nt5FP4RnHfeiVAw=",
     "lastModified": 1796276875,
     "public": true
+  },
+  "moonfin": {
+    "type": "fixed",
+    "url": "https://github.com/Moonfin-Client/Moonfin-Core/releases/download/3.1.1/Moonfin_Linux_v3.1.1.AppImage",
+    "sha256": "sha256-B8yr0eDmJuizzjKuqwZ92cE0aFWwQB4HynMs6pM08tc=",
+    "unpack": "file",
+    "tag": "3.1.1",
+    "version": "3.1.1"
   },
   "nixpkgs": {
     "type": "github",
@@ -81,21 +106,5 @@
     "narHash": "sha256-rD8tTuxLt7kq/7oP5jGvOIKWfe/NqCBINufRKbXu/ew=",
     "lastModified": 1796346259,
     "submodules": true
-  },
-  "herdr-core": {
-    "type": "fixed",
-    "url": "https://releases.herdr.dev/core/0.1.23/herdr-core-linux-x86_64.tar.gz",
-    "sha256": "sha256-wneaGD2NrlGD4Io0krf8sk6V1domOGQoNlqISpwCBm0=",
-    "unpack": "file",
-    "tag": "v0.1.23",
-    "version": "0.1.23"
-  },
-  "herdr-desktop": {
-    "type": "fixed",
-    "url": "https://releases.herdr.dev/app/0.1.20/herdr-app-linux-x86_64.tar.gz",
-    "sha256": "sha256-1Supe3KzGeBFe8z5dInL6ltjb9v7+OUHMvt9F8K80tQ=",
-    "unpack": "tarball",
-    "tag": "v0.1.20",
-    "version": "0.1.20"
   }
 }

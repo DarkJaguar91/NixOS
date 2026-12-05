@@ -31,6 +31,13 @@ url = "gh:noctalia-dev/noctalia-greeter"
 url        = "git+https://github.com/noctalia-dev/umbriel"
 submodules = true
 
+# Moonfin (Jellyfin client) release AppImage -> pkgs/moonfin.
+[inputs.desktop.moonfin]
+url    = "https://github.com/Moonfin-Client/Moonfin-Core/releases/download/{tag}/Moonfin_Linux_v{tag}.AppImage"
+type   = "fixed"
+unpack = "file"
+tag    = "{version}"
+
 [inputs.gaming.jovian]
 url = "gh:Jovian-Experiments/Jovian-NixOS"
 
