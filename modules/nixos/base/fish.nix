@@ -12,5 +12,6 @@
 
       dots.files.".config/fish/config.fish" = "fish/config.fish";
       dots.files.".config/fish/conf.d/local-bin.fish" = "fish/conf.d/local-bin.fish";
+      dots.files.".config/fish/conf.d/wrappers.fish" = "fish/conf.d/wrappers.fish";
     };
 }

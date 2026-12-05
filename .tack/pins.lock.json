@@ -7,7 +7,9 @@
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "noctalia": "github:noctalia-dev/noctalia",
     "noctalia-greeter": "github:noctalia-dev/noctalia-greeter",
-    "umbriel": "git+https://github.com/noctalia-dev/umbriel"
+    "umbriel": "git+https://github.com/noctalia-dev/umbriel",
+    "herdr-core": "https://releases.herdr.dev/core/{version}/herdr-core-linux-x86_64.tar.gz",
+    "herdr-desktop": "https://releases.herdr.dev/app/{version}/herdr-app-linux-x86_64.tar.gz"
   },
   "flake-parts": {
     "type": "github",
@@ -79,5 +81,21 @@
     "narHash": "sha256-rD8tTuxLt7kq/7oP5jGvOIKWfe/NqCBINufRKbXu/ew=",
     "lastModified": 1796346259,
     "submodules": true
+  },
+  "herdr-core": {
+    "type": "fixed",
+    "url": "https://releases.herdr.dev/core/0.1.23/herdr-core-linux-x86_64.tar.gz",
+    "sha256": "sha256-wneaGD2NrlGD4Io0krf8sk6V1domOGQoNlqISpwCBm0=",
+    "unpack": "file",
+    "tag": "v0.1.23",
+    "version": "0.1.23"
+  },
+  "herdr-desktop": {
+    "type": "fixed",
+    "url": "https://releases.herdr.dev/app/0.1.20/herdr-app-linux-x86_64.tar.gz",
+    "sha256": "sha256-1Supe3KzGeBFe8z5dInL6ltjb9v7+OUHMvt9F8K80tQ=",
+    "unpack": "tarball",
+    "tag": "v0.1.20",
+    "version": "0.1.20"
   }
 }

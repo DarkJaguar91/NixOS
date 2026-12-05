@@ -40,3 +40,19 @@ url    = "https://github.com/HolyArrs/HolyArrs/releases/download/{tag}/holyarrs_
 type   = "fixed"
 unpack = "file"
 tag    = "{version}"
+
+# Herdr core release binary -> pkgs/herdr-core (replaces the nixpkgs build).
+[inputs.base.herdr-core]
+url       = "https://releases.herdr.dev/core/{version}/herdr-core-linux-x86_64.tar.gz"
+type      = "fixed"
+unpack    = "file"   # tarball has no top-level folder; unpacked in the package
+tag       = "v{version}"
+tags_from = "gh:herdrdev/herdr-core"
+
+# Herdr desktop release binary -> pkgs/herdr-desktop (replaces the nixpkgs build).
+[inputs.desktop.herdr-desktop]
+url       = "https://releases.herdr.dev/app/{version}/herdr-app-linux-x86_64.tar.gz"
+type      = "fixed"
+unpack    = "tarball"
+tag       = "v{version}"
+tags_from = "gh:herdrdev/herdr-app"
