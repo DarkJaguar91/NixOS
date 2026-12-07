@@ -9,6 +9,12 @@ if status is-interactive
     set -gx FZF_CTRL_T_OPTS "--preview 'bat --color=always --style=numbers --line-range=:200 {} 2>/dev/null || eza --tree --color=always --level=2 {}'"
     set -gx FZF_ALT_C_OPTS "--preview 'eza --tree --color=always --level=2 {}'"
 
+    # GitHub token from gh's login, so tack (and other tools) skip anonymous
+    # rate limits. Nothing is stored here; empty if gh is logged out.
+    if command -q gh
+        set -gx GITHUB_TOKEN (gh auth token 2>/dev/null)
+    end
+
     # bat for man pages and as a drop-in cat.
     set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'"
     alias cat "bat --paging=never"
