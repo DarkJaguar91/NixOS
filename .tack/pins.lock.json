@@ -39,11 +39,11 @@
   },
   "holyarrs": {
     "type": "fixed",
-    "url": "https://github.com/HolyArrs/HolyArrs/releases/download/1.3.27/holyarrs_1.3.27_linux_amd64",
-    "sha256": "sha256-0QGughZoeqYS+9TDuBOfRvDBeScNQK2Ry/zCEHgmOxk=",
+    "url": "https://github.com/HolyArrs/HolyArrs/releases/download/1.3.28/holyarrs_1.3.28_linux_amd64",
+    "sha256": "sha256-jL2VKySgcck9JbJF3+apaKWr6Zyxh6SKdFq7P6OmuG0=",
     "unpack": "file",
-    "tag": "1.3.27",
-    "version": "1.3.27"
+    "tag": "1.3.28",
+    "version": "1.3.28"
   },
   "import-tree": {
     "type": "github",
@@ -84,27 +84,27 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "noctalia",
-    "rev": "ba8189fbbecf07533fd9de86965d6afbaad59e63",
-    "narHash": "sha256-YO2lLHsZE0gJQwvDFA/cdVzH0zwVlilE13VI4OKkwcs=",
-    "lastModified": 1796490701,
+    "rev": "6025fe656ae5252df03e668aa072f4f1b9a13b5c",
+    "narHash": "sha256-bnb2z6BLFjnlg7gnnVTHKgpLlskL84uEVk//5+IFAVk=",
+    "lastModified": 1796582216,
     "public": true
   },
   "noctalia-greeter": {
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "noctalia-greeter",
-    "rev": "ed365d282a78d0950c5fde55b716a6897db9e2ca",
-    "narHash": "sha256-5uMVZBqk380slyIprYIV0Vaz/nnMdDYE+uXCzc7lmxM=",
-    "lastModified": 1796207535,
+    "rev": "0561e79ee702c628e4facb1b510c8b851da4ca4b",
+    "narHash": "sha256-iGC2C2JmUKnvoFNeX9Wsd6p+sx82vVN4kK+ymfNYetQ=",
+    "lastModified": 1796575253,
     "public": true
   },
   "umbriel": {
     "type": "git",
     "url": "https://github.com/noctalia-dev/umbriel",
     "ref": "HEAD",
-    "rev": "4dc4b5d03eabe185ad9a628153b059eacbe8af97",
-    "narHash": "sha256-YxUH393ftNH0Fu2P5aGx53iwqa6HS/PTt/1Bw324FLM=",
-    "lastModified": 1796494752,
+    "rev": "01f0d6c695b22d5bcd76e38d5b273987a6aebea4",
+    "narHash": "sha256-jMOjqHgFEaot1tJ1Yqm4TWboOQRP4DJKsWE4DjUCTto=",
+    "lastModified": 1796600608,
     "submodules": true
   }
 }
