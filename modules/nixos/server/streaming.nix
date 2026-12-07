@@ -1,18 +1,9 @@
-# Plex and Jellyfin media servers.
+# Jellyfin media server (Plex lives in nixos/plex, currently not imported).
 {
   flake.modules.nixos.server =
     { config, lib, ... }:
     {
       hardware.graphics.enable = true; # VAAPI transcoding
-
-      services.plex = {
-        enable = true;
-        group = "media";
-        openFirewall = false; # 32400, opened on LAN + netbird only (hosts/dj-server.nix)
-        dataDir = "/fast/appdata/plex";
-        # accelerationDevices defaults to "*"; NVENC just needs the driver
-        # plus Plex Pass (enable HW transcoding in Plex settings)
-      };
 
       services.jellyfin = {
         enable = true;

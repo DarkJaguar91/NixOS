@@ -10,6 +10,7 @@ in
   flake.modules.nixos."hosts/DJServer" =
     {
       config,
+      lib,
       modulesPath,
       ...
     }:
@@ -147,31 +148,36 @@ in
       # netbird's own WireGuard UDP port (services.netbird openFirewall).
       networking.firewall.interfaces =
         let
-          tcp = config.services.openssh.ports ++ [
-            2283 # immich
-            3005 # plex companion
-            5055 # seerr
-            6262 # holyarrs
-            7878 # radarr
-            8080 # sabnzbd
-            8082 # homepage
-            8096 # jellyfin http
-            8324 # plex roku
-            8920 # jellyfin https
-            8989 # sonarr
-            9696 # prowlarr
-            32400 # plex
-            32469 # plex dlna
-          ];
+          plex = config.services.plex.enable;
+          tcp =
+            config.services.openssh.ports
+            ++ [
+              2283 # immich
+              5055 # seerr
+              6262 # holyarrs
+              8080 # sabnzbd
+              8082 # homepage
+              8096 # jellyfin http
+              8920 # jellyfin https
+              9696 # prowlarr
+            ]
+            ++ lib.optionals plex [
+              3005 # plex companion
+              8324 # plex roku
+              32400 # plex
+              32469 # plex dlna
+            ];
         in
         {
           bond0 = {
             allowedTCPPorts = tcp;
             # discovery broadcast/multicast only makes sense on the LAN
             allowedUDPPorts = [
-              1900 # ssdp (plex + jellyfin dlna)
-              5353 # mdns (plex)
+              1900 # ssdp (jellyfin dlna, and plex)
               7359 # jellyfin client discovery
+            ]
+            ++ lib.optionals plex [
+              5353 # mdns (plex)
               32410 # plex gdm
               32412
               32413

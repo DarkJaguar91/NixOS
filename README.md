@@ -32,8 +32,9 @@ modules/
                            (a greeter session, no autostart) + Decky Loader, xpadneo
     hardware/              amd, amdgpu-gamemode-perf, nvidia, backlight, ASUS
                            Z13 quirks (copilot key, touchscreen outputs), XR glasses
-    server/                DJServer: servarr stack, recyclarr, seerr, jellyfin +
-                           plex, immich, caddy, homepage, auto-upgrade
+    server/                DJServer: holyarrs, prowlarr + sabnzbd, seerr,
+                           jellyfin, immich, caddy, homepage, auto-upgrade
+    plex/                  Plex (legacy, imported by no host right now)
     printing/              3D printing: FreeCAD, OpenSCAD, OrcaSlicer
     laptop/                power: auto-cpufreq unless hhd owns it (it does
                            on the Z13), upower critical action

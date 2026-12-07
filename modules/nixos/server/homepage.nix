@@ -64,8 +64,6 @@
         umask 077
         xml_key() { sed -n 's:.*<ApiKey>\(.*\)</ApiKey>.*:\1:p' "$1" 2>/dev/null; }
         {
-          printf 'HOMEPAGE_VAR_SONARR_KEY=%s\n' "$(xml_key /fast/appdata/sonarr/config.xml)"
-          printf 'HOMEPAGE_VAR_RADARR_KEY=%s\n' "$(xml_key /fast/appdata/radarr/config.xml)"
           printf 'HOMEPAGE_VAR_PROWLARR_KEY=%s\n' "$(xml_key /var/lib/prowlarr/config.xml)"
           printf 'HOMEPAGE_VAR_SABNZBD_KEY=%s\n' \
             "$(sed -n 's/^api_key *= *//p' /var/lib/sabnzbd/sabnzbd.ini 2>/dev/null | head -n1)"
@@ -170,6 +168,8 @@
                   };
                 };
               }
+            ]
+            ++ lib.optionals config.services.plex.enable [
               {
                 Plex = {
                   icon = "plex";
@@ -183,6 +183,8 @@
                   };
                 };
               }
+            ]
+            ++ [
               {
                 Seerr = {
                   icon = "jellyseerr";
@@ -217,28 +219,6 @@
           }
           {
             Downloads = [
-              {
-                Sonarr = {
-                  icon = "sonarr";
-                  href = "http://${lanHost}:8989";
-                  widget = {
-                    type = "sonarr";
-                    url = "http://127.0.0.1:8989";
-                    key = "{{HOMEPAGE_VAR_SONARR_KEY}}";
-                  };
-                };
-              }
-              {
-                Radarr = {
-                  icon = "radarr";
-                  href = "http://${lanHost}:7878";
-                  widget = {
-                    type = "radarr";
-                    url = "http://127.0.0.1:7878";
-                    key = "{{HOMEPAGE_VAR_RADARR_KEY}}";
-                  };
-                };
-              }
               {
                 Prowlarr = {
                   icon = "prowlarr";
