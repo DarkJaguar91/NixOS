@@ -27,6 +27,8 @@ in
 
       # HolyArrs media manager, native (see server/holyarrs.nix).
       local.holyarrs.enable = true;
+      # Re-tag 2997/125 fps releases that judder on the Shield (see server/fps-fix.nix).
+      local.fpsFix.enable = true;
       nixpkgs.hostPlatform = "x86_64-linux";
 
       boot.initrd.availableKernelModules = [
