@@ -1,10 +1,24 @@
 {
   flake.modules.nixos.desktop =
-    { pkgs, ... }:
+    { pkgs, lib, ... }:
     {
       environment.systemPackages = with pkgs; [
         chromium # WebUSB (e.g. openpuck configurator), which firefox lacks
-        discord
+        # Discord 1.0.171 dropped the legacy ~/.config/discord/<ver>/modules
+        # lookup that nixpkgs' stageModules relies on ("Cannot find module
+        # 'discord_desktop_core'"). With the updater off, it now only loads
+        # modules from build_info.json's localModulesRoot, so point that at
+        # the bundled modules. Drop once nixpkgs ships its own fix.
+        (discord.override {
+          unwrappedDiscord = discord.unwrappedDiscord.overrideAttrs (old: {
+            postInstall = (old.postInstall or "") + ''
+              bi=$out/opt/Discord/resources/build_info.json
+              ${lib.getExe jq} --arg m "$out/opt/Discord/modules" \
+                '. + {localModulesRoot: $m}' "$bi" > build_info.json.tmp
+              mv build_info.json.tmp "$bi"
+            '';
+          });
+        })
         moonfin # Jellyfin client, pkgs/moonfin
         kdePackages.breeze # breeze_cursors, see XCURSOR_THEME below
         file-roller
