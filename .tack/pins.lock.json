@@ -31,19 +31,19 @@
   },
   "herdr-desktop": {
     "type": "fixed",
-    "url": "https://releases.herdr.dev/app/0.1.20/herdr-app-linux-x86_64.tar.gz",
-    "sha256": "sha256-1Supe3KzGeBFe8z5dInL6ltjb9v7+OUHMvt9F8K80tQ=",
+    "url": "https://releases.herdr.dev/app/0.1.21/herdr-app-linux-x86_64.tar.gz",
+    "sha256": "sha256-vNUFWyMJJozdnn+ktt36Pjq8XG/7Ez3L5hzqRKSlHTU=",
     "unpack": "tarball",
-    "tag": "v0.1.20",
-    "version": "0.1.20"
+    "tag": "v0.1.21",
+    "version": "0.1.21"
   },
   "holyarrs": {
     "type": "fixed",
-    "url": "https://github.com/HolyArrs/HolyArrs/releases/download/1.3.28/holyarrs_1.3.28_linux_amd64",
-    "sha256": "sha256-jL2VKySgcck9JbJF3+apaKWr6Zyxh6SKdFq7P6OmuG0=",
+    "url": "https://github.com/HolyArrs/HolyArrs/releases/download/1.3.32/holyarrs_1.3.32_linux_amd64",
+    "sha256": "sha256-R8P5B8IrDQgGjekLaQ3Ue3wAxA6yie1mCakWXL+1UHY=",
     "unpack": "file",
-    "tag": "1.3.28",
-    "version": "1.3.28"
+    "tag": "1.3.32",
+    "version": "1.3.32"
   },
   "import-tree": {
     "type": "github",
@@ -75,36 +75,36 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-    "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
-    "lastModified": 1796087880,
+    "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+    "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
+    "lastModified": 1796541329,
     "public": true
   },
   "noctalia": {
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "noctalia",
-    "rev": "6025fe656ae5252df03e668aa072f4f1b9a13b5c",
-    "narHash": "sha256-bnb2z6BLFjnlg7gnnVTHKgpLlskL84uEVk//5+IFAVk=",
-    "lastModified": 1796582216,
+    "rev": "3de8094d7c4f661f37e621e64280766887f91d39",
+    "narHash": "sha256-RBthKsVMFYaEIMI8bhb+If8xn/yqwkOYuZlzLiy2Dxw=",
+    "lastModified": 1796861576,
     "public": true
   },
   "noctalia-greeter": {
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "noctalia-greeter",
-    "rev": "0561e79ee702c628e4facb1b510c8b851da4ca4b",
-    "narHash": "sha256-iGC2C2JmUKnvoFNeX9Wsd6p+sx82vVN4kK+ymfNYetQ=",
-    "lastModified": 1796575253,
+    "rev": "ae4db8dbcc10662e5f63900b781e77905d3f5e61",
+    "narHash": "sha256-/ePxppkxm8wj6U42UBgwggWQjXVKSi901W8KixQKlQg=",
+    "lastModified": 1796858081,
     "public": true
   },
   "umbriel": {
     "type": "git",
     "url": "https://github.com/noctalia-dev/umbriel",
     "ref": "HEAD",
-    "rev": "01f0d6c695b22d5bcd76e38d5b273987a6aebea4",
-    "narHash": "sha256-jMOjqHgFEaot1tJ1Yqm4TWboOQRP4DJKsWE4DjUCTto=",
-    "lastModified": 1796600608,
+    "rev": "211c436f25cc64b1fd2201e0e9c1118e39f9bb21",
+    "narHash": "sha256-KIeknsH8taZed8m4O81irX5VWyijjIq8Lc26Gv1dQR0=",
+    "lastModified": 1796873529,
     "submodules": true
   }
 }
