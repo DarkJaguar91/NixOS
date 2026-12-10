@@ -63,3 +63,10 @@ type      = "fixed"
 unpack    = "tarball"
 tag       = "v{version}"
 tags_from = "gh:herdrdev/herdr-app"
+
+# Hermes Agent (Nous Research) CLI -> server/hermes-agent.nix.
+# Keeps its own nixpkgs: its pm-packages patch targets patchelf 0.19.2 and
+# fails against ours (0.15.2).
+[inputs.server.hermes-agent]
+url            = "gh:NousResearch/hermes-agent"
+exclude_follow = ["nixpkgs", "nixpkgs-lib"]

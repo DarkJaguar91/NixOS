@@ -3,6 +3,7 @@
     "flake-parts": "github:hercules-ci/flake-parts",
     "herdr-core": "https://releases.herdr.dev/core/{version}/herdr-core-linux-x86_64.tar.gz",
     "herdr-desktop": "https://releases.herdr.dev/app/{version}/herdr-app-linux-x86_64.tar.gz",
+    "hermes-agent": "github:NousResearch/hermes-agent",
     "holyarrs": "https://github.com/HolyArrs/HolyArrs/releases/download/{tag}/holyarrs_{tag}_linux_amd64",
     "import-tree": "github:vic/import-tree",
     "jovian": "github:Jovian-Experiments/Jovian-NixOS",
@@ -36,6 +37,15 @@
     "unpack": "tarball",
     "tag": "v0.1.21",
     "version": "0.1.21"
+  },
+  "hermes-agent": {
+    "type": "github",
+    "owner": "NousResearch",
+    "repo": "hermes-agent",
+    "rev": "57bf4296ecb0a21d2ea572b4aefc42307bf171d5",
+    "narHash": "sha256-8xWqYxKDHFk4b6Xn3SRhAjv0xU87hWcqg9MR1j81Hpw=",
+    "lastModified": 1796887593,
+    "public": true
   },
   "holyarrs": {
     "type": "fixed",
