@@ -18,9 +18,19 @@ in
       user = meta.owner.username;
       home = "/home/${user}";
 
+      # Every ancestor directory, not just the immediate parent: tmpfiles
+      # creates missing intermediates as root, and then refuses to touch
+      # anything below them ("unsafe path transition" from the user-owned
+      # $HOME into a root-owned ~/.local).
+      ancestors =
+        path:
+        let
+          parent = dirOf path;
+        in
+        if parent == "." then [ ] else ancestors parent ++ [ parent ];
+
       parentRules = lib.pipe (lib.attrNames cfg.files ++ lib.attrNames cfg.directories) [
-        (map dirOf)
-        (lib.filter (dir: dir != "."))
+        (lib.concatMap ancestors)
         lib.unique
         (map (dir: "d ${home}/${dir} 0755 ${user} users -"))
       ];

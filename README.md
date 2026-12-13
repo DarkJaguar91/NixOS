@@ -1,12 +1,13 @@
 # NixOS Configuration
 
-Dendritic-style config for three hosts: flake-parts modules, no flakes, no
+Dendritic-style config for four hosts: flake-parts modules, no flakes, no
 home-manager. Inputs are pinned with [tack](https://github.com/manic-systems/tack).
 
 | Host | Machine | Role |
 |---|---|---|
 | `DarkJaguar` | Ryzen 9 9900X + RX 9070 (RDNA4) | Gaming desktop |
 | `AsusZ13` | ROG Flow Z13 2025 (Strix Halo) | Laptop/tablet |
+| `AsusPX13` | ProArt PX13 GoPro Edition (Strix Halo) | 360 convertible |
 | `DJServer` | Intel + RTX 2000 Ada | Headless server |
 
 ## Layout
@@ -31,13 +32,17 @@ modules/
     gaming/                latest kernel, Steam stack, Jovian SteamOS session
                            (a greeter session, no autostart) + Decky Loader, xpadneo
     hardware/              amd, amdgpu-gamemode-perf, nvidia, backlight, ASUS
-                           Z13 quirks (copilot key, touchscreen outputs), XR glasses
+                           Strix Halo (APU quirks), hhd (Z13 TDP/fans), convertible
+                           (auto-rotate, on-screen keyboard), Z13 quirks
+                           (copilot key, touchscreen outputs), XR glasses
     server/                DJServer: holyarrs, prowlarr + sabnzbd, seerr,
                            jellyfin, immich, caddy, homepage, auto-upgrade
     plex/                  Plex (legacy, imported by no host right now)
     printing/              3D printing: FreeCAD, OpenSCAD, OrcaSlicer
-    laptop/                power: auto-cpufreq unless hhd owns it (it does
-                           on the Z13), upower critical action
+    laptop/                power: hhd (Z13) or power-profiles-daemon (PX13)
+                           owns profiles, auto-cpufreq only as a fallback;
+                           80% charge limit when hhd doesn't own it; upower
+                           critical action
     netbird/               mesh VPN client (laptop + server)
 ```
 

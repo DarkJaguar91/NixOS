@@ -7,7 +7,7 @@ enable_overdrive = true
 center = [ "workspaces", "audio_visualizer", "weather" ]
 end = [ "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "session" ]
 margin_ends = 0
-start = [ "control-center", "clock", "group:g1", "media" ]
+start = [ "launcher", "clock", "group:g1", "media" ]
 
     [bar.default.monitor.xr-glasses]
     enabled = false
@@ -36,7 +36,8 @@ widget_order = []
     [desktop_widgets.widget]
 
 [idle]
-behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+behavior_order = [ "screen-off", "lock", "lock-and-suspend" ]
+pre_action_fade_seconds = 10
 
     [idle.behavior.lock]
     action = "lock"
@@ -51,7 +52,7 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
     [idle.behavior.screen-off]
     action = "screen_off"
     enabled = true
-    timeout = 660.0
+    timeout = 120.0
 
 [location]
 auto_locate = true
@@ -103,6 +104,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -131,6 +133,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -159,6 +162,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -167,11 +171,11 @@ widget_order = [
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
     box_width = 720.0
-    cx = 1066.5
-    cy = 1209.0726318359375
+    cx = 1152.0
+    cy = 1306.125
     output = "eDP-1"
-    placement_height = 1333.0
-    placement_width = 2133.0
+    placement_height = 1440.0
+    placement_width = 2304.0
     rotation = 0.0
     type = "login_box"
 
@@ -187,6 +191,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -215,6 +220,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -243,6 +249,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -271,6 +278,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -299,6 +307,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -327,6 +336,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -355,6 +365,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -383,6 +394,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -411,6 +423,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -439,6 +452,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -490,10 +504,10 @@ directory = "/home/brandon/Pictures/Wallpapers"
     enabled = true
 
     [wallpaper.default]
-    path = "/home/brandon/Pictures/Wallpapers/Manga-Shrine.png"
+    path = "/home/brandon/Pictures/Wallpapers/1337139.png"
 
     [wallpaper.last]
-    path = "/home/brandon/Pictures/Wallpapers/Manga-Shrine.png"
+    path = "/home/brandon/Pictures/Wallpapers/1337139.png"
 
     [wallpaper.monitors.DP-1]
     path = "/home/brandon/Pictures/Wallpapers/IT_guy.png"
@@ -502,7 +516,7 @@ directory = "/home/brandon/Pictures/Wallpapers"
     path = "/home/brandon/Pictures/Wallpapers/Arch-chan_to.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/brandon/Pictures/Wallpapers/Manga-Shrine.png"
+    path = "/home/brandon/Pictures/Wallpapers/1337139.png"
 
     [wallpaper.monitors.xr]
     path = "/home/brandon/Pictures/Wallpapers/Arch-chan_to.png"

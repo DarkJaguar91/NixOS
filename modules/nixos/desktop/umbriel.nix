@@ -87,6 +87,16 @@
       # Enable Umbriel Wayland compositor
       programs.umbriel.enable = true;
 
+      # Upstream only forwards touchscreen input as wl_touch, so fingers do
+      # nothing in clients that never bind it (kitty, ...); the patch falls
+      # back to pointer emulation there, like the stylus path already does.
+      # Drop it once upstream's src/input/cursor_touch.cpp handles this.
+      programs.umbriel.package =
+        inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
+          (old: {
+            patches = (old.patches or [ ]) ++ [ ../../../patches/umbriel-touch-pointer-emulation.patch ];
+          });
+
       dots.directories.".config/umbriel" = "umbriel";
 
       environment.systemPackages = with pkgs; [

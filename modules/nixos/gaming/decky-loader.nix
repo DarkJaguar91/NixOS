@@ -30,7 +30,11 @@ in
       # attach to inject its UI: https://github.com/Jovian-Experiments/Jovian-NixOS/issues/460
       # Targets the real Steam data dir directly: systemd-tmpfiles refuses to
       # traverse the ~/.steam/steam symlink ("unsafe path transition").
+      # Each directory is listed so none is created root-owned.
       systemd.tmpfiles.rules = [
+        "d /home/${meta.owner.username}/.local 0755 ${meta.owner.username} users -"
+        "d /home/${meta.owner.username}/.local/share 0755 ${meta.owner.username} users -"
+        "d /home/${meta.owner.username}/.local/share/Steam 0755 ${meta.owner.username} users -"
         "f /home/${meta.owner.username}/.local/share/Steam/.cef-enable-remote-debugging 0644 ${meta.owner.username} users -"
       ];
     };

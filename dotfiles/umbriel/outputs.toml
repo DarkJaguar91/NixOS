@@ -10,6 +10,14 @@ vrr = "fullscreen_any"
 # Wayland Proton (PROTON_ENABLE_HDR=1) sees it.
 hdr = "auto"
 
+# AsusPX13 built-in panel (Samsung 2880x1800 OLED, 60 Hz). Leave transform
+# unset: auto-rotate (hardware/convertible.nix) owns it at runtime.
+# Two spaces before "Unknown": the panel EDID model ends in a space.
+[output."Samsung Display Corp. ATNA33AA08-0  Unknown"]
+scale = 1.25
+position = [0, 0]
+hdr = "auto"
+
 # XR glasses: no entries here. xr-viewer positions the virtual screens (from
 # ~/.config/xr-session/layout.toml) and the glasses' own output while a
 # session runs; otherwise the glasses are placed automatically like any
