@@ -230,10 +230,10 @@ directory = "/home/brandon/Pictures/Wallpapers"
     enabled = true
 
     [wallpaper.default]
-    path = "/home/brandon/Pictures/Wallpapers/1337139.png"
+    path = "/home/brandon/Pictures/Wallpapers/1417887.png"
 
     [wallpaper.last]
-    path = "/home/brandon/Pictures/Wallpapers/1337139.png"
+    path = "/home/brandon/Pictures/Wallpapers/1417887.png"
 
     [wallpaper.monitors.DP-1]
     path = "/home/brandon/Pictures/Wallpapers/IT_guy.png"
@@ -242,7 +242,7 @@ directory = "/home/brandon/Pictures/Wallpapers"
     path = "/home/brandon/Pictures/Wallpapers/Arch-chan_to.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/brandon/Pictures/Wallpapers/1337139.png"
+    path = "/home/brandon/Pictures/Wallpapers/1417887.png"
 
 [widget.audio_visualizer]
 bands = 32

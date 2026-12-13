@@ -28,6 +28,7 @@
           netbird
           backlight
           easyeffects
+          local-llm
         ])
         ++ [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
