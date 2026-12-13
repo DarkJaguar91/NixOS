@@ -1,5 +1,6 @@
 {
   "$declared": {
+    "asus-dialpad-driver": "github:asus-linux-drivers/asus-dialpad-driver",
     "flake-parts": "github:hercules-ci/flake-parts",
     "herdr-core": "https://releases.herdr.dev/core/{version}/herdr-core-linux-x86_64.tar.gz",
     "herdr-desktop": "https://releases.herdr.dev/app/{version}/herdr-app-linux-x86_64.tar.gz",
@@ -12,6 +13,19 @@
     "noctalia": "github:noctalia-dev/noctalia",
     "noctalia-greeter": "github:noctalia-dev/noctalia-greeter",
     "umbriel": "git+https://github.com/noctalia-dev/umbriel"
+  },
+  "asus-dialpad-driver": {
+    "type": "github",
+    "owner": "asus-linux-drivers",
+    "repo": "asus-dialpad-driver",
+    "rev": "f3cc7a08b821d4a6006ecbfeca5138407300a4db",
+    "narHash": "sha256-3O7APZf7Q0tgOPvgcxRdGQCCnYxZvhO53EgIV79YFDM=",
+    "lastModified": 1792529144,
+    "archive": {
+      "hash": "sha256-ZXFz8idYXf8Ae2R1AhrmANjKKrpdZ+VVuEpCKHgvpas=",
+      "outHash": "sha256-Ve4mZlQOBfIjO7kKaGPoddzCqWsZSWhREuxk89RoTvY="
+    },
+    "public": true
   },
   "flake-parts": {
     "type": "github",

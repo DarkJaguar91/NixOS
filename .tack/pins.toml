@@ -70,3 +70,10 @@ tags_from = "gh:herdrdev/herdr-app"
 [inputs.server.hermes-agent]
 url            = "gh:NousResearch/hermes-agent"
 exclude_follow = ["nixpkgs", "nixpkgs-lib"]
+
+# ASUS DialPad (touchpad dial) driver: source + upstream NixOS module ->
+# hardware/asus-dialpad.nix. Source only: its flake would drag in its own
+# nixpkgs.
+[inputs.desktop.asus-dialpad-driver]
+url  = "gh:asus-linux-drivers/asus-dialpad-driver"
+type = "fetch"

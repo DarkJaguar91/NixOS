@@ -23,6 +23,7 @@
           amd
           asus-strix-halo
           asus-px13-audio
+          asus-dialpad
           amdgpu-gamemode-perf
           convertible
           netbird

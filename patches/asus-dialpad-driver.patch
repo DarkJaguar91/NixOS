@@ -1,0 +1,47 @@
+--- a/dialpad.py
++++ b/dialpad.py
+@@ -646,6 +646,11 @@
+             if not isinstance(config, dict):
+                 return
+ 
++            # track the modifier even for command-only entries (no "key")
++            mod = config.get("modifier")
++            if mod is not None:
++                modifiers.add(mod)
++
+             field = config.get("key")
+             if field is None:
+                 return
+@@ -1181,9 +1186,32 @@
+ def gsettingsSetTouchpadSendEvents(value):
+     gsettingsSet('org.gnome.desktop.peripherals.touchpad', 'send-events', 'enabled' if value else 'disabled')
+ 
++touchpad_grabbed = False
++
++def set_touchpad_grab(value):
++    # Compositor-agnostic: while the dial is being used, grab the touchpad
++    # evdev node so libinput (any compositor) stops seeing the touches and
++    # the pointer doesn't move or tap. This process keeps reading them.
++    global touchpad_grabbed
++
++    grab = not value
++    if grab == touchpad_grabbed:
++        return
++    try:
++        if grab:
++            d_t.grab()
++        else:
++            d_t.ungrab()
++        touchpad_grabbed = grab
++        log.debug("Touchpad %s", "grabbed" if grab else "released")
++    except Exception as e:
++        log.debug("Touchpad grab change failed: %s", e)
++
+ def set_touchpad_prop_send_events(value):
+     global touchpad_name, gsettings_failure_count, gsettings_max_failure_count, qdbus_max_failure_count, qdbus_failure_count, xinput_failure_count, xinput_max_failure_count, synclient_status_failure_count, synclient_status_max_failure_count
+ 
++    set_touchpad_grab(value)
++
+     # 1. priority - gsettings (gnome) or qdbus (kde)
+     if gsettings_failure_count < gsettings_max_failure_count:
+         gsettingsSetTouchpadSendEvents(value)
