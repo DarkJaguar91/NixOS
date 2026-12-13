@@ -27,7 +27,6 @@
           convertible
           netbird
           backlight
-          xr-glasses
           easyeffects
         ])
         ++ [ (modulesPath + "/installer/scan/not-detected.nix") ];

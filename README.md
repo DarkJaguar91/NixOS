@@ -34,7 +34,7 @@ modules/
     hardware/              amd, amdgpu-gamemode-perf, nvidia, backlight, ASUS
                            Strix Halo (APU quirks), hhd (Z13 TDP/fans), convertible
                            (auto-rotate, on-screen keyboard), Z13 quirks
-                           (copilot key, touchscreen outputs), XR glasses
+                           (copilot key, touchscreen outputs)
     server/                DJServer: holyarrs, prowlarr + sabnzbd, seerr,
                            jellyfin, immich, caddy, homepage, auto-upgrade
     plex/                  Plex (legacy, imported by no host right now)
@@ -61,8 +61,6 @@ Adding a feature = adding one file. Nothing central to edit.
 (`holyarrs`, `moonfin`: fixed release downloads that follow tags) fills that
 package's `src` and `version`. `pkgs/epic-games-launcher` keeps its own
 `update.sh`, since Epic's version comes from a redirect, not a tag.
-`pkgs/xr-linux-driver` is bumped by hand: its cargo vendor hash changes with
-every tag.
 
 ## Dotfiles
 

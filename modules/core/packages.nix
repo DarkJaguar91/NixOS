@@ -1,6 +1,6 @@
 # Every pkgs/<name>/package.nix becomes pkgs.<name> on every host, via an
 # overlay on the base aggregate. Only package.nix is loaded: a folder that has
-# one is not searched further, so pkgs/xr-viewer/src and friends are ignored.
+# one is not searched further, so any other files beside it are ignored.
 # These win over a nixpkgs attribute of the same name (nixpkgs also ships
 # epic-games-launcher).
 #
