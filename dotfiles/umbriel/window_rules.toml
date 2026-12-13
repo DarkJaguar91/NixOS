@@ -31,9 +31,13 @@ match.app_id = "^[Ss]team$"
 match.title = "^[Ff]riends"
 default_floating = true
 
+# Proton windows float at their own size. Games that ask for fullscreen
+# still get it (a client request wins over default_floating); launchers
+# (HoYoPlay, Silver Palace, ...) are small fixed layouts that break when
+# stretched to a tile, and don't ask, so they stay floating.
 [[window_rule]]
 match.app_id = "^steam_app_"
-default_fullscreen = true
+default_floating = true
 default_workspace = 3
 
 # VRR for games on any screen (DarkJaguar's TV, the Z13 panel, ...) without
@@ -45,12 +49,6 @@ vrr = "fullscreen"
 [[window_rule]]
 match.content_type = "game"
 vrr = "fullscreen"
-
-[[window_rule]]
-match.app_id = "^steam_app_"
-match.title = "^HoYoPlay$"
-default_floating = true
-default_fullscreen = false
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
