@@ -17,6 +17,12 @@ hdr = "auto"
 scale = 1.25
 position = [0, 0]
 hdr = "auto"
+# Wide-gamut OLED (native gamut slightly beyond DCI-P3, D65, gamma 2.2 per
+# EDID). Characterize from the EDID and map untagged sRGB into it so SDR
+# content isn't oversaturated. Swap "edid" for a path to ASUS's per-unit
+# factory ICC if one is ever pulled from ProArt Creator Hub.
+color_profile = "edid"
+sdr_gamut = "srgb"
 
 # Portable 4K OLED (USB-C, touchscreen)
 [output."Invalid Vendor Codename - RTK Pi-X3 demoset-1"]
