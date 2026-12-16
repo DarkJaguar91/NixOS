@@ -10,8 +10,14 @@
 
       boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "thunderbolt" "usb_storage" "sd_mod" "sdhci_pci" ];
 
-      boot.initrd.luks.devices."luks-ba6c0aaf-a132-4761-9e43-1dd0f79c6e51".device =
-        "/dev/disk/by-uuid/ba6c0aaf-a132-4761-9e43-1dd0f79c6e51";
+      boot.initrd.luks.devices."luks-ba6c0aaf-a132-4761-9e43-1dd0f79c6e51" = {
+        device = "/dev/disk/by-uuid/ba6c0aaf-a132-4761-9e43-1dd0f79c6e51";
+        # Pass TRIM through LUKS so the weekly fstrim reaches the SSD (it
+        # reveals which blocks are free, not their contents). bypassWorkqueues
+        # skips dm-crypt's extra queueing, faster on NVMe.
+        allowDiscards = true;
+        bypassWorkqueues = true;
+      };
 
       fileSystems."/" = {
         device = root;
