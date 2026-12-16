@@ -1,6 +1,7 @@
 # yazi keymap additions. Defaults: https://yazi-rs.github.io/docs/configuration/keymap
 [mgr]
 prepend_keymap = [
-  # Drag the selected files (or the hovered one) out of yazi into another app
-  { on = "<C-d>", run = 'shell --orphan -- ripdrag -x -a "$@"', desc = "Drag files (ripdrag)" },
+  # Drag the selected files (or the hovered one) out of yazi into another app.
+  # Alt+D, not Ctrl+D: that is half-page down.
+  { on = "<A-d>", run = 'shell --orphan -- ripdrag -x -a "$@"', desc = "Drag files (ripdrag)" },
 ]

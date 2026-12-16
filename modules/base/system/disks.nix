@@ -1,6 +1,8 @@
-# Disk health: smartd watches SMART/NVMe health and warns logged-in users
-# (wall) on failures. `smartctl -a /dev/nvme0` / `nvme smart-log /dev/nvme0`
-# for a manual look. TRIM runs weekly via fstrim (NixOS default).
+# Disk health: smartd watches SMART/NVMe health. Every host gets wall
+# messages; desktops also get a desktop notification (systembus-notify),
+# since wall only reaches open terminals.
+# Manual look: `smartctl -a /dev/nvme0` or `nvme smart-log /dev/nvme0`.
+# TRIM runs weekly via fstrim.
 {
   flake.modules.nixos.base =
     { pkgs, ... }:
@@ -16,4 +18,7 @@
         nvme-cli
       ];
     };
+
+  # Single-user machines: any local user could spam these notifications.
+  flake.modules.nixos.desktop.services.smartd.notifications.systembus-notify.enable = true;
 }
