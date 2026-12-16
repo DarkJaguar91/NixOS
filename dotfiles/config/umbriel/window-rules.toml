@@ -183,6 +183,15 @@ match.app_id = "^steam$"
 match.title = "^Friends List$"
 default_floating = true
 
+# Wine tray icons: with no X11 (XEmbed) system tray, Wine shows each game's
+# tray icon as a tiny untitled window (empty title; `umbriel windows` prints
+# it as "-"). Park them in the hidden "tray"
+# scratchpad instead; Mod+Ctrl+T shows them to click one.
+[[window_rule]]
+match.app_id = "^steam_app_[0-9]+$"
+match.title = "^$"
+default_scratchpad = "tray"
+
 # Steam games (steam_app_<id>): workspace 3, floating, since launchers don't
 # tile well. Games that request fullscreen still get real fullscreen (the
 # default for client requests); leaving it restores the floating window.
@@ -197,3 +206,7 @@ default_floating = true
 [[scratchpad]]
 name = "main"
 layout.mode = "scrolling"
+
+# Wine tray icons (see the rule above)
+[[scratchpad]]
+name = "tray"

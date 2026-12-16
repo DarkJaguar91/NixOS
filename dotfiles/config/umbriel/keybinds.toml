@@ -137,3 +137,4 @@
 "Mod+Space" = "scratchpad-toggle main"
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad main", repeat = false }
 "Mod+Tab" = "scratchpad-focus-next main"
+"Mod+Ctrl+T" = "scratchpad-toggle tray" # Wine/game tray icons
