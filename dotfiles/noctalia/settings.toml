@@ -2,20 +2,9 @@ config_version = 20
 
 [bar.default]
 center = [ "audio_visualizer" ]
-end = [
-    "media",
-    "tray",
-    "notifications",
-    "clipboard",
-    "network",
-    "bluetooth",
-    "volume",
-    "brightness",
-    "battery",
-    "session"
-]
+end = [ "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "session" ]
 margin_ends = 0
-start = [ "launcher", "clock", "workspaces" ]
+start = [ "launcher", "clock", "workspaces", "spacer_2", "media" ]
 
 [lockscreen_widgets]
 enabled = false
@@ -86,6 +75,12 @@ bands = 32
 color_2 = "on_primary"
 show_when_idle = true
 width = 220
+
+[widget.media]
+hide_when_idle = true
+
+[widget.spacer_2]
+type = "spacer"
 
 [widget.workspaces]
 hide_when_empty = true
