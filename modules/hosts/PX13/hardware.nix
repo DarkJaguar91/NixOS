@@ -1,0 +1,40 @@
+# From nixos-generate-config on this machine. CPU bits live in drivers/amd-cpu.nix.
+{
+  flake.modules.nixos.PX13 =
+    { modulesPath, ... }:
+    let
+      root = "/dev/mapper/luks-ba6c0aaf-a132-4761-9e43-1dd0f79c6e51";
+    in
+    {
+      imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
+
+      boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "thunderbolt" "usb_storage" "sd_mod" "sdhci_pci" ];
+
+      boot.initrd.luks.devices."luks-ba6c0aaf-a132-4761-9e43-1dd0f79c6e51".device =
+        "/dev/disk/by-uuid/ba6c0aaf-a132-4761-9e43-1dd0f79c6e51";
+
+      fileSystems."/" = {
+        device = root;
+        fsType = "btrfs";
+      };
+      fileSystems."/home" = {
+        device = root;
+        fsType = "btrfs";
+        options = [ "subvol=home" ];
+      };
+      fileSystems."/nix" = {
+        device = root;
+        fsType = "btrfs";
+        options = [ "subvol=nix" ];
+      };
+      fileSystems."/boot" = {
+        device = "/dev/disk/by-uuid/AF0C-6575";
+        fsType = "vfat";
+        options = [ "fmask=0077" "dmask=0077" ];
+      };
+
+      services.btrfs.autoScrub.enable = true;
+
+      nixpkgs.hostPlatform = "x86_64-linux";
+    };
+}

@@ -1,0 +1,36 @@
+# Neovim with a vendored LazyVim (dotfiles/config/nvim, auto-linked to
+# ~/.config/nvim). Plugins and language servers are managed by lazy.nvim and
+# mason at runtime; this provides the toolchain they expect to find.
+{
+  flake.modules.nixos.base =
+    { pkgs, ... }:
+    {
+      programs.neovim = {
+        enable = true;
+        defaultEditor = true; # EDITOR=nvim
+        viAlias = true;
+        vimAlias = true;
+      };
+
+      environment.systemPackages = with pkgs; [
+        # lazy.nvim / treesitter / mason build and runtime deps
+        gcc
+        gnumake
+        nodejs
+        unzip
+        lazygit
+
+        # search tooling LazyVim assumes
+        ripgrep
+        fd
+
+        # nix language support
+        nil
+        nixd
+        nixfmt
+      ];
+
+      # mason downloads generic-linux LSP binaries; nix-ld lets them run
+      programs.nix-ld.enable = true;
+    };
+}
