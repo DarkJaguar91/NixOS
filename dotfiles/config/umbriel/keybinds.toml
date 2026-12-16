@@ -56,6 +56,15 @@
 "Mod+Shift+Ctrl+J" = "window-move-to-workspace-next"
 "Mod+Shift+Ctrl+K" = "window-move-to-workspace-previous"
 
+# Screenshots (noctalia): region selection, whole monitor, focused window
+"Mod+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Mod+Ctrl+S" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+
+# Screen recording toggles (modules/desktop/screenrecord.nix): press again to stop
+"Mod+R" = { action = "spawn toggle-screenrecord fullscreen", repeat = false }
+"Mod+Shift+R" = { action = "spawn toggle-screenrecord region", repeat = false }
+
 # Window state and layout
 # Cycle this workspace's layout; "stacking" is the floating layout.
 "Mod+Alt+Space" = { action = "workspace-set-layout toggle scrolling dwindle stacking", repeat = false }
@@ -66,8 +75,8 @@
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
-"Mod+R" = "window-cycle-primary-extent"
-"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+W" = "window-cycle-primary-extent"
+"Mod+Shift+W" = "window-cycle-primary-extent-back"
 "Mod+Minus" = "window-modify-primary-extent -0.02"
 "Mod+Equal" = "window-modify-primary-extent +0.02"
 "Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
@@ -78,7 +87,7 @@
 "Mod+Ctrl+Period" = "window-consume-from-right"
 # Needs layout.mode = "dwindle".
 # "Mod+Alt+T" = "layout-toggle-split"
-"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Ctrl+W" = { action = "column-toggle-tabbed", repeat = false }
 "Mod+Alt+Right" = "column-focus-tab-next"
 "Mod+Alt+Left" = "column-focus-tab-previous"
 "Mod+WheelUp" = "window-focus-left"
@@ -99,7 +108,7 @@
 # Move the whole workspace, retaining its name, layout, and windows.
 # "Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"
 # "Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous"
-# "Mod+Ctrl+W" = "workspace-move-to-output current WEB"
+# "Mod+Ctrl+Alt+W" = "workspace-move-to-output current WEB"
 # Return a moved workspace (or all moved workspaces) to its home output.
 # "Mod+Ctrl+H" = "workspace-return-home"
 # "Mod+Ctrl+Shift+H" = "workspace-return-home --all"
