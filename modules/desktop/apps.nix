@@ -8,6 +8,7 @@
 
       environment.systemPackages = with pkgs; [
         kitty # config: dotfiles/config/kitty
+        mpv
         kdePackages.breeze # breeze_cursors
       ];
 
