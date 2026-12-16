@@ -83,13 +83,13 @@ directory = "/home/brandon/Pictures/Wallpapers"
     enabled = true
 
     [wallpaper.default]
-    path = "/home/brandon/Pictures/Wallpapers/wallhaven-ogw8p7.jpg"
+    path = "/home/brandon/Pictures/Wallpapers/wallhaven-lydkg2.jpg"
 
     [wallpaper.last]
-    path = "/home/brandon/Pictures/Wallpapers/wallhaven-ogw8p7.jpg"
+    path = "/home/brandon/Pictures/Wallpapers/wallhaven-lydkg2.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/brandon/Pictures/Wallpapers/wallhaven-ogw8p7.jpg"
+    path = "/home/brandon/Pictures/Wallpapers/wallhaven-lydkg2.jpg"
 
 [widget.audio_visualizer]
 bands = 32
