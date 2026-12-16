@@ -33,5 +33,17 @@
       programs.dconf.enable = true;
 
       dots.links.".local/state/noctalia/settings.toml" = "noctalia/settings.toml";
+
+      # Wallpaper automation rewrites the wallpaper paths in settings.toml on
+      # every rotation. A git clean filter (wired up in .gitattributes) swaps
+      # them for a fixed wallpaper when git reads the file, so rotations never
+      # show as changes. The live file keeps the current wallpaper.
+      programs.git = {
+        enable = true;
+        config.filter.noctalia-wallpaper = {
+          clean = "${pkgs.gnused}/bin/sed -E 's#^( *path = \"[^\"]*/Pictures/Wallpapers/)[^\"]*\"#\\1wallhaven-jel1jq.jpg\"#'";
+          smudge = "cat";
+        };
+      };
     };
 }

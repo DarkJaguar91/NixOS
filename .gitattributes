@@ -1,0 +1,2 @@
+# Pin noctalia wallpaper paths (filter defined in modules/desktop/noctalia.nix)
+dotfiles/noctalia/settings.toml filter=noctalia-wallpaper
