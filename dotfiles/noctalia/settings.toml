@@ -63,8 +63,11 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
         show_unlock_hint = true
         show_weather = true
 
-[shell.panel]
-launcher_placement = "attached"
+[shell]
+polkit_agent = true
+
+    [shell.panel]
+    launcher_placement = "attached"
 
 [theme]
 source = "wallpaper"
@@ -80,13 +83,13 @@ directory = "/home/brandon/Pictures/Wallpapers"
     enabled = true
 
     [wallpaper.default]
-    path = "/home/brandon/Pictures/Wallpapers/wallhaven-jel1jq.jpg"
+    path = "/home/brandon/Pictures/Wallpapers/wallhaven-ogw8p7.jpg"
 
     [wallpaper.last]
-    path = "/home/brandon/Pictures/Wallpapers/wallhaven-jel1jq.jpg"
+    path = "/home/brandon/Pictures/Wallpapers/wallhaven-ogw8p7.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/brandon/Pictures/Wallpapers/wallhaven-jel1jq.jpg"
+    path = "/home/brandon/Pictures/Wallpapers/wallhaven-ogw8p7.jpg"
 
 [widget.audio_visualizer]
 bands = 32
@@ -103,6 +106,3 @@ type = "spacer"
 [widget.workspaces]
 hide_when_empty = true
 style = "focus_hint"
-
-[shell]
-polkit_agent = true
