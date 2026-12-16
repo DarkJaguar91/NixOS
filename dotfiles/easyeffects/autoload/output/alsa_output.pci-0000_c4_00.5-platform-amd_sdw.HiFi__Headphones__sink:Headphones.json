@@ -1,0 +1,6 @@
+{
+    "device": "alsa_output.pci-0000_c4_00.5-platform-amd_sdw.HiFi__Headphones__sink",
+    "device-description": "Audio Coprocessor Headphones",
+    "device-profile": "Headphones",
+    "preset-name": "Aria 2"
+}
