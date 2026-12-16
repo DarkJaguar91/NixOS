@@ -66,6 +66,21 @@ source = "wallpaper"
     builtin_ids = [ "btop", "gtk3", "gtk4", "kitty", "qt", "umbriel" ]
     community_ids = [ "claude-code", "steam" ]
 
+[wallpaper]
+directory = "/home/brandon/Pictures/Wallpapers"
+
+    [wallpaper.automation]
+    enabled = true
+
+    [wallpaper.default]
+    path = "/home/brandon/Pictures/Wallpapers/wallhaven-7jmkgy.png"
+
+    [wallpaper.last]
+    path = "/home/brandon/Pictures/Wallpapers/wallhaven-7jmkgy.png"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/brandon/Pictures/Wallpapers/wallhaven-7jmkgy.png"
+
 [widget.audio_visualizer]
 bands = 32
 color_2 = "on_primary"

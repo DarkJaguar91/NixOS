@@ -57,6 +57,8 @@
 "Mod+Shift+Ctrl+K" = "window-move-to-workspace-previous"
 
 # Window state and layout
+# Cycle this workspace's layout; "stacking" is the floating layout.
+"Mod+Alt+Space" = { action = "workspace-set-layout toggle scrolling dwindle stacking", repeat = false }
 "Mod+T" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
@@ -121,8 +123,8 @@
 "Mod+Shift+7" = "window-move-to-workspace --index 7"
 "Mod+Shift+8" = "window-move-to-workspace --index 8"
 "Mod+Shift+9" = "window-move-to-workspace --index 9"
-# Scratchpad
-"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
-"Mod+Space" = "scratchpad-toggle"
-"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
-"Mod+Tab" = "scratchpad-focus-next"
+# Scratchpad "main" (scrolling layout, see window-rules.toml)
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad main", repeat = false }
+"Mod+Space" = "scratchpad-toggle main"
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad main", repeat = false }
+"Mod+Tab" = "scratchpad-focus-next main"

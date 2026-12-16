@@ -1,2 +1,6 @@
 result
 result-*
+
+# Colour files noctalia regenerates on every wallpaper/scheme change
+dotfiles/config/kitty/themes/noctalia.conf
+dotfiles/config/umbriel/noctalia.toml

@@ -151,3 +151,49 @@ default_pinned = true
 # border_width = 0
 # corner_radius = 0
 # shadow = false
+
+# ==============================================================================
+# App workspaces (positions; outputs.toml keeps at least 3)
+# Firefox browser windows only (titles end in "Mozilla Firefox"), so
+# Picture-in-Picture and other pop-ups stay where they were opened.
+[[window_rule]]
+match.app_id = "^firefox$"
+match.title = "Mozilla Firefox( Private Browsing)?$"
+default_workspace = 1
+
+# Picture-in-Picture video floats above other windows
+[[window_rule]]
+match.app_id = "^firefox$"
+match.title = "^Picture-in-Picture$"
+default_floating = true
+default_pinned = true
+
+[[window_rule]]
+match.app_id = "^discord$"
+default_workspace = 2
+
+# Steam client: workspace 3, tiled as normal
+[[window_rule]]
+match.app_id = "^steam$"
+default_workspace = 3
+
+# Steam Friends List always floats
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = "^Friends List$"
+default_floating = true
+
+# Steam games (steam_app_<id>): workspace 3, floating, since launchers don't
+# tile well. Games that request fullscreen still get real fullscreen (the
+# default for client requests); leaving it restores the floating window.
+[[window_rule]]
+match.app_id = "^steam_app_[0-9]+$"
+default_workspace = 3
+default_floating = true
+
+# ==============================================================================
+# Scratchpad used by the Mod+Space binds. A named scratchpad keeps its layout;
+# the built-in default one is always stacking.
+[[scratchpad]]
+name = "main"
+layout.mode = "scrolling"

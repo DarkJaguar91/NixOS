@@ -1,9 +1,11 @@
 # Strix Halo APU quirks (carried over from the previous config).
+# The display workarounds are commented out to test whether 7.3 still needs
+# them: re-enable one if flicker, white screens or freezes come back.
 {
   flake.modules.nixos.PX13.boot.kernelParams = [
-    "amdgpu.sg_display=0" # scatter/gather display: flicker/white screens on APUs
-    "amdgpu.abmlevel=0" # no adaptive backlight: it shifts colours on the OLED
-    "amdgpu.dcdebugmask=0x600" # disable PSR / panel replay: flicker and freezes
+    # "amdgpu.sg_display=0" # scatter/gather display: flicker/white screens on APUs
+    # "amdgpu.abmlevel=0" # no adaptive backlight: it shifts colours on the OLED
+    # "amdgpu.dcdebugmask=0x600" # disable PSR / panel replay: flicker and freezes
     "iommu=pt"
 
     # 128 GiB unified memory: keep the BIOS VRAM carve-out at its minimum and

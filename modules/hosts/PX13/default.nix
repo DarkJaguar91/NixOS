@@ -10,6 +10,7 @@
       desktop
       amd-cpu
       amd-gpu
+      gaming
     ];
   };
 
