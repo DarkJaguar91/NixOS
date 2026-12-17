@@ -1,10 +1,16 @@
 # Plain Steam, plus ProtonPlus to install Proton-GE & co. and MangoHud for an
 # FPS/temps overlay (per game: launch options `mangohud %command%`).
+# GameMode raises CPU/GPU performance while a game runs (per game: launch
+# options `gamemoderun %command%`, combine as `gamemoderun mangohud %command%`).
+{ config, ... }:
 {
   flake.modules.nixos.gaming =
     { pkgs, ... }:
     {
       programs.steam.enable = true;
+      programs.gamemode.enable = true;
+      # the group may switch the CPU governor / GPU clocks without a prompt
+      users.users.${config.meta.owner.username}.extraGroups = [ "gamemode" ];
 
       environment.systemPackages = with pkgs; [
         protonplus

@@ -86,6 +86,42 @@
         '';
       };
 
+      # Shared by tablet-kbd-backlight and tablet-mode: finds the
+      # SW_TABLET_MODE switch, calls apply(tablet) with the current state and
+      # again on every change. Exits with NO_DEVICE when the hardware is
+      # missing, which the services treat as "don't restart".
+      watchTabletSwitch = ''
+        import fcntl
+        import sys
+
+        import evdev
+        from evdev import ecodes as e
+
+        NO_DEVICE = ${toString noDevice}
+        EVIOCGSW_8 = 0x8008451B  # _IOC(_IOC_READ, 'E', 0x1b, 8)
+
+
+        def watch(apply):
+            dev = next(
+                (
+                    d
+                    for d in map(evdev.InputDevice, evdev.list_devices())
+                    if e.SW_TABLET_MODE in d.capabilities().get(e.EV_SW, [])
+                ),
+                None,
+            )
+            if dev is None:
+                print("no readable SW_TABLET_MODE device found", file=sys.stderr)
+                sys.exit(NO_DEVICE)
+            buf = bytearray(8)
+            fcntl.ioctl(dev.fd, EVIOCGSW_8, buf)
+            apply(bool(buf[e.SW_TABLET_MODE // 8] >> (e.SW_TABLET_MODE % 8) & 1))
+            for ev in dev.read_loop():
+                if ev.type == e.EV_SW and ev.code == e.SW_TABLET_MODE:
+                    apply(ev.value == 1)
+      '';
+      noDevice = 3;
+
       tabletKbdBacklight =
         pkgs.writers.writePython3 "tablet-kbd-backlight"
           {
@@ -93,27 +129,14 @@
             flakeIgnore = [ "E501" ];
           }
           ''
-            import fcntl
             import pathlib
-            import sys
 
-            import evdev
-            from evdev import ecodes as e
+            ${watchTabletSwitch}
 
             LEDS = list(pathlib.Path("/sys/class/leds").glob("*::kbd_backlight"))
-            EVIOCGSW_8 = 0x8008451B  # _IOC(_IOC_READ, 'E', 0x1b, 8)
-
-
-            def has_tablet_switch(dev):
-                return e.SW_TABLET_MODE in dev.capabilities().get(e.EV_SW, [])
-
-
-            dev = next(
-                (d for d in map(evdev.InputDevice, evdev.list_devices()) if has_tablet_switch(d)),
-                None,
-            )
-            if dev is None or not LEDS:
-                sys.exit("no SW_TABLET_MODE device or kbd_backlight LED found")
+            if not LEDS:
+                print("no kbd_backlight LED found", file=sys.stderr)
+                sys.exit(NO_DEVICE)
 
             saved = {}
 
@@ -130,13 +153,7 @@
                         f.write_text(str(saved.pop(led)))
 
 
-            buf = bytearray(8)
-            fcntl.ioctl(dev.fd, EVIOCGSW_8, buf)
-            apply(bool(buf[e.SW_TABLET_MODE // 8] >> (e.SW_TABLET_MODE % 8) & 1))
-
-            for ev in dev.read_loop():
-                if ev.type == e.EV_SW and ev.code == e.SW_TABLET_MODE:
-                    apply(ev.value == 1)
+            watch(apply)
           '';
 
       # Runs in the user session (the udev rule below gives it read access to
@@ -149,27 +166,11 @@
             flakeIgnore = [ "E501" ];
           }
           ''
-            import fcntl
             import subprocess
-            import sys
 
-            import evdev
-            from evdev import ecodes as e
+            ${watchTabletSwitch}
 
             KEY = "/org/gnome/desktop/a11y/applications/screen-keyboard-enabled"
-            EVIOCGSW_8 = 0x8008451B  # _IOC(_IOC_READ, 'E', 0x1b, 8)
-
-
-            def has_tablet_switch(dev):
-                return e.SW_TABLET_MODE in dev.capabilities().get(e.EV_SW, [])
-
-
-            dev = next(
-                (d for d in map(evdev.InputDevice, evdev.list_devices()) if has_tablet_switch(d)),
-                None,
-            )
-            if dev is None:
-                sys.exit("no readable SW_TABLET_MODE device found")
 
 
             def apply(tablet):
@@ -180,13 +181,7 @@
                 )
 
 
-            buf = bytearray(8)
-            fcntl.ioctl(dev.fd, EVIOCGSW_8, buf)
-            apply(bool(buf[e.SW_TABLET_MODE // 8] >> (e.SW_TABLET_MODE % 8) & 1))
-
-            for ev in dev.read_loop():
-                if ev.type == e.EV_SW and ev.code == e.SW_TABLET_MODE:
-                    apply(ev.value == 1)
+            watch(apply)
           '';
 
       # lisgd on the built-in (non-USB) touchscreen. Size and rotation are
@@ -277,7 +272,8 @@
         wantedBy = [ "multi-user.target" ];
         serviceConfig = {
           ExecStart = tabletKbdBacklight;
-          Restart = "always";
+          Restart = "on-failure";
+          RestartPreventExitStatus = noDevice;
           RestartSec = 2;
         };
       };
@@ -314,7 +310,8 @@
           wantedBy = [ "umbriel-session.target" ];
           serviceConfig = {
             ExecStart = tabletMode;
-            Restart = "always";
+            Restart = "on-failure";
+            RestartPreventExitStatus = noDevice;
             RestartSec = 2;
           };
         };

@@ -4,11 +4,22 @@
     { modulesPath, ... }:
     let
       root = "/dev/mapper/luks-ba6c0aaf-a132-4761-9e43-1dd0f79c6e51";
+      btrfsOptions = [
+        "compress=zstd"
+        "noatime"
+      ];
     in
     {
       imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
-      boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "thunderbolt" "usb_storage" "sd_mod" "sdhci_pci" ];
+      boot.initrd.availableKernelModules = [
+        "nvme"
+        "xhci_pci"
+        "thunderbolt"
+        "usb_storage"
+        "sd_mod"
+        "sdhci_pci"
+      ];
 
       boot.initrd.luks.devices."luks-ba6c0aaf-a132-4761-9e43-1dd0f79c6e51" = {
         device = "/dev/disk/by-uuid/ba6c0aaf-a132-4761-9e43-1dd0f79c6e51";
@@ -19,24 +30,31 @@
         bypassWorkqueues = true;
       };
 
+      # zstd: btrfs samples each file first and stores already-compressed
+      # data (most game assets) as-is; only new writes get compressed.
+      # noatime: reading a file doesn't write its access time back.
       fileSystems."/" = {
         device = root;
         fsType = "btrfs";
+        options = btrfsOptions;
       };
       fileSystems."/home" = {
         device = root;
         fsType = "btrfs";
-        options = [ "subvol=home" ];
+        options = [ "subvol=home" ] ++ btrfsOptions;
       };
       fileSystems."/nix" = {
         device = root;
         fsType = "btrfs";
-        options = [ "subvol=nix" ];
+        options = [ "subvol=nix" ] ++ btrfsOptions;
       };
       fileSystems."/boot" = {
         device = "/dev/disk/by-uuid/AF0C-6575";
         fsType = "vfat";
-        options = [ "fmask=0077" "dmask=0077" ];
+        options = [
+          "fmask=0077"
+          "dmask=0077"
+        ];
       };
 
       services.btrfs.autoScrub.enable = true;

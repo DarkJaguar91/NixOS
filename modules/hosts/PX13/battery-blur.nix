@@ -9,9 +9,14 @@
         name = "umbriel-blur-on-ac";
         runtimeInputs = [ pkgs.upower ];
         text = ''
+          # the wall charger is the supply of type Mains (AC0 here)
+          ac=""
+          for s in /sys/class/power_supply/*; do
+            [ "$(cat "$s/type")" = Mains ] && ac=$s && break
+          done
           last=""
           apply() {
-            if [ "$(cat /sys/class/power_supply/AC0/online)" = 1 ]; then want=true; else want=false; fi
+            if [ -n "$ac" ] && [ "$(cat "$ac/online")" = 1 ]; then want=true; else want=false; fi
             [ "$want" = "$last" ] && return
             if /run/current-system/sw/bin/umbriel config set appearance.blur.enabled "$want"; then
               last=$want
