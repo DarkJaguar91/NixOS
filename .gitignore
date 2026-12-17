@@ -5,3 +5,6 @@ result-*
 dotfiles/config/kitty/themes/noctalia.conf
 dotfiles/config/umbriel/noctalia.toml
 dotfiles/config/yazi/flavors/
+dotfiles/kitty/themes/noctalia.conf
+dotfiles/nvim/lua/matugen.lua
+dotfiles/yazi/flavors/
