@@ -4,7 +4,7 @@ config_version = 20
 center = [ "audio_visualizer" ]
 end = [ "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "session" ]
 margin_ends = 0
-start = [ "launcher", "clock", "workspaces", "spacer_2", "media" ]
+start = [ "launcher", "wallpaper", "clock", "workspaces", "spacer_2", "media" ]
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
@@ -37,11 +37,11 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 1152.0
-    cy = 1294.4000244140625
+    cx = 1082.5
+    cy = 1216.19677734375
     output = "eDP-1"
-    placement_height = 1440.0
-    placement_width = 2304.0
+    placement_height = 1353.0
+    placement_width = 2165.0
     rotation = 0.0
     type = "login_box"
 

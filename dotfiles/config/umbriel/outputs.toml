@@ -21,7 +21,7 @@
 
 # Asus ProArt PX13: 13.3" 2880x1800 OLED (eDP-1)
 [output."Samsung Display Corp. ATNA33AA08-0  Unknown"]
-scale = 1.25
+scale = 1.33
 hdr = "auto" # HDR only for fullscreen content that carries HDR metadata
 min_workspaces = 3 # 1 browser, 2 chat, 3 games (window-rules.toml)
 bit_depth = 10 # 10-bit SDR rendering: smoother gradients/blur; HDR is 10-bit regardless
