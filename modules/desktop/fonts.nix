@@ -12,9 +12,15 @@
           noto-fonts-color-emoji
         ];
         fontconfig.defaultFonts = {
-          sansSerif = [ "Ubuntu Nerd Font" "Noto Sans" ];
+          sansSerif = [
+            "Ubuntu Nerd Font"
+            "Noto Sans"
+          ];
           serif = [ "Noto Serif" ];
-          monospace = [ "UbuntuMono Nerd Font" "Noto Sans Mono" ];
+          monospace = [
+            "UbuntuMono Nerd Font"
+            "Noto Sans Mono"
+          ];
           emoji = [ "Noto Color Emoji" ];
         };
       };

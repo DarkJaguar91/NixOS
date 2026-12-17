@@ -25,7 +25,12 @@ let
 in
 {
   flake.modules.nixos.base =
-    { config, lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       cfg = config.dots;
       user = config.users.users.${cfg.user};
@@ -43,7 +48,10 @@ in
 
       sync = pkgs.writeShellApplication {
         name = "dots-sync";
-        runtimeInputs = [ pkgs.coreutils pkgs.gnugrep ];
+        runtimeInputs = [
+          pkgs.coreutils
+          pkgs.gnugrep
+        ];
         text = vars + ''
           stamp=$(date +%Y%m%d-%H%M%S)
           retention=${toString cfg.backupRetentionDays}
@@ -169,9 +177,9 @@ in
 
         assertions = [
           {
-            assertion = lib.all (
-              p: !(lib.hasPrefix "/" p) && !(lib.elem ".." (lib.splitString "/" p))
-            ) (lib.attrNames cfg.links ++ lib.attrValues cfg.links);
+            assertion = lib.all (p: !(lib.hasPrefix "/" p) && !(lib.elem ".." (lib.splitString "/" p))) (
+              lib.attrNames cfg.links ++ lib.attrValues cfg.links
+            );
             message = "dots.links: paths must be relative and must not contain '..'";
           }
         ];

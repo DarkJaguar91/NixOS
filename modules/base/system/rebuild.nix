@@ -13,7 +13,12 @@ let
 in
 {
   flake.modules.nixos.base =
-    { config, lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       host = config.networking.hostName;
       nh = pkgs.symlinkJoin {

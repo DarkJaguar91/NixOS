@@ -8,7 +8,10 @@ in
       isNormalUser = true;
       description = owner.fullName;
       inherit (owner) home;
-      extraGroups = [ "networkmanager" "wheel" ];
+      extraGroups = [
+        "networkmanager"
+        "wheel"
+      ];
     };
     security.sudo.wheelNeedsPassword = false;
   };

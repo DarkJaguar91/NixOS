@@ -18,7 +18,10 @@
         description = "EasyEffects audio processing";
         wantedBy = [ "graphical-session.target" ];
         partOf = [ "graphical-session.target" ];
-        after = [ "graphical-session.target" "pipewire.service" ];
+        after = [
+          "graphical-session.target"
+          "pipewire.service"
+        ];
         serviceConfig = {
           ExecStart = "${pkgs.easyeffects}/bin/easyeffects --service-mode --hide-window";
           Restart = "on-failure";

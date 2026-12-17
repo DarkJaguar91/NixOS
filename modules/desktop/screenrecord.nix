@@ -7,7 +7,15 @@
     { lib, pkgs, ... }:
     let
       toggle-screenrecord = pkgs.writeShellScriptBin "toggle-screenrecord" ''
-        export PATH=${lib.makeBinPath [ pkgs.wl-screenrec pkgs.slurp pkgs.libnotify pkgs.procps pkgs.coreutils ]}:$PATH
+        export PATH=${
+          lib.makeBinPath [
+            pkgs.wl-screenrec
+            pkgs.slurp
+            pkgs.libnotify
+            pkgs.procps
+            pkgs.coreutils
+          ]
+        }:$PATH
         PIDFILE="''${XDG_RUNTIME_DIR:-/tmp}/umbriel-screenrecord.pid"
         MODE="''${1:-fullscreen}"
         VIDEOS_DIR="$HOME/Videos/Recordings"

@@ -23,6 +23,9 @@
         })
       ];
 
-      xdg.mime.defaultApplications."inode/directory" = [ "yazi-kitty.desktop" "thunar.desktop" ];
+      xdg.mime.defaultApplications."inode/directory" = [
+        "yazi-kitty.desktop"
+        "thunar.desktop"
+      ];
     };
 }
