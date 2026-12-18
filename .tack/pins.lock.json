@@ -15,6 +15,14 @@
     "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
     "lastModified": 1788467110
   },
+  "luciole": {
+    "type": "github",
+    "owner": "noctalia-dev",
+    "repo": "luciole",
+    "rev": "0005e9057087d3924fe3b6f061bb8d81057f8e19",
+    "narHash": "sha256-OrLo4gV0JF9kNYSeZpy0Vk8KW3YjuUJMsdZsdd/wTZQ=",
+    "lastModified": 1797257131
+  },
   "nixpkgs": {
     "type": "github",
     "owner": "nixos",

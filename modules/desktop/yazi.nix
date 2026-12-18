@@ -25,7 +25,7 @@
 
       xdg.mime.defaultApplications."inode/directory" = [
         "yazi-kitty.desktop"
-        "thunar.desktop"
+        "dev.noctalia.luciole.desktop"
       ];
     };
 }
