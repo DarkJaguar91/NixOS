@@ -19,9 +19,9 @@
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "58ac2f0e900fb9d4929b18f4e4c5864aeabeb978",
-    "narHash": "sha256-cYyke1a3amlesLdu33moyhg7741pkxk5mSHfta6kYyo=",
-    "lastModified": 1797243615
+    "rev": "d33083e70a19ddc785e800fe616d5458c4651efb",
+    "narHash": "sha256-L+QR2/Mrnz3s/osFfYnHwhWvRuLm4gRwi0CdcWtnN8Y=",
+    "lastModified": 1797538450
   },
   "noctalia": {
     "type": "github",
@@ -43,9 +43,9 @@
     "type": "git",
     "url": "https://github.com/noctalia-dev/umbriel",
     "ref": "HEAD",
-    "rev": "cb1073bddc9d0f3043e954751c61514d3534ce17",
-    "narHash": "sha256-T5E6qexKamhDbnWgOfN/QK9RQA8lyuYC2ySdnDNzZLM=",
-    "lastModified": 1797387490,
+    "rev": "99191ca5d82b8823a97da71b8693c8f7fb2d90f3",
+    "narHash": "sha256-KI06YypT15HEoeKMgfNnohrxommcyHab+ROp20c/nf8=",
+    "lastModified": 1797567629,
     "submodules": true
   }
 }

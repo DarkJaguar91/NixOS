@@ -8,6 +8,7 @@
 
       environment.systemPackages = with pkgs; [
         kitty # config: dotfiles/config/kitty
+        discord
         mpv
         yt-dlp # lets mpv play YouTube etc. URLs
         kdePackages.breeze # breeze_cursors
