@@ -7,13 +7,18 @@
       programs.firefox.enable = true;
 
       environment.systemPackages = with pkgs; [
-        kitty # config: dotfiles/config/kitty
+        kitty
         discord
         mpv
         yt-dlp # lets mpv play YouTube etc. URLs
         pulseaudio # pactl only (PipeWire is the server); haptics app needs it
         kdePackages.breeze # breeze_cursors
       ];
+
+      dots.links = {
+        ".config/kitty" = "config/kitty";
+        ".config/mpv" = "config/mpv";
+      };
 
       environment.sessionVariables = {
         # chromium/electron apps run native Wayland

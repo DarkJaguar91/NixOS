@@ -23,6 +23,7 @@
 #   left/right to focus the window to the right/left (content follows the
 #   fingers). lisgd doesn't grab the device, so the touches still reach the
 #   window underneath. auto-rotate restarts it so gestures follow rotation.
+#   Umbriel only; the rest follows whichever compositor desktop.compositor picks.
 #
 # Keyboard/touchpad suppression when folded is libinput's job: it disables
 # the built-in ones itself whenever the kernel reports SW_TABLET_MODE.
@@ -31,8 +32,14 @@
 # entering tablet mode and restores the previous level on leaving it.
 {
   flake.modules.nixos.PX13 =
-    { pkgs, lib, ... }:
+    {
+      config,
+      pkgs,
+      lib,
+      ...
+    }:
     let
+      session = config.desktop.sessionTarget;
       panel = "eDP-1";
       lockFile = ''"''${XDG_RUNTIME_DIR:-/tmp}/rotation-lock"'';
 
@@ -281,9 +288,9 @@
       systemd.user.services = {
         auto-rotate = {
           description = "Rotate the built-in panel to follow the accelerometer";
-          partOf = [ "umbriel-session.target" ];
-          after = [ "umbriel-session.target" ];
-          wantedBy = [ "umbriel-session.target" ];
+          partOf = [ session ];
+          after = [ session ];
+          wantedBy = [ session ];
           serviceConfig = {
             ExecStart = lib.getExe autoRotate;
             Restart = "on-failure";
@@ -293,9 +300,9 @@
 
         squeekboard = {
           description = "On-screen keyboard (shown on text focus in tablet mode)";
-          partOf = [ "umbriel-session.target" ];
-          after = [ "umbriel-session.target" ];
-          wantedBy = [ "umbriel-session.target" ];
+          partOf = [ session ];
+          after = [ session ];
+          wantedBy = [ session ];
           serviceConfig = {
             ExecStart = lib.getExe pkgs.squeekboard;
             Restart = "on-failure";
@@ -305,9 +312,9 @@
 
         tablet-mode = {
           description = "On-screen keyboard and touch gestures only in tablet mode";
-          partOf = [ "umbriel-session.target" ];
-          after = [ "umbriel-session.target" ];
-          wantedBy = [ "umbriel-session.target" ];
+          partOf = [ session ];
+          after = [ session ];
+          wantedBy = [ session ];
           serviceConfig = {
             ExecStart = tabletMode;
             Restart = "on-failure";
@@ -317,10 +324,10 @@
         };
 
         # Started and stopped by tablet-mode, so no wantedBy.
-        tablet-gestures = {
+        tablet-gestures = lib.mkIf config.desktop.compositors.umbriel.enable {
           description = "Touchscreen gestures (lisgd)";
-          partOf = [ "umbriel-session.target" ];
-          after = [ "umbriel-session.target" ];
+          partOf = [ session ];
+          after = [ session ];
           serviceConfig = {
             ExecStart = lib.getExe tabletGestures;
             Restart = "on-failure";

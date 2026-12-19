@@ -1,4 +1,4 @@
-# Neovim with a vendored LazyVim (dotfiles/config/nvim, auto-linked to
+# Neovim with a vendored LazyVim (dotfiles/config/nvim, linked to
 # ~/.config/nvim). Plugins and language servers are managed by lazy.nvim and
 # mason at runtime; this provides the toolchain they expect to find.
 {
@@ -34,5 +34,7 @@
 
       # mason downloads generic-linux LSP binaries; nix-ld lets them run
       programs.nix-ld.enable = true;
+
+      dots.links.".config/nvim" = "config/nvim";
     };
 }

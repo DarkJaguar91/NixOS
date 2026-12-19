@@ -16,6 +16,7 @@
         protonplus
         mangohud
       ];
+      dots.links.".config/MangoHud" = "config/MangoHud";
 
       # Steam expects ~/.steam/steam and ~/.steam/root to be links to its data
       # dir. If anything writes into ~/.steam/steam first (noctalia's Steam

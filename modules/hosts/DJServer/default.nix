@@ -101,10 +101,6 @@
           ${config.services.netbird.clients.default.interface}.allowedTCPPorts = tcp;
         };
 
-      # Headless: skip the desktop configs in dotfiles/config (kitty, umbriel, ...).
-      dots.autoLinkConfig = false;
-      dots.links.".config/nvim" = "config/nvim";
-
       # Keep: decides postgres 17 for immich, among other state formats.
       system.stateVersion = "26.05";
     };

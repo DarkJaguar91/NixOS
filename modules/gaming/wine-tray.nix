@@ -10,10 +10,15 @@
 #     It targets windows by id (`--window`) and never changes focus: moving a
 #     focused window races with Wine handing focus to the game's main window.
 # Clicking the very bottom-right corner hits the icon (e.g. to restore a
-# launcher that minimized to the tray).
+# launcher that minimized to the tray). Umbriel only (desktop.compositor).
 {
   flake.modules.nixos.gaming =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       parker = pkgs.writeShellApplication {
         name = "wine-tray-parker";
@@ -37,7 +42,8 @@
         '';
       };
     in
-    {
+    # `or`: gaming may land on a host without the desktop module
+    lib.mkIf (config.desktop.compositors.umbriel.enable or false) {
       systemd.user.services.wine-tray-parker = {
         description = "Move Wine tray-icon windows out of the way";
         partOf = [ "umbriel-session.target" ];

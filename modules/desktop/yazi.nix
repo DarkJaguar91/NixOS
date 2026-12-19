@@ -1,6 +1,6 @@
 # Yazi (terminal file manager) as the default for folders, opened in kitty.
 # ripdrag gives it drag-and-drop: select files, Alt+D, drag them out of the
-# small window into another app. Config: dotfiles/config/yazi.
+# small window into another app.
 {
   flake.modules.nixos.desktop =
     { pkgs, ... }:
@@ -22,6 +22,8 @@
           noDisplay = true;
         })
       ];
+
+      dots.links.".config/yazi" = "config/yazi";
 
       xdg.mime.defaultApplications."inode/directory" = [
         "yazi-kitty.desktop"

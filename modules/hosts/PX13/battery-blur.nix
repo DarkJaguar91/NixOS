@@ -1,9 +1,15 @@
 # Window blur costs GPU time on every frame that changes behind a blurred
 # window. Turn it off at runtime while on battery and back on with AC
 # (`umbriel config set` changes the running session only, not the files).
+# Umbriel only (desktop.compositor).
 {
   flake.modules.nixos.PX13 =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       blurOnAc = pkgs.writeShellApplication {
         name = "umbriel-blur-on-ac";
@@ -27,7 +33,7 @@
         '';
       };
     in
-    {
+    lib.mkIf config.desktop.compositors.umbriel.enable {
       systemd.user.services.umbriel-blur-on-ac = {
         description = "Window blur only on AC power";
         partOf = [ "umbriel-session.target" ];

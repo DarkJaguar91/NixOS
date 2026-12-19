@@ -2,8 +2,9 @@
 # dotfiles/ directory. Links point at the checkout, not the nix store, so
 # edits apply live; only adding or removing a link needs a rebuild.
 #
-#   dotfiles/config/<name>  is linked to ~/.config/<name> automatically.
-#   Anything else:  dots.links.".bashrc" = "bashrc";   (home-relative = dotfiles-relative)
+# Nothing is linked automatically: the module that sets an app up declares
+# its links next to it, so a host gets exactly the configs of what it runs.
+#   dots.links.".config/kitty" = "config/kitty";   (home-relative = dotfiles-relative)
 #
 # Linking runs as a oneshot service (as the user, after /home is mounted) on
 # boot and whenever the link set changes on switch. It:
@@ -13,15 +14,10 @@
 #   - removes links that are no longer declared, if they still point into the repo
 #
 # `dots-status` shows the state of every link and any backups still kept.
-#
-# Which entries get auto-linked is read from the checkout being evaluated,
-# but links point at dots.root (meta.repoPath). Building from another
-# checkout warns, since the two can disagree.
-{ config, self, ... }:
+# Links always point at dots.root (meta.repoPath), whichever checkout is built.
+{ config, ... }:
 let
   inherit (config) meta;
-  # Read at eval time to discover auto-linked entries.
-  repoConfigDir = "${self.outPath}/dotfiles/config";
 in
 {
   flake.modules.nixos.base =
@@ -132,8 +128,6 @@ in
           exit "$bad"
         '';
       };
-
-      autoEntries = if builtins.pathExists repoConfigDir then builtins.readDir repoConfigDir else { };
     in
     {
       options.dots = {
@@ -156,25 +150,9 @@ in
           default = 30;
           description = "Delete backups made by dots after this many days. 0 keeps them forever.";
         };
-        autoLinkConfig = lib.mkOption {
-          type = lib.types.bool;
-          default = true;
-          description = "Link every entry of dotfiles/config/ into ~/.config/.";
-        };
       };
 
       config = {
-        dots.links = lib.mkIf cfg.autoLinkConfig (
-          lib.mapAttrs' (
-            name: _: lib.nameValuePair ".config/${name}" (lib.mkDefault "config/${name}")
-          ) autoEntries
-        );
-
-        warnings = lib.optional (self.outPath != meta.repoPath) ''
-          dots: evaluating from ${self.outPath}, but links point into ${cfg.root}.
-          Auto-linked entries were read from this checkout and may not exist there.
-        '';
-
         assertions = [
           {
             assertion = lib.all (p: !(lib.hasPrefix "/" p) && !(lib.elem ".." (lib.splitString "/" p))) (
