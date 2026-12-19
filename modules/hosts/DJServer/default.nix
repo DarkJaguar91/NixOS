@@ -24,8 +24,10 @@
       # Base leaves NetworkManager to desktops; here it owns the bond below.
       networking.networkmanager.enable = true;
 
-      # Both ethernet ports bonded into one logical interface; balance-alb
-      # needs no switch support.
+      # Both ethernet ports bonded into one logical interface. active-backup:
+      # all traffic on port1, port2 takes over only if port1 loses link.
+      # balance-alb stalled streams to clients on the TP-Link Deco mesh (it
+      # answers from two MACs for one IP); Deco has no LACP for 802.3ad.
       networking.networkmanager.ensureProfiles.profiles = {
         bond0 = {
           connection = {
@@ -34,7 +36,8 @@
             interface-name = "bond0";
           };
           bond = {
-            mode = "balance-alb";
+            mode = "active-backup";
+            primary = "enp94s0";
             miimon = "100";
           };
           # Pin the bond to port1's permanent MAC; otherwise the kernel makes
