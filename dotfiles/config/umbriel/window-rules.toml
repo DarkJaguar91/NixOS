@@ -183,14 +183,6 @@ match.app_id = "^steam$"
 match.title = "^Friends List$"
 default_floating = true
 
-# Wine tray icons: untitled steam_app_* windows are invisible. This is an
-# appearance rule, so it re-applies live as Wine finishes setting the window
-# up. modules/gaming/wine-tray.nix also moves them into the bottom-right corner.
-[[window_rule]]
-match.app_id = "^steam_app_[0-9]+$"
-match.title = "^$"
-opacity = 0.0
-
 # Steam games (steam_app_<id>): workspace 3, floating, since launchers don't
 # tile well. Games that request fullscreen still get real fullscreen (the
 # default for client requests); leaving it restores the floating window.
@@ -205,7 +197,3 @@ default_floating = true
 [[scratchpad]]
 name = "main"
 layout.mode = "scrolling"
-
-# Spare scratchpad for stray windows (Mod+Ctrl+T shows it).
-[[scratchpad]]
-name = "tray"

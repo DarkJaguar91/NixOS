@@ -55,5 +55,13 @@
     "narHash": "sha256-KI06YypT15HEoeKMgfNnohrxommcyHab+ROp20c/nf8=",
     "lastModified": 1797567629,
     "submodules": true
+  },
+  "xembsni": {
+    "type": "github",
+    "owner": "jmylchreest",
+    "repo": "xembsni",
+    "rev": "1501eb54a145ba36abd8c35eadc90370e69e4de4",
+    "narHash": "sha256-X0NI2v9fz5leFDRaUoClAevT2wDvFzgg5MFnI6e33BE=",
+    "lastModified": 1794392400
   }
 }
