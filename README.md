@@ -26,7 +26,7 @@ modules/
     dev.nix                    neovim, git, uv, ...       -> dev
     fun.nix                    terminal toys              -> fun
     gui.nix                    GUI apps, blueman, gvfs    -> gui
-    gaming.nix                 Steam, ProtonPlus          -> gaming
+    gaming.nix                 Steam, ProtonPlus, GameMode -> gaming
     media.nix                  Discord                    -> media
   system/                      boot, nix, networking,     -> base
                                locale, services
@@ -34,6 +34,7 @@ modules/
   hardware/gpu-{amd,intel,nvidia}.nix                     -> gpu-<vendor>
   users/owner.nix              owner account, /etc/nixos  -> owner
   system/dots.nix              dots.files / dots.directories symlinks -> base
+  system/maintenance.nix       smartd, btrfs scrub, fwupd, journal cap -> base (+gui alerts)
   system/disko.nix             enables disko (layouts are per host) -> disko
   desktop/ryoku-dots.nix       user.toml link, ryoku-backup/-restore -> ryoku
   desktop/ryoku.nix            Ryoku desktop + settings   -> ryoku
