@@ -7,6 +7,7 @@
         neovim
         claude-code
         git
+        gh
         uv
       ];
     };

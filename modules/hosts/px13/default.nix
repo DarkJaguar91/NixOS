@@ -11,6 +11,8 @@
       dev
       fun
       gui
+      gaming
+      media
       gpu-amd
       px13
     ];

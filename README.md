@@ -25,12 +25,16 @@ modules/
     dev.nix                    neovim, git, uv, ...       -> dev
     fun.nix                    terminal toys              -> fun
     gui.nix                    GUI apps, blueman, gvfs    -> gui
+    gaming.nix                 Steam, ProtonPlus          -> gaming
+    media.nix                  Discord                    -> media
   system/                      boot, nix, networking,     -> base
                                locale, services
   hardware/graphics.nix        shared graphics stack      -> base
   hardware/gpu-{amd,intel,nvidia}.nix                     -> gpu-<vendor>
   users/brandon.nix            the brandon account        -> brandon
   desktop/ryoku.nix            Ryoku desktop + settings   -> ryoku
+  desktop/xembedsniproxy.nix   X11 tray icons -> SNI      -> gui
+  desktop/_xembedsniproxy-package.nix   pinned build (see file)
   shell/helpers.nix            rebuild/update/clean fns   -> base
   hosts/px13/
     default.nix                nixosConfigurations.PX13 + px13 aspect
@@ -40,7 +44,7 @@ modules/
 
 Several files can add to the same aspect (everything tagged `base` above
 merges into one module). `base` stays safe for a headless machine; anything
-graphical belongs in `gui` or `ryoku`. Anything only one machine needs goes in
+graphical belongs in `gui`, `gaming`, `media` or `ryoku`. Anything only one machine needs goes in
 that host's aspect.
 
 ## Rebuild
@@ -73,6 +77,8 @@ host the same way.
          dev
          fun
          gui
+         gaming
+         media
          gpu-nvidia # or gpu-amd / gpu-intel; hybrids can list several
          <name>
        ];
