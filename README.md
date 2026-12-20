@@ -1,6 +1,6 @@
 # Ryoku on NixOS: multi-host config
 
-The repo lives at `~/.config/NixOS` (a git repo owned by brandon), and
+The repo lives at `~/.config/NixOS` (a git repo owned by the owner, see `meta.nix`), and
 `/etc/nixos` is a symlink to it. Nix flakes only see files that git tracks, so
 `git add` new files before rebuilding.
 
@@ -20,6 +20,7 @@ files, such as a generated `_hardware-configuration.nix`, live in the tree.
 flake.nix                      inputs + mkFlake (import-tree ./modules)
 modules/
   flake-parts.nix              systems, enables flake.modules
+  meta.nix                     owner (username, name, home) and repoPath
   packages/
     cli.nix                    curl, wget, btop, ...      -> cli
     dev.nix                    neovim, git, uv, ...       -> dev
@@ -31,7 +32,9 @@ modules/
                                locale, services
   hardware/graphics.nix        shared graphics stack      -> base
   hardware/gpu-{amd,intel,nvidia}.nix                     -> gpu-<vendor>
-  users/brandon.nix            the brandon account        -> brandon
+  users/owner.nix              owner account, /etc/nixos  -> owner
+  system/dots.nix              dots.files / dots.directories symlinks -> base
+  desktop/ryoku-dots.nix       user.toml link, ryoku-backup/-restore -> ryoku
   desktop/ryoku.nix            Ryoku desktop + settings   -> ryoku
   desktop/xembedsniproxy.nix   X11 tray icons -> SNI      -> gui
   desktop/_xembedsniproxy-package.nix   pinned build (see file)
@@ -71,7 +74,7 @@ host the same way.
      flake.nixosConfigurations.<Hostname> = inputs.nixpkgs.lib.nixosSystem {
        modules = with config.flake.modules.nixos; [
          base
-         brandon
+         owner
          ryoku      # drop ryoku and gui on a headless host
          cli
          dev
@@ -107,3 +110,16 @@ host the same way.
 - Ryoku's channel-switch editor (`ryoku-nix-update track`) expects the old
   single-file installer layout and may refuse to edit this one. Normal Hub
   updates (advancing the `ryoku` input and rebuilding) are unaffected.
+
+## Dotfiles
+
+`dotfiles/` holds files linked into the owner's home by `dots` (see
+`modules/system/dots.nix`). Home and repo location come from `meta.nix`
+(`owner.home`, `repoPath`), so a different home only changes there.
+
+- Link only files that are edited in place (e.g. `umbriel/user.toml`).
+- Ryoku Hub settings (`~/.config/ryoku`) are saved by rename, which would break
+  a link, so they are copied instead: `ryoku-backup` copies them into
+  `dotfiles/ryoku/` (commit the result), `ryoku-restore` copies them back on a
+  new host before the first desktop login. The backup refuses anything that
+  looks like a credential, since this repo is public.

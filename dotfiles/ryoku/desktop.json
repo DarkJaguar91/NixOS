@@ -1,0 +1,277 @@
+{
+  "desktop": {
+    "appOverrides": [],
+    "appearance": {
+      "activeBorder": "#7aa3ff",
+      "activeOpacity": 1,
+      "animatedBorder": false,
+      "animations": true,
+      "blurBrightness": 0.9,
+      "blurContrast": 0.9,
+      "blurEnabled": true,
+      "blurNewOptimizations": true,
+      "blurNoise": 0.02,
+      "blurPasses": 2,
+      "blurSize": 3,
+      "blurVibrancy": 0.1,
+      "borderFollowsPalette": true,
+      "borderSize": 2,
+      "dimInactive": false,
+      "dimModal": true,
+      "dimStrength": 0.5,
+      "fullscreenOpacity": 1,
+      "gapsIn": 5,
+      "gapsOut": 5,
+      "inactiveBorder": "#292933",
+      "inactiveOpacity": 1,
+      "layout": "scrolling",
+      "resizeOnBorder": false,
+      "rounding": 5,
+      "shadowColor": "#000000",
+      "shadowEnabled": true,
+      "shadowOffsetX": 2,
+      "shadowOffsetY": 2,
+      "shadowRange": 10,
+      "windowStyle": "pop",
+      "wobblyWindows": false
+    },
+    "autostart": [],
+    "cursor": {
+      "hideOnKeyPress": false,
+      "inactiveTimeout": 0,
+      "size": 24,
+      "theme": "Bibata-Modern-Ice"
+    },
+    "env": [],
+    "input": {
+      "accelProfile": "",
+      "clickfinger": true,
+      "disableWhileTyping": false,
+      "followMouse": 0,
+      "gestures": [],
+      "kbLayout": "",
+      "kbOptions": "",
+      "kbVariant": "",
+      "leftHanded": false,
+      "middleClickPaste": true,
+      "mouseNaturalScroll": false,
+      "mouseScrollFactor": 1,
+      "naturalScroll": false,
+      "numlockByDefault": false,
+      "repeatDelay": 600,
+      "repeatRate": 25,
+      "sensitivity": 0,
+      "swipeFingers": 3,
+      "tapAndDrag": false,
+      "tapToClick": true,
+      "touchScrollFactor": 1,
+      "touchSensitivity": null,
+      "workspaceSwipe": true
+    },
+    "keybinds": [],
+    "windowRules": []
+  },
+  "wm": {
+    "umbriel": {
+      "anim": {
+        "border": {
+          "durationMs": 250,
+          "enabled": true
+        },
+        "dialogs": {
+          "dim": 0.3,
+          "durationMs": 250,
+          "enabled": true
+        },
+        "dimUnfocused": {
+          "dim": 0,
+          "durationMs": 250,
+          "enabled": true
+        },
+        "layers": {
+          "durationMs": 250,
+          "enabled": false
+        },
+        "overview": {
+          "durationMs": 250,
+          "enabled": true,
+          "workspaceCurve": "easeout"
+        },
+        "scratchpad": {
+          "blur": false,
+          "dim": 0.8,
+          "durationMs": 250,
+          "enabled": true
+        },
+        "windowsIn": {
+          "durationMs": 250,
+          "enabled": true,
+          "scale": 0.5
+        },
+        "windowsMove": {
+          "durationMs": 250,
+          "enabled": true
+        },
+        "windowsOpacity": {
+          "durationMs": 250,
+          "enabled": true
+        },
+        "windowsOut": {
+          "durationMs": 250,
+          "enabled": true,
+          "scale": 0.8
+        },
+        "windowsResize": {
+          "durationMs": 250,
+          "enabled": true
+        },
+        "workspaces": {
+          "durationMs": 250,
+          "enabled": true,
+          "style": "slide"
+        }
+      },
+      "animationCurve": "easeout",
+      "animationDurationMs": 250,
+      "attachModalDialogs": true,
+      "clientMaximize": "column",
+      "clientWindowDrag": true,
+      "crossOutputSwitch": "focus",
+      "cursorHardwareCursor": true,
+      "cursorHideOnTouch": true,
+      "cursorWarpOnOpen": false,
+      "dndEdgeScrollEnabled": true,
+      "dndEdgeViewScrollDelayMs": 100,
+      "dndEdgeViewScrollMaxSpeed": 1500,
+      "dndEdgeViewScrollTriggerWidth": 30,
+      "dragOpacity": 0.75,
+      "dwindle": {
+        "newTowardCursor": false,
+        "preserveSplit": false
+      },
+      "effects": {
+        "border": "",
+        "borderUnfocused": false,
+        "cursor": "",
+        "inCapture": false,
+        "maxFps": 0,
+        "screen": "",
+        "screenCast": "",
+        "window": ""
+      },
+      "emptyWorkspaceAboveFirst": false,
+      "extentPresets": "0.33333, 0.5, 0.66667",
+      "focusFollowsMouseScroll": 0.5,
+      "focusHoverRaiseDelayMs": 0,
+      "focusHoverRaises": true,
+      "focusOnActivate": true,
+      "focusRefocusRaises": true,
+      "hotCorners": {
+        "bottomLeft": {
+          "action": "",
+          "delayMs": 500,
+          "enabled": false
+        },
+        "bottomRight": {
+          "action": "",
+          "delayMs": 500,
+          "enabled": false
+        },
+        "topLeft": {
+          "action": "",
+          "delayMs": 500,
+          "enabled": false
+        },
+        "topRight": {
+          "action": "",
+          "delayMs": 500,
+          "enabled": false
+        }
+      },
+      "keyboard": {
+        "trackLayout": "global"
+      },
+      "layerRules": [],
+      "master": {
+        "defaultWidthFraction": 0.55,
+        "newBecomesMaster": false,
+        "newOnTop": true,
+        "position": "left"
+      },
+      "modKey": "Super",
+      "modRightDoubleClick": "none",
+      "mouseScrollButton": "",
+      "mouseScrollButtonLock": false,
+      "newExitsFullscreen": "none",
+      "overview": {
+        "backgroundBlur": true,
+        "closeButtons": true,
+        "scrollFactorHorizontal": 1,
+        "scrollFactorVertical": 1,
+        "shortcutKeys": "1234567890",
+        "shortcuts": true,
+        "spread": {
+          "allOutputs": true,
+          "allWorkspaces": true
+        },
+        "titles": true,
+        "workspaceWallpaper": true,
+        "zoom": 0.5
+      },
+      "screencastDisableDynamicConfirmation": false,
+      "scrolling": {
+        "centerFocused": "never",
+        "centerOnOverviewSelect": false,
+        "centerUnderfullStrip": true,
+        "defaultExtentFraction": 0.5,
+        "scrollStep": 60
+      },
+      "showCheatsheet": false,
+      "stacking": {
+        "dropZoneActions": {
+          "bottom": "region",
+          "bottom_left": "region",
+          "bottom_right": "region",
+          "left": "region",
+          "right": "region",
+          "top": "region",
+          "top_left": "region",
+          "top_right": "region"
+        },
+        "dropZones": true
+      },
+      "struts": {
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "top": 0
+      },
+      "tabletEnabled": true,
+      "tabletLeftHanded": false,
+      "tabletMapToOutput": "",
+      "tabs": {
+        "defaultDisplay": "normal",
+        "middleClickCloses": false,
+        "newTabPosition": "end",
+        "scrollSwitchesTabs": true,
+        "wrapFocus": true
+      },
+      "tiledEdgeResize": false,
+      "touchEnabled": true,
+      "touchMapToOutput": "",
+      "touchpad": {
+        "disableOnExternalMouse": false,
+        "dragLock": "off",
+        "scrollMethod": "two_finger",
+        "tapButtonMap": "left_right_middle"
+      },
+      "warpMouseToFocus": false,
+      "windowDragToggle": "none",
+      "workspaceAutoBackAndForth": false,
+      "x11InputAllow": false,
+      "xwayland": true,
+      "xwaylandNativeResolution": false,
+      "xwaylandXsettings": true
+    }
+  }
+}

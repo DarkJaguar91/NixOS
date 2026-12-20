@@ -1,0 +1,13 @@
+{
+  "components": {
+    "wallpaperSelector": {
+      "lastAppliedKey": "138032536_p0"
+    }
+  },
+  "general": {
+    "randomRotate": false
+  },
+  "theme": {
+    "policy": "wallpaper"
+  }
+}

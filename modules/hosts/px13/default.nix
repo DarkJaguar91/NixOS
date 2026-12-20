@@ -5,7 +5,7 @@
   flake.nixosConfigurations.PX13 = inputs.nixpkgs.lib.nixosSystem {
     modules = with config.flake.modules.nixos; [
       base
-      brandon
+      owner
       ryoku
       cli
       dev

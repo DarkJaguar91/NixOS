@@ -259,11 +259,11 @@
         "umbrielRyokuSrc": "umbrielRyokuSrc"
       },
       "locked": {
-        "lastModified": 1797793535,
-        "narHash": "sha256-/RR6bzpL5QCFvalnp2bNJc88l4gX8G08vHAJswQmFXM=",
+        "lastModified": 1797795649,
+        "narHash": "sha256-y/eWovweUyNGv5cIwkbMgk7yJajiy+utD8NphvCpHXo=",
         "owner": "Ryoku-dev",
         "repo": "Ryoku-on-NixOS",
-        "rev": "a945aa3dc6bbea2138171cc2f01d8bb62429db86",
+        "rev": "5e1caf16146310c782584900c918ade5473b7cdb",
         "type": "github"
       },
       "original": {
@@ -389,11 +389,11 @@
     "ryostoreUnified": {
       "flake": false,
       "locked": {
-        "lastModified": 1797697081,
-        "narHash": "sha256-v3kD8IkrS5XeFZ9ZrXZhEWXXNUJOKNS+qBUaXljsb1k=",
+        "lastModified": 1797795608,
+        "narHash": "sha256-3XKcSmQsWNz4QabhSXeShvVzZyq0FVwh92oqU1fW1V4=",
         "ref": "unstable-dev",
-        "rev": "b324d90be6fa549631a50804b0daca7f15734b0b",
-        "revCount": 161,
+        "rev": "627ceda458c67844305fecf4e0ca20cc3620cd43",
+        "revCount": 162,
         "type": "git",
         "url": "https://github.com/Ryoku-dev/ryostore-app.git"
       },

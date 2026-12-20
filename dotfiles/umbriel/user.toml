@@ -1,0 +1,73 @@
+# Yours, and the last file Umbriel reads, so anything here beats both the seeds
+# and the Hub's generated config. Seeded once and never touched by an update.
+#
+# Add a keybind, override a setting or pin a display here:
+#
+#   [keybinds]
+#   "Mod+Shift+T" = "spawn:kitty"
+
+[keybinds]
+# Vim keys (h/j/k/l = left/down/up/right) alongside the arrow binds.
+# j/k focus or move within the column, then cross to the next/previous
+# workspace at the edge.
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-or-workspace-down"
+"Mod+K" = "window-focus-or-workspace-up"
+"Mod+L" = "window-focus-right"
+
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+J" = "window-move-or-workspace-down"
+"Mod+Shift+K" = "window-move-or-workspace-up"
+"Mod+Shift+L" = "column-move-right"
+
+"Mod+Ctrl+H" = "window-modify-width-left 0.05"
+"Mod+Ctrl+J" = "window-modify-height-down 0.05"
+"Mod+Ctrl+K" = "window-modify-height-up 0.05"
+"Mod+Ctrl+L" = "window-modify-width-right 0.05"
+
+"Mod+Alt+H" = "output-focus-left"
+"Mod+Alt+J" = "output-focus-down"
+"Mod+Alt+K" = "output-focus-up"
+"Mod+Alt+L" = "output-focus-right"
+
+"Mod+Alt+Shift+H" = { action = "window-move-to-output-left", repeat = false }
+"Mod+Alt+Shift+J" = { action = "window-move-to-output-down", repeat = false }
+"Mod+Alt+Shift+K" = { action = "window-move-to-output-up", repeat = false }
+"Mod+Alt+Shift+L" = { action = "window-move-to-output-right", repeat = false }
+
+"Mod+Ctrl+Alt+H" = { action = "workspace-move-to-output-left", repeat = false }
+"Mod+Ctrl+Alt+J" = { action = "workspace-move-to-output-down", repeat = false }
+"Mod+Ctrl+Alt+K" = { action = "workspace-move-to-output-up", repeat = false }
+"Mod+Ctrl+Alt+L" = { action = "workspace-move-to-output-right", repeat = false }
+
+# Shortcuts displaced by the vim keys. Super+Alt+H (scratchpad toggle) is
+# dropped on purpose.
+"Mod+Shift+M" = "spawn ryotunes -size 1280x800"
+"Mod+Ctrl+M" = "spawn ryoku-shell visualizer-overlay"
+"Mod+slash" = "spawn ryoku-shell cheatsheet"
+"Mod+Ctrl+Shift+L" = { action = "spawn ryoku-shell lock", repeat = false }
+"Mod+Alt+Space" = { action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
+
+# Full-width window (Super+R cycles back to the narrower presets).
+"Mod+Shift+F" = { action = "window-set-primary-extent 1.0", repeat = false }
+
+# The PX13's keyboard LED is asus::kbd_backlight (Ryoku's binds assume
+# platform::kbd_backlight). It has 4 levels (0-3), so step one level at a time.
+"XF86KbdBrightnessUp" = { action = "spawn brightnessctl -d asus::kbd_backlight set +1", allow_when_locked = true, repeat = false }
+"XF86KbdBrightnessDown" = { action = "spawn brightnessctl -d asus::kbd_backlight set 1-", allow_when_locked = true, repeat = false }
+
+[layout.scrolling]
+# Keep the focused window centred on screen.
+center_focused = "always"
+
+# Steam games (Steam names them steam_app_<id>) open floating. A game that
+# asks for fullscreen still gets fullscreen.
+[[window_rule]]
+match.app_id = "^steam_app_.*$"
+default_floating = true
+
+# Steam friends list.
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = "^Friends List$"
+default_floating = true

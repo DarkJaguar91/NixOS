@@ -1,6 +1,6 @@
 # rebuild / update / clean helpers for fish and zsh.
 # nixos-rebuild picks nixosConfigurations.<hostname>, so these work on every host.
-# /etc/nixos links to ~/.config/NixOS, which brandon owns: edit and update the
+# /etc/nixos links to the repo in the owner's home (meta.nix): edit and update the
 # lock as the user, and only use sudo for the switch.
 {
   flake.modules.nixos.base = {
