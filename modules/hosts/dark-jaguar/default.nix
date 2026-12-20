@@ -28,11 +28,17 @@
     # 2 TB NVMe for games and bulk data (mounted by _hardware-configuration.nix).
     # nofail: still boot if it dies. Deliberately not in disko.nix, so a
     # reinstall never touches it.
-    fileSystems."/storage".options = [
-      "compress=zstd"
-      "noatime"
-      "nofail"
-    ];
+    fileSystems."/storage" =
+    { 
+      device = "/dev/disk/by-uuid/c6ad7265-5c71-4fe1-85a9-4e5e77282909";
+      fsType = "btrfs";
+      options = [
+        "compress=zstd"
+        "noatime"
+        "nofail"
+      ];
+    };
+
 
     # Set once at install time; never change it on an existing host.
     system.stateVersion = "26.05";
