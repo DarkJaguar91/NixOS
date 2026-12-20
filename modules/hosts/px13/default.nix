@@ -14,6 +14,7 @@
       gaming
       media
       gpu-amd
+      disko
       px13
     ];
   };

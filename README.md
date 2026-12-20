@@ -34,6 +34,7 @@ modules/
   hardware/gpu-{amd,intel,nvidia}.nix                     -> gpu-<vendor>
   users/owner.nix              owner account, /etc/nixos  -> owner
   system/dots.nix              dots.files / dots.directories symlinks -> base
+  system/disko.nix             enables disko (layouts are per host) -> disko
   desktop/ryoku-dots.nix       user.toml link, ryoku-backup/-restore -> ryoku
   desktop/ryoku.nix            Ryoku desktop + settings   -> ryoku
   desktop/xembedsniproxy.nix   X11 tray icons -> SNI      -> gui
@@ -42,6 +43,7 @@ modules/
   hosts/px13/
     default.nix                nixosConfigurations.PX13 + px13 aspect
     audio.nix                  PX13 speaker fix           -> px13
+    disko.nix                  PX13 disk layout (LUKS + btrfs) -> px13
     _hardware-configuration.nix
 ```
 
@@ -83,6 +85,7 @@ host the same way.
          gaming
          media
          gpu-nvidia # or gpu-amd / gpu-intel; hybrids can list several
+         disko
          <name>
        ];
      };
@@ -123,3 +126,57 @@ host the same way.
   `dotfiles/ryoku/` (commit the result), `ryoku-restore` copies them back on a
   new host before the first desktop login. The backup refuses anything that
   looks like a credential, since this repo is public.
+
+## Installing from scratch
+
+Each host describes its own disk in `modules/hosts/<name>/disko.nix`
+(`disko.devices`, added to the host's aspect) and includes the `disko` aspect.
+PX13's is a 1G ESP plus LUKS2 holding btrfs with `@root`, `@home`, `@nix` and
+`@log` subvolumes; copy it as a starting point and change the device and
+layout to suit the machine. Everything on the host's disks is erased.
+
+From the NixOS installer ISO, online (`nmtui`), as root:
+
+```bash
+nix-shell -p git
+git clone -b ryoku https://github.com/DarkJaguar91/NixOS /tmp/NixOS
+cd /tmp/NixOS
+```
+
+1. Pick the host. For a new machine, add it as above, include `disko`, and
+   write its `disko.nix`. For PX13, delete `disko.enableConfig = false;` from
+   `modules/hosts/px13/disko.nix`.
+2. Partition, encrypt (asks for the LUKS passphrase), format and mount at
+   `/mnt`, using the disko version pinned in `flake.lock`:
+
+   ```bash
+   nix --extra-experimental-features "nix-command flakes" \
+     run --inputs-from . disko -- --mode destroy,format,mount --flake .#<Hostname>
+   ```
+
+3. Generate the hardware config without filesystems (disko supplies those):
+
+   ```bash
+   nixos-generate-config --no-filesystems --show-hardware-config \
+     > modules/hosts/<name>/_hardware-configuration.nix
+   git add -A
+   ```
+
+4. Put the repo at `meta.repoPath`, owned by the owner (the first normal user
+   gets uid 1000; `users` is gid 100), and install:
+
+   ```bash
+   mkdir -p /mnt/home/brandon/.config
+   cp -a /tmp/NixOS /mnt/home/brandon/.config/NixOS
+   chown -R 1000:100 /mnt/home/brandon
+   nixos-install --flake /mnt/home/brandon/.config/NixOS#<Hostname> --no-root-passwd
+   ```
+
+5. Reboot, unlock the disk, and log in on a TTY (Ctrl+Alt+F2) as the owner
+   with the initial password `changeme`. Then:
+   - `passwd` (the initial password is in this public repo),
+   - `ryoku-restore` to bring back the Hub settings before the first desktop
+     login,
+   - commit the new `_hardware-configuration.nix` (and the PX13 change).
+
+`/etc/nixos` is linked to the repo on first boot.
