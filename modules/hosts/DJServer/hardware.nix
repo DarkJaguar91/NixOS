@@ -1,7 +1,17 @@
 # From nixos-generate-config on this machine, plus the ZFS data pools.
+# The UUID mounts apply until disko owns the system disk (disko.nix,
+# disko.enableConfig); the ZFS pools are always mounted from here.
 {
   flake.modules.nixos.DJServer =
-    { modulesPath, ... }:
+    {
+      config,
+      lib,
+      modulesPath,
+      ...
+    }:
+    let
+      uuidMounts = !config.disko.enableConfig;
+    in
     {
       imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
@@ -18,21 +28,21 @@
       boot.kernelModules = [ "kvm-intel" ];
       hardware.cpu.intel.updateMicrocode = true;
 
-      fileSystems."/" = {
+      fileSystems."/" = lib.mkIf uuidMounts {
         device = "/dev/disk/by-uuid/12a9371e-547e-4a2a-b48c-ac651ad36fc3";
         fsType = "btrfs";
       };
-      fileSystems."/nix" = {
+      fileSystems."/nix" = lib.mkIf uuidMounts {
         device = "/dev/disk/by-uuid/12a9371e-547e-4a2a-b48c-ac651ad36fc3";
         fsType = "btrfs";
         options = [ "subvol=nix" ];
       };
-      fileSystems."/home" = {
+      fileSystems."/home" = lib.mkIf uuidMounts {
         device = "/dev/disk/by-uuid/12a9371e-547e-4a2a-b48c-ac651ad36fc3";
         fsType = "btrfs";
         options = [ "subvol=home" ];
       };
-      fileSystems."/boot" = {
+      fileSystems."/boot" = lib.mkIf uuidMounts {
         device = "/dev/disk/by-uuid/4022-9A02";
         fsType = "vfat";
         options = [
@@ -40,7 +50,7 @@
           "dmask=0077"
         ];
       };
-      swapDevices = [ { device = "/dev/disk/by-uuid/f35f5159-7056-4c66-9b47-d979003e9f19"; } ];
+      swapDevices = lib.mkIf uuidMounts [ { device = "/dev/disk/by-uuid/f35f5159-7056-4c66-9b47-d979003e9f19"; } ];
 
       # ZFS data pools: fast (appdata, immich postgres) and media (library,
       # downloads, photos).

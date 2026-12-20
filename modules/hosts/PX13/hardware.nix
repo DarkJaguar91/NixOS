@@ -1,8 +1,15 @@
 # From nixos-generate-config on this machine. CPU bits live in drivers/amd-cpu.nix.
+# The UUID mounts apply until disko owns the disk (disko.nix, disko.enableConfig).
 {
   flake.modules.nixos.PX13 =
-    { modulesPath, ... }:
+    {
+      config,
+      lib,
+      modulesPath,
+      ...
+    }:
     let
+      uuidMounts = !config.disko.enableConfig;
       root = "/dev/mapper/luks-ba6c0aaf-a132-4761-9e43-1dd0f79c6e51";
       btrfsOptions = [
         "compress=zstd"
@@ -21,7 +28,7 @@
         "sdhci_pci"
       ];
 
-      boot.initrd.luks.devices."luks-ba6c0aaf-a132-4761-9e43-1dd0f79c6e51" = {
+      boot.initrd.luks.devices."luks-ba6c0aaf-a132-4761-9e43-1dd0f79c6e51" = lib.mkIf uuidMounts {
         device = "/dev/disk/by-uuid/ba6c0aaf-a132-4761-9e43-1dd0f79c6e51";
         # Pass TRIM through LUKS so the weekly fstrim reaches the SSD (it
         # reveals which blocks are free, not their contents). bypassWorkqueues
@@ -33,22 +40,22 @@
       # zstd: btrfs samples each file first and stores already-compressed
       # data (most game assets) as-is; only new writes get compressed.
       # noatime: reading a file doesn't write its access time back.
-      fileSystems."/" = {
+      fileSystems."/" = lib.mkIf uuidMounts {
         device = root;
         fsType = "btrfs";
         options = btrfsOptions;
       };
-      fileSystems."/home" = {
+      fileSystems."/home" = lib.mkIf uuidMounts {
         device = root;
         fsType = "btrfs";
         options = [ "subvol=home" ] ++ btrfsOptions;
       };
-      fileSystems."/nix" = {
+      fileSystems."/nix" = lib.mkIf uuidMounts {
         device = root;
         fsType = "btrfs";
         options = [ "subvol=nix" ] ++ btrfsOptions;
       };
-      fileSystems."/boot" = {
+      fileSystems."/boot" = lib.mkIf uuidMounts {
         device = "/dev/disk/by-uuid/AF0C-6575";
         fsType = "vfat";
         options = [

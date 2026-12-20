@@ -1,7 +1,17 @@
 # From nixos-generate-config on this machine. CPU bits live in drivers/amd-cpu.nix.
+# The UUID mounts apply until disko owns the system disk (disko.nix,
+# disko.enableConfig); /storage is always mounted from here.
 {
   flake.modules.nixos.DarkJaguar =
-    { modulesPath, ... }:
+    {
+      config,
+      lib,
+      modulesPath,
+      ...
+    }:
+    let
+      uuidMounts = !config.disko.enableConfig;
+    in
     {
       imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
@@ -14,11 +24,11 @@
         "sd_mod"
       ];
 
-      fileSystems."/" = {
+      fileSystems."/" = lib.mkIf uuidMounts {
         device = "/dev/disk/by-uuid/bf057802-9996-4085-8c04-7a931eb05f41";
         fsType = "ext4";
       };
-      fileSystems."/boot" = {
+      fileSystems."/boot" = lib.mkIf uuidMounts {
         device = "/dev/disk/by-uuid/43C0-4920";
         fsType = "vfat";
         options = [
@@ -36,7 +46,7 @@
           "nofail"
         ];
       };
-      swapDevices = [ { device = "/dev/disk/by-uuid/7863607d-0809-4418-bbe6-6f229ec1e7c0"; } ];
+      swapDevices = lib.mkIf uuidMounts [ { device = "/dev/disk/by-uuid/7863607d-0809-4418-bbe6-6f229ec1e7c0"; } ];
 
       services.btrfs.autoScrub = {
         enable = true;
