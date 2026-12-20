@@ -43,7 +43,9 @@
           next=$(mktemp "$state/next.XXXXXX")   # taken before the scan, so nothing is missed
           newer=()
           if [ "$mode" = new ] && [ -e "$stamp" ]; then
-            newer=(-newer "$stamp")
+            # ctime, not mtime: an import by rename or hardlink keeps the
+            # download's mtime (possibly older than the stamp) but bumps ctime
+            newer=(-cnewer "$stamp")
           fi
 
           probe() { ffprobe -v error -select_streams v:0 -show_entries "stream=$1" -of csv=p=0 "$2" | head -n1; }
