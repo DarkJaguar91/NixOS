@@ -24,6 +24,9 @@
 
     networking.hostName = "PX13";
 
+    # WiFi power save adds heavy latency on the MT7925 (mt7925e).
+    networking.networkmanager.wifi.powersave = false;
+
     # Set once at install time; never change it on an existing host.
     system.stateVersion = "26.11";
   };
