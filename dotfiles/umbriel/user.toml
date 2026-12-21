@@ -46,7 +46,8 @@
 "Mod+Ctrl+M" = "spawn ryoku-shell visualizer-overlay"
 "Mod+slash" = "spawn ryoku-shell cheatsheet"
 "Mod+Ctrl+Shift+L" = { action = "spawn ryoku-shell lock", repeat = false }
-"Mod+Alt+Space" = { action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
+"Mod+S" = { action = "spawn ryoku-shell screenshot", repeat = false } # same as Print
+"Mod+Alt+Space" ={ action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
 
 # Full-width window (Super+R cycles back to the narrower presets).
 "Mod+Shift+F" = { action = "window-set-primary-extent 1.0", repeat = false }
