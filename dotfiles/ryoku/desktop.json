@@ -8,7 +8,7 @@
       "animations": true,
       "blurBrightness": 0.9,
       "blurContrast": 0.9,
-      "blurEnabled": true,
+      "blurEnabled": false,
       "blurNewOptimizations": true,
       "blurNoise": 0.02,
       "blurPasses": 2,

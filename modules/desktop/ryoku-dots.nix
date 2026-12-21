@@ -1,7 +1,8 @@
 # Ryoku/Umbriel dotfiles.
 #
 # umbriel/user.toml is ours alone (Ryoku seeds it once and never rewrites it), so
-# it is symlinked into the repo with `dots`.
+# it is symlinked into the repo with `dots`. So is kitty/user.conf: Ryoku's
+# read-only kitty.conf includes it last for user overrides.
 #
 # ~/.config/ryoku is the Hub's live state. The Hub saves by writing a new file
 # and renaming it over the old one, which would replace a symlink, and `dots`
@@ -117,6 +118,7 @@ in
     in
     {
       dots.files.".config/umbriel/user.toml" = "umbriel/user.toml";
+      dots.files.".config/kitty/user.conf" = "kitty/user.conf";
 
       environment.systemPackages = [
         ryoku-backup

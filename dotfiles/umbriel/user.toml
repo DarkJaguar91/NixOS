@@ -41,3 +41,4 @@
 "Mod+Ctrl+Alt+L" = { action = "workspace-move-to-output-right", repeat = false }
 
 "Mod+Alt+Space" ={ action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
+

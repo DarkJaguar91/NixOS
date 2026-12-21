@@ -102,7 +102,7 @@
       }
     ]
   },
-  "deckFrost": 0.45,
+  "deckFrost": 0.25,
   "deckFrostEnabled": true,
   "designs": {
     "notification": "ryoku",

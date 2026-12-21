@@ -13,3 +13,5 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 3.5, bezier = "easeO
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 hl.window_rule({ name = "ryoku-tame-maximize-on-open", match = { class = ".*" }, suppress_event = "maximize" })
+hl.window_rule({ name = "ryoku-user-1", match = { class = "^steam_app_.*$" }, float = true })
+hl.window_rule({ name = "ryoku-user-2", match = { class = "^steam$", title = "^Friends List$" }, float = true })

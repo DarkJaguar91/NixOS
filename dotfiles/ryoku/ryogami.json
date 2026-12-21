@@ -8,6 +8,7 @@
     "randomRotate": false
   },
   "theme": {
-    "policy": "wallpaper"
+    "policy": "wallpaper",
+    "policyMigrated": true
   }
 }

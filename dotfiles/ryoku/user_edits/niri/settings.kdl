@@ -132,6 +132,16 @@ window-rule {
     open-floating true
 }
 
+window-rule {
+    match app-id="^steam_app_.*$"
+    open-floating true
+}
+
+window-rule {
+    match app-id="^steam$" title="^Friends List$"
+    open-floating true
+}
+
 layer-rule {
     match namespace="ryoku-overview-backdrop"
     place-within-backdrop true
