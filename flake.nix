@@ -15,6 +15,10 @@
     };
     import-tree.url = "github:vic/import-tree";
 
+    # Noctalia's file manager. The cachix branch tracks the newest commit CI
+    # has cached; no nixpkgs.follows, which would miss the binary cache.
+    luciole.url = "github:noctalia-dev/luciole/cachix";
+
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";

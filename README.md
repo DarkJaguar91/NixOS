@@ -38,6 +38,7 @@ modules/
   system/disko.nix             enables disko (layouts are per host) -> disko
   desktop/ryoku-dots.nix       user.toml link, ryoku-backup/-restore -> ryoku
   desktop/ryoku.nix            Ryoku desktop + settings   -> ryoku
+  desktop/luciole.nix          Luciole file manager       -> ryoku
   desktop/xembedsniproxy.nix   X11 tray icons -> SNI      -> gui
   desktop/_xembedsniproxy-package.nix   pinned build (see file)
   shell/helpers.nix            rebuild/update/clean fns   -> base

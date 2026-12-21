@@ -69,7 +69,10 @@
       "workspaceSwipe": true
     },
     "keybinds": [],
-    "windowRules": []
+    "windowRules": [],
+    "apps": {
+      "files": "luciole"
+    }
   },
   "wm": {
     "umbriel": {
