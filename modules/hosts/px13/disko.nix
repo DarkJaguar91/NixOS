@@ -19,12 +19,6 @@
       ];
     in
     {
-      # The running install predates disko (plain btrfs on partitions labelled
-      # ESP/primary), so its mounts still come from _hardware-configuration.nix.
-      # When reinstalling with disko: delete this line and regenerate the
-      # hardware config with --no-filesystems (see README.md).
-      disko.enableConfig = false;
-
       disko.devices.disk.main = {
         type = "disk";
         device = "/dev/nvme0n1";
