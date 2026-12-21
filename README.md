@@ -148,8 +148,7 @@ cd /tmp/NixOS
 ```
 
 1. Pick the host. For a new machine, add it as above, include `disko`, and
-   write its `disko.nix`. For DarkJaguar, delete `disko.enableConfig = false;`
-   from `modules/hosts/dark-jaguar/disko.nix`.
+   write its `disko.nix`.
 2. Partition, encrypt (asks for the LUKS passphrase), format and mount at
    `/mnt`, using the disko version pinned in `flake.lock`:
 
