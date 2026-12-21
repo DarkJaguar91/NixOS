@@ -41,7 +41,7 @@ modules/
   desktop/luciole.nix          Luciole file manager       -> ryoku
   desktop/xembedsniproxy.nix   X11 tray icons -> SNI      -> gui
   desktop/_xembedsniproxy-package.nix   pinned build (see file)
-  shell/helpers.nix            rebuild/update/clean fns   -> base
+  shell/helpers.nix            rebuild(-boot)/update/clean -> base
   hosts/px13/
     default.nix                nixosConfigurations.PX13 + px13 aspect
     audio.nix                  PX13 speaker fix           -> px13
@@ -62,8 +62,10 @@ that host's aspect.
 sudo nixos-rebuild switch --flake /etc/nixos
 ```
 
-or use the `rebuild` / `update` shell helpers. Ryoku's Hub updater finds the
-host the same way.
+Ryoku's Hub updater finds the host the same way. The `rebuild` /
+`rebuild-boot` / `update` shell helpers name it explicitly instead
+(`/etc/nixos#<hostName>`), so they still build the right host if the running
+hostname differs.
 
 ## Adding a host (e.g. the desktop)
 
