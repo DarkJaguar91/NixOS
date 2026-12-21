@@ -43,7 +43,7 @@
     "auraTrebleDrive": 0.68,
     "bars": 64,
     "bloom": 0.6,
-    "color": "#67c5f7",
+    "color": "#aab1ff",
     "color2": "#def3ff",
     "enabled": true,
     "extras": [
@@ -69,5 +69,5 @@
     "tiltY": 0,
     "w": 1,
     "x": 0,
-    "y": 0.58
+    "y": 0.62
 }

@@ -1,4 +1,7 @@
 binds {
+    Super+Y { spawn "ryotunes"; }
+    Super+slash { spawn "ryoku-shell" "cheatsheet"; }
+    Super+Ctrl+Shift+L { spawn "ryoku-shell" "lock"; }
     Super+Q repeat=false { spawn-sh "jq -e '.activeOwns | index(\"windowClose\")' \"${XDG_STATE_HOME:-$HOME/.local/state}/ryoku/store/shells.json\" >/dev/null 2>&1 && ryoku-shell ipc call closeConfirm trigger || niri msg action close-window"; }
     Super+F { fullscreen-window; }
     Super+A { toggle-window-floating; }
@@ -115,12 +118,9 @@ binds {
     Super+N { spawn "ryoku-app" "editor"; }
     Super+O { spawn "ryoku-app" "notes"; }
     Super+Alt+E { spawn "kitty" "-e" "yazi"; }
-    Super+J { spawn "ryotunes"; }
     Super+Space { spawn "ryoku-shell" "launcher"; }
     Alt+Space { spawn "ryoku-shell" "ask"; }
-    Super+K { spawn "ryoku-shell" "cheatsheet"; }
     Super+Shift+G allow-inhibiting=false { spawn "ryoku-shell" "gamebar"; }
-    Super+L { spawn "ryoku-shell" "lock"; }
     Super+Escape allow-inhibiting=false { spawn "ryoku-shell" "quicksettings"; }
     Super+W { spawn "ryogami" "wallpaper" "ui"; }
     Super+Shift+W { spawn "ryogami" "wallpaper" "random"; }

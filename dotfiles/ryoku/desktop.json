@@ -35,6 +35,9 @@
       "windowStyle": "pop",
       "wobblyWindows": false
     },
+    "apps": {
+      "files": "luciole"
+    },
     "autostart": [],
     "cursor": {
       "hideOnKeyPress": false,
@@ -68,11 +71,30 @@
       "touchSensitivity": null,
       "workspaceSwipe": true
     },
+    "keybindDisabled": [
+      "SUPER + ALT + H"
+    ],
+    "keybindRebinds": {
+      "SUPER + ALT + H": "SUPER + SHIFT + period",
+      "SUPER + J": "SUPER + Y",
+      "SUPER + K": "SUPER + slash",
+      "SUPER + L": "SUPER + CTRL + SHIFT + L"
+    },
     "keybinds": [],
-    "windowRules": [],
-    "apps": {
-      "files": "luciole"
-    }
+    "windowRules": [
+      {
+        "action": "float",
+        "class": "^steam_app_.*$",
+        "title": "",
+        "value": ""
+      },
+      {
+        "action": "float",
+        "class": "^steam$",
+        "title": "^Friends List$",
+        "value": ""
+      }
+    ]
   },
   "wm": {
     "umbriel": {
@@ -223,7 +245,7 @@
       },
       "screencastDisableDynamicConfirmation": false,
       "scrolling": {
-        "centerFocused": "never",
+        "centerFocused": "on-overflow",
         "centerOnOverviewSelect": false,
         "centerUnderfullStrip": true,
         "defaultExtentFraction": 0.5,
