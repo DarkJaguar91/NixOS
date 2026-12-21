@@ -22,13 +22,6 @@
       ];
     in
     {
-      # The running install predates disko (ext4 root plus a swap partition),
-      # so its mounts still come from _hardware-configuration.nix. When
-      # reinstalling with disko: delete this line and regenerate the hardware
-      # config with --no-filesystems (see README.md), then add the /storage
-      # mount back in default.nix.
-      disko.enableConfig = false;
-
       disko.devices.disk.main = {
         type = "disk";
         device = "/dev/nvme0n1";

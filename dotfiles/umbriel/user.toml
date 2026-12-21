@@ -40,35 +40,4 @@
 "Mod+Ctrl+Alt+K" = { action = "workspace-move-to-output-up", repeat = false }
 "Mod+Ctrl+Alt+L" = { action = "workspace-move-to-output-right", repeat = false }
 
-# Shortcuts displaced by the vim keys. Super+Alt+H (scratchpad toggle) is
-# dropped on purpose.
-"Mod+Shift+M" = "spawn ryotunes -size 1280x800"
-"Mod+Ctrl+M" = "spawn ryoku-shell visualizer-overlay"
-"Mod+slash" = "spawn ryoku-shell cheatsheet"
-"Mod+Ctrl+Shift+L" = { action = "spawn ryoku-shell lock", repeat = false }
-"Mod+S" = { action = "spawn ryoku-shell screenshot", repeat = false } # same as Print
 "Mod+Alt+Space" ={ action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
-
-# Full-width window (Super+R cycles back to the narrower presets).
-"Mod+Shift+F" = { action = "window-set-primary-extent 1.0", repeat = false }
-
-# The PX13's keyboard LED is asus::kbd_backlight (Ryoku's binds assume
-# platform::kbd_backlight). It has 4 levels (0-3), so step one level at a time.
-"XF86KbdBrightnessUp" = { action = "spawn brightnessctl -d asus::kbd_backlight set +1", allow_when_locked = true, repeat = false }
-"XF86KbdBrightnessDown" = { action = "spawn brightnessctl -d asus::kbd_backlight set 1-", allow_when_locked = true, repeat = false }
-
-[layout.scrolling]
-# Keep the focused window centred on screen.
-center_focused = "always"
-
-# Steam games (Steam names them steam_app_<id>) open floating. A game that
-# asks for fullscreen still gets fullscreen.
-[[window_rule]]
-match.app_id = "^steam_app_.*$"
-default_floating = true
-
-# Steam friends list.
-[[window_rule]]
-match.app_id = "^steam$"
-match.title = "^Friends List$"
-default_floating = true
