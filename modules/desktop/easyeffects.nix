@@ -7,11 +7,21 @@
 #                      bass shelf cut to +4 dB; feeds a Darkvoice OTL tube amp)
 # Autoload keys on the PipeWire sink name plus port, so each machine needs its
 # own autoload/output entry (sink names: `wpctl inspect <id>`).
+#
+# Built from Ryoku's Qt package set: the qt6ct theme plugin Ryoku ships only
+# loads into apps linked against the exact same Qt, so the host nixpkgs build
+# silently skips it and comes up light.
+{ inputs, ... }:
+
 {
   flake.modules.nixos.gui =
     { pkgs, ... }:
+    let
+      easyeffects =
+        inputs.ryoku.inputs.ryokuHyperion.inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.easyeffects;
+    in
     {
-      environment.systemPackages = [ pkgs.easyeffects ];
+      environment.systemPackages = [ easyeffects ];
 
       dots.directories.".local/share/easyeffects" = "easyeffects";
 
@@ -23,8 +33,14 @@
           "graphical-session.target"
           "pipewire.service"
         ];
+        # Ryoku only exports the qt6ct theme from its Hyprland env, and nixpkgs
+        # Qt finds plugins via PATH, which a user service lacks.
+        environment = {
+          QT_QPA_PLATFORMTHEME = "qt6ct";
+          QT_PLUGIN_PATH = "/run/current-system/sw/lib/qt-6/plugins";
+        };
         serviceConfig = {
-          ExecStart = "${pkgs.easyeffects}/bin/easyeffects --service-mode --hide-window";
+          ExecStart = "${easyeffects}/bin/easyeffects --service-mode --hide-window";
           Restart = "on-failure";
         };
       };
