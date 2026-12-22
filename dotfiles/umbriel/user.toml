@@ -42,3 +42,6 @@
 
 "Mod+Alt+Space" ={ action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
 
+
+# Mod+Shift+S starts a recording from the capture tool; this ends it.
+"Mod+Ctrl+S" = { action = "spawn ryoku-shell record stop", repeat = false }
