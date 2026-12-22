@@ -45,7 +45,7 @@
     "bloom": 0.6,
     "color": "#aab1ff",
     "color2": "#def3ff",
-    "enabled": false,
+    "enabled": true,
     "extras": [
     ],
     "fps": 60,
@@ -63,7 +63,7 @@
     "shape": "rounded",
     "smoothing": 0.5,
     "spin": 0,
-    "style": "curtain",
+    "style": "ribbon",
     "thickness": 0.58,
     "tiltX": 0,
     "tiltY": 0,

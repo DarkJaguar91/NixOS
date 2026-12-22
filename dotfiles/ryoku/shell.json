@@ -102,12 +102,17 @@
       }
     ]
   },
-  "deckFrost": 0.25,
-  "deckFrostEnabled": true,
+  "deckFrost": 0.45,
+  "deckFrostEnabled": false,
   "designs": {
     "notification": "ryoku",
     "osd": "ryoku",
     "sidebar": "ryoku"
+  },
+  "displays": {
+    "bar": {
+      "DP-3": true
+    }
   },
   "dock": {
     "autohide": false,
@@ -402,7 +407,16 @@
         "battery"
       ]
     },
-    "scale": 0.9976666666666668
+    "opacity": 0.7999999999999998,
+    "rim": true,
+    "scale": 0.9976666666666668,
+    "span": "islands",
+    "sysmonItems": [
+      "cpu",
+      "mem",
+      "temp"
+    ],
+    "workspaceCarousel": false
   },
   "osdOpacity": 1,
   "osdRadius": 0,
@@ -547,7 +561,7 @@
       "scale": 1
     },
     "subshellDesign": "system",
-    "theme": "Default",
+    "theme": "Wallpaper",
     "tint": "off"
   },
   "wallpaper": {

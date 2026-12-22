@@ -1,14 +1,13 @@
 {
   "components": {
     "wallpaperSelector": {
-      "lastAppliedKey": "138032536_p0"
+      "lastAppliedKey": "new-ryoku-walls-v0-jk6dv9e00s2h1"
     }
   },
   "general": {
     "randomRotate": false
   },
   "theme": {
-    "policy": "wallpaper",
-    "policyMigrated": true
+    "policy": "wallpaper"
   }
 }

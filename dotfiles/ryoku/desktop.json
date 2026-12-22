@@ -8,14 +8,14 @@
       "animations": true,
       "blurBrightness": 0.9,
       "blurContrast": 0.9,
-      "blurEnabled": false,
-      "blurNewOptimizations": true,
+      "blurEnabled": true,
+      "blurNewOptimizations": false,
       "blurNoise": 0.02,
       "blurPasses": 2,
       "blurSize": 3,
       "blurVibrancy": 0.1,
       "borderFollowsPalette": true,
-      "borderSize": 2,
+      "borderSize": 1,
       "dimInactive": false,
       "dimModal": true,
       "dimStrength": 0.5,
@@ -33,7 +33,7 @@
       "shadowOffsetY": 2,
       "shadowRange": 10,
       "windowStyle": "pop",
-      "wobblyWindows": false
+      "wobblyWindows": true
     },
     "apps": {
       "files": "luciole"
@@ -43,7 +43,7 @@
       "hideOnKeyPress": false,
       "inactiveTimeout": 0,
       "size": 24,
-      "theme": "Bibata-Modern-Ice"
+      "theme": "DYNAMIC"
     },
     "env": [],
     "input": {

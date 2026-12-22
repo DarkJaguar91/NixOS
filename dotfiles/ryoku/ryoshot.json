@@ -6,7 +6,13 @@
   "saveDir": "",
   "delaySeconds": 0,
   "recordMic": false,
-  "lastAction": "shot",
-  "beautifySeen": false,
-  "toolStyle": {}
+  "lastAction": "search",
+  "beautifySeen": true,
+  "toolStyle": {
+    "rect": {
+      "color": "#c1c4da",
+      "width": 4,
+      "filled": true
+    }
+  }
 }
