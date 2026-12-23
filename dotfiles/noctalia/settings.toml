@@ -58,10 +58,10 @@ widget_order = [ "desktop-widget-0000000000000002" ]
     visible = true
 
     [desktop_widgets.widget.desktop-widget-0000000000000002]
-    box_height = 272.0
-    box_width = 2176.0
+    box_height = 336.0
+    box_width = 2320.0
     cx = 1083.0
-    cy = 1221.0
+    cy = 1186.0
     output = "eDP-1"
     placement_height = 1353.0
     placement_width = 2165.0
