@@ -4,7 +4,7 @@
 # docked icon as a StatusNotifierItem, which noctalia's tray shows; clicks,
 # scrolls and menus are sent back to the icon. Compositor- and shell-agnostic.
 #
-# Pinned to an exact, reviewed commit (.tack/pins.toml): the project is young
+# Pinned to an exact, reviewed commit (flake.nix): the project is young
 # and has no releases, so re-read the diff before bumping it.
 { inputs, ... }:
 {

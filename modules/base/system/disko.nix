@@ -14,10 +14,9 @@
 #      and commit it.
 #   2. git clone <repo> /tmp/nixos && cd /tmp/nixos
 #   3. export NIX_CONFIG="extra-experimental-features = flakes nix-command"
-#   4. $(nix-build -A nixosConfigurations.<host>.config.system.build.diskoScript)
+#   4. $(nix build --no-link --print-out-paths .#nixosConfigurations.<host>.config.system.build.diskoScript)
 #        WIPES the disk named in the host's disko.nix, then mounts it on /mnt.
-#   5. nixos-install --no-root-passwd \
-#        --system $(nix-build -A nixosConfigurations.<host>.config.system.build.toplevel)
+#   5. nixos-install --no-root-passwd --flake .#<host>
 #   6. nixos-enter --root /mnt -c 'passwd <user>'
 #        No password is declared in the config, so set one before rebooting.
 #   7. Reboot, then clone the repo to ~/.config/NixOS.

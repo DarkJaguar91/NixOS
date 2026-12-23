@@ -1,6 +1,6 @@
 # Applies whatever has been pushed, nightly: fast-forwards the checkout at
 # meta.repoPath (whatever branch is checked out) and switches to it. Pins only
-# move when an updated .tack/pins.lock.json is pushed, so test locally, push,
+# move when an updated flake.lock is pushed, so test locally, push,
 # and the server picks it up overnight. Kernel updates wait for a reboot.
 #
 # git runs as the owner, with their remote and credentials. A dirty or
@@ -46,10 +46,8 @@ in
             exit 1
           fi
 
-          # flakes: tack evaluates its pins with fetchTree (see base/system/rebuild.nix)
           ${config.system.build.nixos-rebuild}/bin/nixos-rebuild switch \
-            --option extra-experimental-features flakes \
-            -f "$repo" -A nixosConfigurations.${config.networking.hostName}
+            --flake "$repo#${config.networking.hostName}"
         '';
       };
 

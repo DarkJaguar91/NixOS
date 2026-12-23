@@ -1,0 +1,54 @@
+{
+  description = "Brandon's NixOS hosts";
+
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
+    import-tree.url = "github:vic/import-tree";
+
+    # Pinned to releases; bump the tag to update (github.com/noctalia-dev/noctalia/releases)
+    noctalia = {
+      url = "github:noctalia-dev/noctalia/v5.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Pinned to releases; bump the tag to update
+    noctalia-greeter = {
+      url = "github:noctalia-dev/noctalia-greeter/v1.7.3";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Tracks main on purpose (Brandon contributes upstream)
+    umbriel = {
+      url = "git+https://github.com/noctalia-dev/umbriel?submodules=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Pinned to releases; bump the tag to update
+    luciole = {
+      url = "github:noctalia-dev/luciole/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Exact commit, source reviewed 2026-12-18 (no releases yet). Re-review before bumping.
+    xembsni = {
+      url = "github:jmylchreest/xembsni/1501eb54a145ba36abd8c35eadc90370e69e4de4";
+      flake = false;
+    };
+
+    # Pinned to releases; bump the tag to update (github.com/nix-community/disko/releases)
+    disko = {
+      url = "github:nix-community/disko/v1.13.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  # Every .nix file under ./modules is a flake-parts module, auto-loaded by
+  # import-tree. Rebuild: nh os switch (see modules/base/system/rebuild.nix).
+  outputs =
+    inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
+}

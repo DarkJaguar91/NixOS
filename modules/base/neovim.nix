@@ -28,8 +28,8 @@
         nil
         nixd
         nixfmt
-        # `treefmt` in the repo root formats every .nix file (pins excluded)
-        (nixfmt-tree.override { settings.global.excludes = [ ".tack/*" ]; })
+        # `treefmt` in the repo root formats every .nix file
+        nixfmt-tree
       ];
 
       # mason downloads generic-linux LSP binaries; nix-ld lets them run

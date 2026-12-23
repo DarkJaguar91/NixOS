@@ -1,58 +1,35 @@
 # Rebuilding and store maintenance.
 #
-#   nh os switch | boot | test     build this host (NH_FILE / NH_ATTRP point at the repo)
-#   nixos-rebuild switch           also works: /etc/nixos links to the repo, whose
-#                                  system.nix picks this host
-#
-# The `flakes` experimental feature is only needed to evaluate tack's pins
-# (builtins.fetchTree on flake inputs). It isn't enabled system-wide: nh is
-# wrapped to turn it on for its own evaluations. Plain nixos-rebuild needs
-# `--option extra-experimental-features flakes`.
+#   nh os switch | boot | test     build this host (programs.nh.flake points at the repo)
+#   nixos-rebuild switch --flake /etc/nixos
+#                                  also works: /etc/nixos links to the repo, and the
+#                                  host is picked from the hostname
+#   nix flake update               bump inputs (as the owner, in the repo)
 { config, ... }:
 let
   inherit (config) meta;
 in
 {
-  flake.modules.nixos.base =
-    {
-      config,
-      pkgs,
-      ...
-    }:
-    let
-      host = config.networking.hostName;
-      nh = pkgs.symlinkJoin {
-        name = "nh-with-flakes-eval";
-        paths = [ pkgs.nh ];
-        nativeBuildInputs = [ pkgs.makeWrapper ];
-        postBuild = ''
-          wrapProgram $out/bin/nh --suffix NIX_CONFIG $'\n' "extra-experimental-features = flakes"
-        '';
-        meta.mainProgram = "nh";
-      };
-    in
-    {
-      nix.settings.experimental-features = [ "nix-command" ];
+  flake.modules.nixos.base = {
+    nix.settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
 
-      programs.nh = {
+    programs.nh = {
+      enable = true;
+      flake = meta.repoPath;
+      # Weekly: keep the last 5 generations and anything from the past
+      # week; also clears stale gcroots (result links etc.), then nix GC.
+      clean = {
         enable = true;
-        package = nh;
-        # Weekly: keep the last 5 generations and anything from the past
-        # week; also clears stale gcroots (result links etc.), then nix GC.
-        clean = {
-          enable = true;
-          dates = "weekly";
-          extraArgs = "--keep 5 --keep-since 7d";
-        };
+        dates = "weekly";
+        extraArgs = "--keep 5 --keep-since 7d";
       };
-
-      environment.sessionVariables = {
-        NH_FILE = meta.repoPath;
-        NH_ATTRP = "nixosConfigurations.${host}";
-      };
-
-      # Hard-link identical store files on a schedule (not on every build,
-      # which `auto-optimise-store` would do and slows builds down).
-      nix.optimise.automatic = true;
     };
+
+    # Hard-link identical store files on a schedule (not on every build,
+    # which `auto-optimise-store` would do and slows builds down).
+    nix.optimise.automatic = true;
+  };
 }
