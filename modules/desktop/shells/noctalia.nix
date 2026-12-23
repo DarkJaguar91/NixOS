@@ -37,9 +37,11 @@
           brightnessctl
           # noctalia's gtk template targets adw-gtk3
           adw-gtk3
+          # region selection for the screen recorder plugin
+          slurp
         ];
 
-        # backend for noctalia's screen recorder
+        # backend for noctalia's screen recorder plugin
         programs.gpu-screen-recorder.enable = true;
 
         # Qt follows GTK theming, which noctalia drives

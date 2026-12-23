@@ -1,10 +1,52 @@
 config_version = 20
 
 [bar.default]
-center = [ "audio_visualizer" ]
-end = [ "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "session" ]
+background_opacity = 0.0
+capsule_thickness = 1.0
+center = [ "group:center" ]
+compositor_blur = false
+end = [ "group:right" ]
 margin_ends = 0
-start = [ "launcher", "wallpaper", "clock", "workspaces", "spacer_2", "media" ]
+padding = 0
+shadow = false
+start = [ "group:left" ]
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "left"
+    members = [ "launcher", "recorder", "wallpaper", "workspaces" ]
+    opacity = 0.8999999761581421
+    padding = 8.0
+    radius = 5.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "center"
+    members = [ "clock", "media" ]
+    opacity = 0.8999999761581421
+    padding = 8.0
+    radius = 5.0
+    widget_spacing = 10
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "right"
+    members = [ "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "session" ]
+    opacity = 0.8999999761581421
+    padding = 8.0
+    radius = 5.0
 
 [desktop_widgets]
 schema_version = 2
@@ -37,8 +79,8 @@ widget_order = [ "desktop-widget-0000000000000002" ]
         show_wave = false
         show_when_idle = true
 
-[hot_corners]
-enabled = true
+[hot_corners.top_left]
+action = "command"
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
@@ -127,14 +169,24 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@DP-3" ]
         show_weather = true
 
 [plugins]
-enabled = []
+enabled = [ "noctalia/screen_recorder" ]
 
 [shell]
 polkit_agent = true
 umbriel_audio_provider_enabled = true
 
     [shell.panel]
-    launcher_placement = "attached"
+    clipboard_position = "auto"
+    control_center_placement = "floating"
+    launcher_placement = "floating"
+    launcher_position = "auto"
+    open_near_click_clipboard = true
+    open_near_click_control_center = true
+    open_near_click_launcher = true
+    open_near_click_session = true
+    open_near_click_wallpaper = true
+    session_placement = "floating"
+    wallpaper_placement = "floating"
 
     [shell.screenshot]
     directory = "~/Pictures/Screenshots"
@@ -175,6 +227,9 @@ width = 220
 
 [widget.media]
 hide_when_idle = true
+
+[widget.recorder]
+type = "noctalia/screen_recorder:recorder"
 
 [widget.spacer_2]
 type = "spacer"

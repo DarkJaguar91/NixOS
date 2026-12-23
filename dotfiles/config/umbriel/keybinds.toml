@@ -58,12 +58,14 @@
 
 # Screenshots (noctalia): region selection, whole monitor, focused window
 "Mod+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Mod+Shift+S" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
 "Mod+Ctrl+S" = { action = "spawn noctalia msg screenshot-window", repeat = false }
 
-# Screen recording toggles (modules/desktop/screenrecord.nix): press again to stop
-"Mod+R" = { action = "spawn toggle-screenrecord fullscreen", repeat = false }
-"Mod+Shift+R" = { action = "spawn toggle-screenrecord region", repeat = false }
+# Screen recording (noctalia's screen_recorder plugin): focused monitor or a
+# region; either key stops a running recording
+"Mod+R" = { action = "spawn noctalia msg plugin noctalia/screen_recorder:service all toggle focused", repeat = false }
+"Mod+Shift+R" = { action = "spawn noctalia msg plugin noctalia/screen_recorder:service all toggle region", repeat = false }
 
 # Window state and layout
 # Cycle this workspace's layout; "stacking" is the floating layout.
