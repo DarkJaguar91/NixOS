@@ -1,0 +1,36 @@
+{
+	"extruder_colour": [
+		"#26A69A"
+	],
+	"from": "User",
+	"inherits": "Voron Trident 300 0.4 nozzle",
+	"machine_start_gcode": "PRINT_START BED=[bed_temperature] EXTRUDER=[nozzle_temperature]",
+	"name": "Voron Trident 300 0.4 SIBOR",
+	"print_host": "192.168.68.248",
+	"printable_area": [
+		"280x49",
+		"280.076x49.3827",
+		"280.293x49.7071",
+		"280.617x49.9239",
+		"281x50",
+		"299x50",
+		"299x298",
+		"3x298",
+		"3x50",
+		"19x50",
+		"19.3827x49.9239",
+		"19.7071x49.7071",
+		"19.9239x49.3827",
+		"20x49",
+		"20x3",
+		"280x3"
+	],
+	"printer_extruder_id": [
+		"1"
+	],
+	"printer_extruder_variant": [
+		"Direct Drive Standard"
+	],
+	"printer_settings_id": "Voron Trident 300 0.4 SIBOR",
+	"version": "2.4.0.2"
+}

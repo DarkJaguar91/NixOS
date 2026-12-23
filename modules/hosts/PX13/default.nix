@@ -11,6 +11,7 @@
       amd-cpu
       amd-gpu
       gaming
+      printing3d
     ];
   };
 

@@ -1,2 +1,4 @@
 # Pin noctalia wallpaper paths (filter defined in modules/desktop/noctalia.nix)
 dotfiles/noctalia/settings.toml filter=noctalia-wallpaper
+# Blank OrcaSlicer printer API keys (filter defined in modules/printing/3d-printing.nix)
+dotfiles/config/OrcaSlicer/user/**/machine/*.json filter=orca-apikey

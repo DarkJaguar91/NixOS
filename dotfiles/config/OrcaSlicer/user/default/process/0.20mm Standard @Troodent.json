@@ -1,0 +1,20 @@
+{
+    "from": "User",
+    "inherits": "0.20mm Standard @Voron",
+    "name": "0.20mm Standard @Troodent",
+    "version": "2.4.0.2",
+    "bottom_shell_layers": "4",
+    "compatible_printers": [],
+    "enable_prime_tower": "0",
+    "gap_infill_speed": "130",
+    "initial_layer_infill_speed": "135",
+    "initial_layer_speed": "80",
+    "outer_wall_speed": "130",
+    "print_settings_id": "0.20mm Standard @Troodent",
+    "sparse_infill_density": "8%",
+    "sparse_infill_pattern": "adaptivecubic",
+    "support_on_build_plate_only": "1",
+    "support_type": "tree(auto)",
+    "top_surface_speed": "130",
+    "wall_loops": "4"
+}
