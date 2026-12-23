@@ -10,9 +10,10 @@
     };
     import-tree.url = "github:vic/import-tree";
 
-    # Pinned to releases; bump the tag to update (github.com/noctalia-dev/noctalia/releases)
+    # Tracks main for umbriel integration that hasn't been released yet
+    # (native screenshots, screen capture v1). Bump with umbriel.
     noctalia = {
-      url = "github:noctalia-dev/noctalia/v5.8.0";
+      url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
