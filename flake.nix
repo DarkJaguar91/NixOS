@@ -41,6 +41,13 @@
       flake = false;
     };
 
+    # Brandon's own branch (Flux keyboard software). Tracks the branch head;
+    # `nix flake update keyglass` pulls new commits.
+    keyglass = {
+      url = "github:DarkJaguar91/keyglass/feat/umbriel-focus";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Pinned to releases; bump the tag to update (github.com/nix-community/disko/releases)
     disko = {
       url = "github:nix-community/disko/v1.13.0";

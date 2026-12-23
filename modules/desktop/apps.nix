@@ -9,6 +9,7 @@
       environment.systemPackages = with pkgs; [
         kitty
         discord
+        pear-desktop # YouTube Music client
         mpv
         yt-dlp # lets mpv play YouTube etc. URLs
         pulseaudio # pactl only (PipeWire is the server); haptics app needs it

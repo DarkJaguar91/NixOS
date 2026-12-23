@@ -56,6 +56,27 @@
         "type": "github"
       }
     },
+    "keyglass": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797981524,
+        "narHash": "sha256-LMu6pwuWVP25nxVIHtsWbjBCQKQk+zbpeHhxzH6NQ20=",
+        "owner": "DarkJaguar91",
+        "repo": "keyglass",
+        "rev": "808dbbad74c8cc1a1b789b6b005dd9061b7a2699",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DarkJaguar91",
+        "ref": "feat/umbriel-focus",
+        "repo": "keyglass",
+        "type": "github"
+      }
+    },
     "luciole": {
       "inputs": {
         "nixpkgs": [
@@ -139,6 +160,7 @@
         "disko": "disko",
         "flake-parts": "flake-parts",
         "import-tree": "import-tree",
+        "keyglass": "keyglass",
         "luciole": "luciole",
         "nixpkgs": "nixpkgs",
         "noctalia": "noctalia",
