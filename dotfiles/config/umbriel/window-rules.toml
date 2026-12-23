@@ -170,12 +170,12 @@ default_pinned = true
 
 [[window_rule]]
 match.app_id = "^discord$"
-default_workspace = 2
+default_workspace = 1
 
 # Steam client: workspace 3, tiled as normal
 [[window_rule]]
 match.app_id = "^steam$"
-default_workspace = 3
+default_workspace = 2
 
 # Steam Friends List always floats
 [[window_rule]]
@@ -188,7 +188,7 @@ default_floating = true
 # default for client requests); leaving it restores the floating window.
 [[window_rule]]
 match.app_id = "^steam_app_[0-9]+$"
-default_workspace = 3
+default_workspace = 2
 default_floating = true
 
 # ==============================================================================

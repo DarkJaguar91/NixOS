@@ -56,16 +56,19 @@
 "Mod+Shift+Ctrl+J" = "window-move-to-workspace-next"
 "Mod+Shift+Ctrl+K" = "window-move-to-workspace-previous"
 
-# Screenshots (noctalia): region selection, whole monitor, focused window
-"Mod+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
-"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
-"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
-"Mod+Ctrl+S" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+# Screenshots (screen-toolkit plugin's Markup): capture opens in noctalia's
+# annotation editor. Region selection, whole monitor, picked window.
+"Mod+S" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all annotate", repeat = false }
+"Print" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all annotate", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all annotateFullscreen", repeat = false }
+"Mod+Ctrl+S" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all annotateWindow", repeat = false }
+# Screen-toolkit tools panel (OCR, QR, colour picker, Lens, measure, ...)
+"Mod+Alt+S" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all toggle", repeat = false }
 
-# Screen recording (noctalia's screen_recorder plugin): focused monitor or a
-# region; either key stops a running recording
-"Mod+R" = { action = "spawn noctalia msg plugin noctalia/screen_recorder:service all toggle focused", repeat = false }
-"Mod+Shift+R" = { action = "spawn noctalia msg plugin noctalia/screen_recorder:service all toggle region", repeat = false }
+# Screen recording (screen-toolkit, MP4): whole monitor or a region;
+# either key stops a running recording (screen-toolkit-record, noctalia.nix)
+"Mod+R" = { action = "spawn screen-toolkit-record fullscreen", repeat = false }
+"Mod+Shift+R" = { action = "spawn screen-toolkit-record region", repeat = false }
 
 # Window state and layout
 # Cycle this workspace's layout; "stacking" is the floating layout.

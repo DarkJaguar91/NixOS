@@ -39,6 +39,33 @@
           adw-gtk3
           # region selection for the screen recorder plugin
           slurp
+          # screen-toolkit plugin: image processing, region/mic recording
+          # backend (gpu-screen-recorder covers fullscreen), and ffmpeg for
+          # finishing recordings, GIF conversion and thumbnails
+          imagemagick
+          wl-screenrec
+          ffmpeg
+          tesseract # OCR for screen-toolkit (all language packs included)
+          jq # screen-toolkit image uploads and Google Lens
+          # Start/stop toggle for screen-toolkit recording (the plugin has no
+          # toggle, and ignores a start while recording). Bound in umbriel.
+          (writeShellApplication {
+            name = "screen-toolkit-record";
+            runtimeInputs = [ procps ];
+            text = ''
+              # usage: screen-toolkit-record fullscreen|region
+              ipc() { noctalia msg plugin alexander/screen-toolkit:service all "$1"; }
+              # match the command line: process names are cut to 15 chars,
+              # so gpu-screen-recorder shows up as "gpu-screen-reco"
+              if pgrep -u "$USER" -f '(^|/)(wl-screenrec|gpu-screen-recorder|wf-recorder)( |$)' >/dev/null; then
+                ipc recordStop
+              elif [ "''${1:-fullscreen}" = region ]; then
+                ipc recordMp4
+              else
+                ipc recordFullscreenMp4
+              fi
+            '';
+          })
         ];
 
         # backend for noctalia's screen recorder plugin

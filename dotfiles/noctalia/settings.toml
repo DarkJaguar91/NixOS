@@ -9,7 +9,7 @@ end = [ "group:right" ]
 margin_ends = 0
 padding = 0
 shadow = false
-start = [ "group:left" ]
+start = [ "group:left", "shaders-bar" ]
 
     [[bar.default.capsule_group]]
     accordion = false
@@ -18,7 +18,7 @@ start = [ "group:left" ]
     enabled = true
     fill = "surface_container"
     id = "left"
-    members = [ "launcher", "recorder", "wallpaper", "workspaces" ]
+    members = [ "launcher", "recorder", "bar", "widget", "bar_2", "workspaces" ]
     opacity = 0.8999999761581421
     padding = 8.0
     radius = 5.0
@@ -34,7 +34,6 @@ start = [ "group:left" ]
     opacity = 0.8999999761581421
     padding = 8.0
     radius = 5.0
-    widget_spacing = 10
 
     [[bar.default.capsule_group]]
     accordion = false
@@ -183,8 +182,12 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@DP-3", "loc
         background = false
         color = "on_primary"
 
+[plugin_settings."ishan0121/wallpaper-deck"]
+wallhaven_hires_preview = true
+
 [plugins]
-enabled = [ "noctalia/screen_recorder" ]
+auto_update = "all"
+enabled = [ "ishan0121/wallpaper-deck", "noctalia/umbriel-companion", "alexander/screen-toolkit", "barrulus/umbriel-shaders" ]
 
 [shell]
 polkit_agent = true
@@ -211,6 +214,7 @@ umbriel_overview_type_to_launch_enabled = true
 [theme]
 mode = "dark"
 source = "wallpaper"
+wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "kitty", "qt", "umbriel" ]
@@ -243,15 +247,29 @@ width = 220
     [widget.audio_visualizer.actions]
     left = "panel-toggle control-center media"
 
+[widget.bar]
+type = "noctalia/umbriel-companion:bar"
+
+[widget.bar_2]
+type = "ishan0121/wallpaper-deck:bar"
+
 [widget.media]
 hide_when_idle = true
 
 [widget.recorder]
 type = "noctalia/screen_recorder:recorder"
 
+[widget.shaders-bar]
+type = "barrulus/umbriel-shaders:shaders-bar"
+
 [widget.spacer_2]
 type = "spacer"
 
+[widget.widget]
+type = "alexander/screen-toolkit:widget"
+
 [widget.workspaces]
 hide_when_empty = true
-style = "focus_hint"
+pill_scale = 0.4
+show_icons = false
+show_labels = false
