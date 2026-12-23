@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  inherit (config.meta) owner;
+  inherit (config.meta) owner repoPath;
 in
 {
   flake.modules.nixos.base = {
@@ -14,5 +14,9 @@ in
       ];
     };
     security.sudo.wheelNeedsPassword = false;
+
+    # The repo lives in the owner's home; point /etc/nixos at it. `L` (not
+    # `L+`) never replaces an existing /etc/nixos, such as a fresh install's.
+    systemd.tmpfiles.rules = [ "L /etc/nixos - - - - ${repoPath}" ];
   };
 }

@@ -1,7 +1,8 @@
 # Rebuilding and store maintenance.
 #
 #   nh os switch | boot | test     build this host (NH_FILE / NH_ATTRP point at the repo)
-#   nixos-rebuild switch           also works: /etc/nixos/system.nix points at the repo
+#   nixos-rebuild switch           also works: /etc/nixos links to the repo, whose
+#                                  system.nix picks this host
 #
 # The `flakes` experimental feature is only needed to evaluate tack's pins
 # (builtins.fetchTree on flake inputs). It isn't enabled system-wide: nh is
@@ -15,7 +16,6 @@ in
   flake.modules.nixos.base =
     {
       config,
-      lib,
       pkgs,
       ...
     }:
@@ -54,10 +54,5 @@ in
       # Hard-link identical store files on a schedule (not on every build,
       # which `auto-optimise-store` would do and slows builds down).
       nix.optimise.automatic = true;
-
-      environment.etc."nixos/system.nix".text = ''
-        # Managed by ${meta.repoPath}: lets plain `nixos-rebuild` find this host.
-        (import ${meta.repoPath}).nixosConfigurations.${lib.strings.escapeNixIdentifier host}
-      '';
     };
 }
