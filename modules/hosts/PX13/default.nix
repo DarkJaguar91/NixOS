@@ -28,6 +28,9 @@
       # Latest kernel for MT7925 Wi-Fi, Strix Halo amdgpu and SoundWire audio fixes.
       boot.kernelPackages = pkgs.linuxPackages_latest;
 
+      # WiFi power save adds heavy latency on the MT7925 (mt7925e).
+      networking.networkmanager.wifi.powersave = false;
+
       system.stateVersion = "26.11"; # Don't change: tied to the original install.
     };
 }
