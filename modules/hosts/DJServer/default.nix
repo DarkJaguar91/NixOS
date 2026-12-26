@@ -84,8 +84,7 @@
             5055 # seerr
             6262 # holyarrs
             8080 # sabnzbd
-            8096 # jellyfin http
-            8920 # jellyfin https
+            8096 # jellyfin
             9696 # prowlarr
           ];
         in

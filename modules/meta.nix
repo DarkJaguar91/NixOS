@@ -9,7 +9,6 @@ in
     owner = {
       username = mkOption { type = types.str; };
       fullName = mkOption { type = types.str; };
-      email = mkOption { type = types.str; };
       home = mkOption {
         type = types.str;
         default = "/home/${cfg.owner.username}";
@@ -25,6 +24,5 @@ in
   config.meta.owner = {
     username = "brandon";
     fullName = "Brandon Talbot";
-    email = "bjtal91@gmail.com"; # Let's Encrypt notices (server/caddy.nix)
   };
 }

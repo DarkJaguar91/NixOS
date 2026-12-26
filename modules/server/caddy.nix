@@ -5,7 +5,6 @@
 # A new public site only needs a vhost here; ddclient picks up its record.
 # One-time DDNS setup: Namecheap > Domain > Advanced DNS > Dynamic DNS on;
 # its password goes in /fast/appdata/ddclient/namecheap-password (root, 0600).
-{ config, ... }:
 let
   zone = "brandontalbot.com";
 in
@@ -22,7 +21,6 @@ in
     {
       services.caddy = {
         enable = true;
-        email = config.meta.owner.email; # Let's Encrypt expiry notices
         virtualHosts = lib.mapAttrs (_: port: {
           extraConfig = "reverse_proxy 127.0.0.1:${toString port}";
         }) vhosts;
