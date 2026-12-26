@@ -47,6 +47,10 @@
           ffmpeg
           tesseract # OCR for screen-toolkit (all language packs included)
           jq # screen-toolkit image uploads and Google Lens
+          # video wallpaper plugin (noctalia/mpvpaper): mpv is in apps.nix;
+          # socat tracks slideshow state over mpv's JSON IPC
+          mpvpaper
+          socat
           # Start/stop toggle for screen-toolkit recording (the plugin has no
           # toggle, and ignores a start while recording). Bound in umbriel.
           (writeShellApplication {

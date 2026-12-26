@@ -12,6 +12,7 @@
       amd-gpu
       gaming
       printing3d
+      comfyui
     ];
   };
 
@@ -27,7 +28,8 @@
       boot.loader.systemd-boot.configurationLimit = 10; # locally built kernels add up on /boot
       boot.loader.efi.canTouchEfiVariables = true;
       # Latest kernel for MT7925 Wi-Fi, Strix Halo amdgpu and SoundWire audio fixes.
-      boot.kernelPackages = pkgs.linuxPackages_latest;
+      boot.kernelPackages =
+        inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.linuxPackages_latest;
 
       # WiFi power save adds heavy latency on the MT7925 (mt7925e).
       networking.networkmanager.wifi.powersave = false;

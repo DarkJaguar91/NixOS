@@ -9,7 +9,7 @@ end = [ "group:right" ]
 margin_ends = 0
 padding = 0
 shadow = false
-start = [ "group:left", "shaders-bar" ]
+start = [ "group:left" ]
 
     [[bar.default.capsule_group]]
     accordion = false
@@ -18,7 +18,7 @@ start = [ "group:left", "shaders-bar" ]
     enabled = true
     fill = "surface_container"
     id = "left"
-    members = [ "launcher", "recorder", "bar", "widget", "bar_2", "workspaces" ]
+    members = [ "launcher", "recorder", "bar", "widget", "bar_2", "video-wallpaper", "shaders-bar", "workspaces" ]
     opacity = 0.8999999761581421
     padding = 8.0
     radius = 5.0
@@ -185,9 +185,19 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@DP-3", "loc
 [plugin_settings."ishan0121/wallpaper-deck"]
 wallhaven_hires_preview = true
 
+[plugin_settings."noctalia/mpvpaper"]
+picker_placement = "floating"
+video_directory = "/home/brandon/Videos/Wallpapers"
+
 [plugins]
 auto_update = "all"
-enabled = [ "ishan0121/wallpaper-deck", "noctalia/umbriel-companion", "alexander/screen-toolkit", "barrulus/umbriel-shaders" ]
+enabled = [
+    "ishan0121/wallpaper-deck",
+    "noctalia/mpvpaper",
+    "noctalia/umbriel-companion",
+    "alexander/screen-toolkit",
+    "barrulus/umbriel-shaders"
+]
 
 [shell]
 polkit_agent = true
@@ -230,13 +240,13 @@ directory = "/home/brandon/Pictures/Wallpapers"
     path = "/home/brandon/Pictures/Wallpapers/wallhaven-jel1jq.jpg"
 
     [wallpaper.last]
-    path = "/home/brandon/Pictures/Wallpapers/wallhaven-jel1jq.jpg"
+    path = "/home/brandon/.cache/noctalia/mpvpaper/_home_brandon_Videos_Wallpapers_lucy_cyberpunk_solitude_3840x2160_mp4.jpg"
 
     [wallpaper.monitors.DP-3]
     path = "/home/brandon/Pictures/Wallpapers/wallhaven-jel1jq.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/brandon/Pictures/Wallpapers/wallhaven-jel1jq.jpg"
+    path = "/home/brandon/.cache/noctalia/mpvpaper/_home_brandon_Videos_Wallpapers_lucy_cyberpunk_solitude_3840x2160_mp4.jpg"
 
 [widget.audio_visualizer]
 bands = 32
@@ -254,7 +264,8 @@ type = "noctalia/umbriel-companion:bar"
 type = "ishan0121/wallpaper-deck:bar"
 
 [widget.media]
-hide_when_idle = true
+hide_when_no_media = true
+show_progress = true
 
 [widget.recorder]
 type = "noctalia/screen_recorder:recorder"
@@ -264,6 +275,9 @@ type = "barrulus/umbriel-shaders:shaders-bar"
 
 [widget.spacer_2]
 type = "spacer"
+
+[widget.video-wallpaper]
+type = "noctalia/mpvpaper:mpvpaper"
 
 [widget.widget]
 type = "alexander/screen-toolkit:widget"

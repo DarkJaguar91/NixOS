@@ -26,7 +26,8 @@
       boot.loader.systemd-boot.configurationLimit = 10;
       boot.loader.efi.canTouchEfiVariables = true;
       # Latest kernel for RDNA4 amdgpu fixes.
-      boot.kernelPackages = pkgs.linuxPackages_latest;
+      boot.kernelPackages =
+        inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.linuxPackages_latest;
 
       system.stateVersion = "26.11";
     };
