@@ -85,10 +85,12 @@
         # every rotation. A git clean filter (wired up in .gitattributes) swaps
         # them for a fixed wallpaper when git reads the file, so rotations never
         # show as changes. The live file keeps the current wallpaper.
+        # Video wallpapers (mpvpaper plugin) show up as a poster frame under
+        # ~/.cache/noctalia/mpvpaper/; those are pinned to the same image.
         programs.git = {
           enable = true;
           config.filter.noctalia-wallpaper = {
-            clean = "${pkgs.gnused}/bin/sed -E 's#^( *path = \"[^\"]*/Pictures/Wallpapers/)[^\"]*\"#\\1wallhaven-jel1jq.jpg\"#'";
+            clean = "${pkgs.gnused}/bin/sed -E 's#^( *path = \"[^\"]*/)(Pictures/Wallpapers|\\.cache/noctalia/mpvpaper)/[^\"]*\"#\\1Pictures/Wallpapers/wallhaven-jel1jq.jpg\"#'";
             smudge = "cat";
           };
         };
