@@ -240,13 +240,13 @@ directory = "/home/brandon/Pictures/Wallpapers"
     path = "/home/brandon/Pictures/Wallpapers/wallhaven-jel1jq.jpg"
 
     [wallpaper.last]
-    path = "/home/brandon/.cache/noctalia/mpvpaper/_home_brandon_Videos_Wallpapers_lucy_cyberpunk_solitude_3840x2160_mp4.jpg"
+    path = "/home/brandon/.cache/noctalia/mpvpaper/_home_brandon_Videos_Wallpapers_columbina_moongoddess_3840x2160_mp4.jpg"
 
     [wallpaper.monitors.DP-3]
     path = "/home/brandon/Pictures/Wallpapers/wallhaven-jel1jq.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/brandon/.cache/noctalia/mpvpaper/_home_brandon_Videos_Wallpapers_lucy_cyberpunk_solitude_3840x2160_mp4.jpg"
+    path = "/home/brandon/.cache/noctalia/mpvpaper/_home_brandon_Videos_Wallpapers_columbina_moongoddess_3840x2160_mp4.jpg"
 
 [widget.audio_visualizer]
 bands = 32
