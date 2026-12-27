@@ -50,6 +50,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Everything Claude Code (ECC). Pinned to releases; bump the tag to update.
+    # Only the skills listed in claudeCode.skills are linked (modules/base/claude-code.nix).
+    ecc = {
+      url = "github:affaan-m/ECC/v2.2.3";
+      flake = false;
+    };
+
     # Pinned to releases; bump the tag to update (github.com/nix-community/disko/releases)
     disko = {
       url = "github:nix-community/disko/v1.13.0";

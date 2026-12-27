@@ -11,6 +11,12 @@
 
       dots.links.".config/OrcaSlicer" = "config/OrcaSlicer";
 
+      # Prusa's MCP server for Claude Code (sign in once with /mcp).
+      claudeCode.mcpServers.prusa = {
+        type = "http";
+        url = "https://mcp.prusa3d.com/mcp";
+      };
+
       # Machine profiles store the printer host's API key. A git clean filter
       # (wired up in .gitattributes) blanks printhost_apikey when git reads the
       # file, so the live config keeps its key but it never reaches the repo.

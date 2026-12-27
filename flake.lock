@@ -21,6 +21,23 @@
         "type": "github"
       }
     },
+    "ecc": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790895041,
+        "narHash": "sha256-YYQKYFyY17Z6UykhnX+r/t5Y8Ld4EHNrFvzo+Upnl0w=",
+        "owner": "affaan-m",
+        "repo": "ECC",
+        "rev": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "affaan-m",
+        "ref": "v2.2.3",
+        "repo": "ECC",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -174,6 +191,7 @@
     "root": {
       "inputs": {
         "disko": "disko",
+        "ecc": "ecc",
         "flake-parts": "flake-parts",
         "import-tree": "import-tree",
         "keyglass": "keyglass",
