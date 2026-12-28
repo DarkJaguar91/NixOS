@@ -1,0 +1,42 @@
+{
+    "from": "User",
+    "inherits": "Prusa Generic PETG @CORE One HF 0.4",
+    "name": "Sunlu PETG @CORE One HF 0.4",
+    "version": "2.4.0.3",
+    "filament_settings_id": [
+        "Sunlu PETG @CORE One HF 0.4"
+    ],
+    "compatible_printers": [
+        "Prusa CORE One HF 0.4 nozzle"
+    ],
+    "filament_vendor": [
+        "SUNLU"
+    ],
+    "filament_cost": [
+        "18"
+    ],
+    "filament_density": [
+        "1.27"
+    ],
+    "filament_max_volumetric_speed": [
+        "16"
+    ],
+    "nozzle_temperature": [
+        "240"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "240"
+    ],
+    "hot_plate_temp": [
+        "80"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "80"
+    ],
+    "textured_plate_temp": [
+        "80"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "80"
+    ]
+}
