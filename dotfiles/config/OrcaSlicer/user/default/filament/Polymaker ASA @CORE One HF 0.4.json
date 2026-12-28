@@ -1,0 +1,48 @@
+{
+    "from": "User",
+    "inherits": "Prusa Generic ASA @CORE One HF 0.4",
+    "name": "Polymaker ASA @CORE One HF 0.4",
+    "version": "2.4.0.3",
+    "filament_settings_id": [
+        "Polymaker ASA @CORE One HF 0.4"
+    ],
+    "compatible_printers": [
+        "Prusa CORE One HF 0.4 nozzle"
+    ],
+    "filament_vendor": [
+        "Polymaker"
+    ],
+    "filament_cost": [
+        "23.6"
+    ],
+    "filament_density": [
+        "1.07"
+    ],
+    "filament_max_volumetric_speed": [
+        "20"
+    ],
+    "nozzle_temperature": [
+        "260"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "260"
+    ],
+    "hot_plate_temp": [
+        "105"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "105"
+    ],
+    "textured_plate_temp": [
+        "105"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "105"
+    ],
+    "chamber_temperature": [
+        "45"
+    ],
+    "overhang_fan_speed": [
+        "40"
+    ]
+}
