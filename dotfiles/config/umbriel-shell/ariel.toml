@@ -17,12 +17,16 @@
 "XF86MonBrightnessUp" = { action = "spawn ariel msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn ariel msg brightness-down", allow_when_locked = true }
 
-# Screenshots: umbriel's own, until ariel has a screenshot tool. Region
-# (drag, then Enter/Space to save, Ctrl+C to copy), whole monitor, focused
-# window. Destinations: umbriel's [screenshot] settings.
-"Print" = { action = "screenshot-region", repeat = false }
-"Mod+S" = { action = "screenshot-region", repeat = false }
-"Mod+Shift+S" = { action = "screenshot-output", repeat = false }
-"Mod+Ctrl+S" = { action = "screenshot-window", repeat = false }
+# Screenshots: captured by umbriel, then shown by ariel with Copy (c) and
+# Save (Enter); Esc discards. Region: drag on the frozen screen, Enter.
+"Print" = { action = "spawn ariel msg screenshot region", repeat = false }
+"Mod+S" = { action = "spawn ariel msg screenshot region", repeat = false }
+"Mod+Shift+S" = { action = "spawn ariel msg screenshot screen", repeat = false }
+"Mod+Ctrl+S" = { action = "spawn ariel msg screenshot window", repeat = false }
 
-# Not in ariel yet: clipboard history (Mod+V) and screen recording (Mod+R).
+# Recording: the same key again stops it and saves to ~/Videos/Recordings.
+"Mod+R" = { action = "spawn ariel msg record screen", repeat = false }
+"Mod+Shift+R" = { action = "spawn ariel msg record region", repeat = false }
+"Mod+Ctrl+R" = { action = "spawn ariel msg record window", repeat = false }
+
+# Not in ariel yet: clipboard history (Mod+V).
