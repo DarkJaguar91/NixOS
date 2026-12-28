@@ -4,6 +4,7 @@
 [keybinds]
 "Mod" = "spawn ariel msg launcher"
 "Mod+Ctrl+L" = { action = "spawn ariel msg lock", repeat = false }
+"Mod+Alt+W" = { action = "spawn ariel msg wallpaper-selector", repeat = false }
 
 # Media, volume and brightness keys from any input device, through ariel so
 # its OSD shows. Safe while the session is locked.

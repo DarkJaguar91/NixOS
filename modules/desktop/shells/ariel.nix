@@ -24,9 +24,8 @@
 
       config = lib.mkIf config.desktop.shells.ariel.enable {
         environment.systemPackages = [
-          ariel # also `ariel msg …` for keybinds
-          pkgs.mpvpaper # video wallpapers
-          pkgs.mpv # video wallpapers' still frame on the lock screen
+          ariel # also `ariel msg …` for keybinds (brings its own mpvpaper)
+          pkgs.mpv # for playing videos
         ];
 
         systemd.user.services.ariel = {
