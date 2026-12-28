@@ -1,3 +1,0 @@
-[effects.preset."blood-drip-in"]
-kind = "animation"
-shader = "shader.glsl"

@@ -1,3 +1,0 @@
-[effects.preset."after-dark.candle-snuff"]
-kind = "animation"
-shader = "shader.glsl"

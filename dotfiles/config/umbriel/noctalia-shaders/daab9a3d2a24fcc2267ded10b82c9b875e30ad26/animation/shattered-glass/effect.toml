@@ -1,4 +1,0 @@
-[effects.preset.shattered-glass]
-kind = "animation"
-shader = "shader.glsl"
-palette = true

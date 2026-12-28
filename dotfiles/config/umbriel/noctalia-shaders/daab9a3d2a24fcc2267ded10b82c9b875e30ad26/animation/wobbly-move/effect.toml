@@ -1,3 +1,0 @@
-[effects.preset."wobbly-move"]
-kind = "animation"
-shader = "shader.glsl"

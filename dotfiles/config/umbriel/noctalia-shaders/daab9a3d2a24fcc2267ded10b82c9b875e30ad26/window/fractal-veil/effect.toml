@@ -1,3 +1,0 @@
-[effects.preset."psychedelic.fractal-veil"]
-kind = "window"
-shader = "shader.glsl"

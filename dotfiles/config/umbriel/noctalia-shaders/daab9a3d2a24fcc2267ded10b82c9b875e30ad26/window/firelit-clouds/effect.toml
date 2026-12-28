@@ -1,3 +1,0 @@
-[effects.preset."diwali.firelit-clouds"]
-kind = "window"
-shader = "shader.glsl"

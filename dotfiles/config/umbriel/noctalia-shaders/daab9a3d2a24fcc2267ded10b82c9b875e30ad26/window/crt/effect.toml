@@ -1,3 +1,0 @@
-[effects.preset."window.crt"]
-kind = "window"
-shader = "shader.glsl"

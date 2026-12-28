@@ -1,3 +1,0 @@
-[effects.preset."cvd-tritan"]
-kind = "screen"
-shader = "shader.glsl"

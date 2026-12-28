@@ -1,3 +1,0 @@
-[effects.preset."christmas.christmas-snow"]
-kind = "screen"
-shader = "shader.glsl"

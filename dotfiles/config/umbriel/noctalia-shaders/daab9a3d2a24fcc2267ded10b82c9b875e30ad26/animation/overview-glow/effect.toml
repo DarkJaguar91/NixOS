@@ -1,3 +1,0 @@
-[effects.preset."overview-glow"]
-kind = "animation"
-shader = "shader.glsl"

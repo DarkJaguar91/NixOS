@@ -1,3 +1,0 @@
-[effects.preset."after-dark.spooky-move"]
-kind = "animation"
-shader = "shader.glsl"

@@ -1,3 +1,0 @@
-[effects.preset."workspace-noctalia-wave"]
-kind = "animation"
-shader = "shader.glsl"

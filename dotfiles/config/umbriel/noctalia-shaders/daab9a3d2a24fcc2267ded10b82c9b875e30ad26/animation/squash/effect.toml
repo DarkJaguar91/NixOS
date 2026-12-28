@@ -1,3 +1,0 @@
-[effects.preset."squash"]
-kind = "animation"
-shader = "shader.glsl"

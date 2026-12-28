@@ -1,3 +1,0 @@
-[effects.preset."focus-ring-pulse"]
-kind = "animation"
-shader = "shader.glsl"

@@ -1,3 +1,0 @@
-[effects.preset."workspace-transporter"]
-kind = "animation"
-shader = "shader.glsl"

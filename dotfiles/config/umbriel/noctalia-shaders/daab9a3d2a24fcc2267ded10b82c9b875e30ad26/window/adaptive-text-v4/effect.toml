@@ -1,3 +1,0 @@
-[effects.preset."window.adaptive-text-v4"]
-kind = "window"
-shader = "shader.glsl"

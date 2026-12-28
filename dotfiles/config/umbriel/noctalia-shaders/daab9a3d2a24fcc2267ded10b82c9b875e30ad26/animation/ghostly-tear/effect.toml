@@ -1,3 +1,0 @@
-[effects.preset.ghostly-tear]
-kind = "animation"
-shader = "shader.glsl"
