@@ -25,4 +25,4 @@ files = [
 
 [include.optional]
 # umbriel-shell/keybinds.toml: the host shell's keys (modules/desktop/shells/*.nix)
-files = ["noctalia-shaders.toml", "noctalia.toml", "~/.config/umbriel-shell/keybinds.toml"]
+files = ["~/.config/umbriel-shell/keybinds.toml"]
