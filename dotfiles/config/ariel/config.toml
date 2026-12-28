@@ -1,0 +1,15 @@
+# ariel shell config. Every key is optional; see config.example.toml in the
+# ariel repo for all of them and their defaults. Saved changes apply live.
+
+[font]
+family = "Ubuntu Nerd Font Propo"   # status icons are Nerd Font glyphs
+
+[clock]
+format = "%H:%M"
+
+[wallpaper]
+# Everywhere, except the laptop panel which plays a video.
+path = "~/Pictures/Wallpapers/wallhaven-jel1jq.jpg"
+
+[wallpaper.outputs]
+"eDP-1" = "~/Videos/Wallpapers/columbina-moongoddess.3840x2160.mp4"

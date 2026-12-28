@@ -20,7 +20,7 @@
       networking.hostName = "DarkJaguar";
 
       desktop.compositor = "umbriel";
-      desktop.shell = "noctalia";
+      desktop.shell = "ariel"; # or "noctalia"
 
       boot.loader.systemd-boot.enable = true;
       boot.loader.systemd-boot.configurationLimit = 10;

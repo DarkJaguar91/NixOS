@@ -3,7 +3,7 @@
 # are picked per host:
 #
 #   desktop.compositor = "umbriel";   # compositors/*.nix
-#   desktop.shell = "noctalia";       # shells/*.nix
+#   desktop.shell = "ariel";          # shells/*.nix (ariel or noctalia)
 #
 # Each compositor/shell module registers itself by declaring
 # desktop.compositors.<name> / desktop.shells.<name>; the choices above are

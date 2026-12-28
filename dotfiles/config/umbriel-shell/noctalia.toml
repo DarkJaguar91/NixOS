@@ -1,0 +1,32 @@
+# Shell keybinds for the noctalia shell. Linked to
+# ~/.config/umbriel-shell/keybinds.toml by modules/desktop/shells/noctalia.nix
+# and included (optionally) from config.toml.
+[keybinds]
+"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+
+# Media, volume and brightness keys from any input device, routed through the
+# Noctalia shell so its OSDs show. Safe while the session is locked.
+# https://docs.noctalia.dev/noctalia/compositor-settings/umbriel
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# Screenshots (screen-toolkit plugin's Markup): capture opens in noctalia's
+# annotation editor. Region selection, whole monitor, picked window.
+"Mod+S" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all annotate", repeat = false }
+"Print" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all annotate", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all annotateFullscreen", repeat = false }
+"Mod+Ctrl+S" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all annotateWindow", repeat = false }
+# Screen-toolkit tools panel (OCR, QR, colour picker, Lens, measure, ...)
+"Mod+Alt+S" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all toggle", repeat = false }
+
+# Screen recording (screen-toolkit, MP4): whole monitor or a region;
+# either key stops a running recording (screen-toolkit-record, noctalia.nix)
+"Mod+R" = { action = "spawn screen-toolkit-record fullscreen", repeat = false }
+"Mod+Shift+R" = { action = "spawn screen-toolkit-record region", repeat = false }

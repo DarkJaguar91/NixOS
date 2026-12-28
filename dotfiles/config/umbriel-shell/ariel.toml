@@ -1,0 +1,27 @@
+# Shell keybinds for the ariel shell. Linked to
+# ~/.config/umbriel-shell/keybinds.toml by modules/desktop/shells/ariel.nix
+# and included (optionally) from config.toml.
+[keybinds]
+"Mod" = "spawn ariel msg launcher"
+"Mod+Ctrl+L" = { action = "spawn ariel msg lock", repeat = false }
+
+# Media, volume and brightness keys from any input device, through ariel so
+# its OSD shows. Safe while the session is locked.
+"XF86AudioRaiseVolume" = { action = "spawn ariel msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn ariel msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn ariel msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn ariel msg media-toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn ariel msg media-next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn ariel msg media-previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn ariel msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn ariel msg brightness-down", allow_when_locked = true }
+
+# Screenshots: umbriel's own, until ariel has a screenshot tool. Region
+# (drag, then Enter/Space to save, Ctrl+C to copy), whole monitor, focused
+# window. Destinations: umbriel's [screenshot] settings.
+"Print" = { action = "screenshot-region", repeat = false }
+"Mod+S" = { action = "screenshot-region", repeat = false }
+"Mod+Shift+S" = { action = "screenshot-output", repeat = false }
+"Mod+Ctrl+S" = { action = "screenshot-window", repeat = false }
+
+# Not in ariel yet: clipboard history (Mod+V) and screen recording (Mod+R).

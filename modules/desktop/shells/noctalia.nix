@@ -80,6 +80,7 @@
         programs.dconf.enable = true;
 
         dots.links.".local/state/noctalia/settings.toml" = "noctalia/settings.toml";
+        dots.links.".config/umbriel-shell/keybinds.toml" = "config/umbriel-shell/noctalia.toml";
 
         # Wallpaper automation rewrites the wallpaper paths in settings.toml on
         # every rotation. A git clean filter (wired up in .gitattributes) swaps

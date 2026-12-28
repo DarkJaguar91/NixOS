@@ -19,6 +19,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Brandon's own shell (bar, launcher, lock screen…), replacing noctalia.
+    # Tracks main; `nix flake update ariel` pulls new commits.
+    ariel = {
+      url = "github:DarkJaguar91/ariel";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Pinned to releases; bump the tag to update
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter/v1.7.3";
