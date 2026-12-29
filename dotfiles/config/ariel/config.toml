@@ -7,6 +7,9 @@ family = "Ubuntu Nerd Font Propo"   # status icons are Nerd Font glyphs
 [clock]
 format = "%H:%M"
 
+[weather]
+location = "Vancouver, Canada"
+
 [wallpaper]
 # Everywhere, except the laptop panel which plays a video.
 path = "~/Pictures/Wallpapers/wallhaven-jel1jq.jpg"
