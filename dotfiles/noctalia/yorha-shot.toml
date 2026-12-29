@@ -1,0 +1,5 @@
+# Noctalia config: wallpaper colours for the screenshot selector. Linked to
+# ~/.config/noctalia/ by modules/desktop/shells/yorha-shot.nix.
+[theme.templates.user.yorha_shot]
+input_path = "~/.config/quickshell/yorha-shot/colors.json.tmpl"
+output_path = "~/.cache/noctalia/yorha-shot.json"

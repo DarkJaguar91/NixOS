@@ -1,0 +1,17 @@
+# Bar pill shown while yorha-shot records: a red dot and the elapsed time.
+# Click it to stop. Linked to ~/.local/share/noctalia/plugins/ by
+# modules/desktop/shells/yorha-shot.nix.
+id = "brandon/yorha-rec"
+name = "Yorha Recording"
+version = "1.0.0"
+plugin_api = 43
+author = "brandon"
+license = "MIT"
+dependencies = ["yorha-shot"]
+tags = ["recording", "bar"]
+icon = "player-record"
+description = "Shows a running yorha-shot recording with a timer; click to stop."
+
+[[widget]]
+id = "timer"
+entry = "timer.luau"
