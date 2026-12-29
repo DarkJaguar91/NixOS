@@ -26,7 +26,16 @@
         environment.systemPackages = [
           ariel # also `ariel msg …` for keybinds (brings its own mpvpaper)
           pkgs.mpv # for playing videos
+          pkgs.adw-gtk3 # GTK 3 theme that takes ariel's wallpaper colours
         ];
+
+        # Qt apps take ariel's wallpaper colours through qt5ct and qt6ct
+        # (this name covers both).
+        qt = {
+          enable = true;
+          platformTheme = "qt5ct";
+        };
+        programs.dconf.enable = true; # where the GTK theme is chosen
 
         systemd.user.services.ariel = {
           description = "ariel shell";
