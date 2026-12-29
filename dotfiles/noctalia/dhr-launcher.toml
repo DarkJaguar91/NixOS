@@ -1,0 +1,5 @@
+# Noctalia config: wallpaper colours for the trie launcher. Linked to
+# ~/.config/noctalia/ by modules/desktop/shells/dhr-launcher.nix.
+[theme.templates.user.dhr_launcher]
+input_path = "~/.config/quickshell/dhr-launcher/dhr-colors.json.tmpl"
+output_path = "~/.cache/dhr-launcher/colors.json"
