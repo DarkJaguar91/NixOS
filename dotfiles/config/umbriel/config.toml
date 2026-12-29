@@ -24,5 +24,6 @@ files = [
 ]
 
 [include.optional]
-# umbriel-shell/keybinds.toml: the host shell's keys (modules/desktop/shells/*.nix)
+# umbriel-shell/keybinds.toml: the host shell's keys, colours and shaders, linked
+# by modules/desktop/shells/*.nix. Shell-specific includes go there, not here.
 files = ["~/.config/umbriel-shell/keybinds.toml"]

@@ -1,0 +1,6 @@
+# Noctalia config: render umbriel's colours for the umbriel-shell include.
+# Linked to ~/.config/noctalia/ by modules/desktop/shells/noctalia.nix, which
+# also puts noctalia's own umbriel template at input_path.
+[theme.templates.user.umbriel_shell]
+input_path = "/etc/noctalia/umbriel-colors.toml"
+output_path = "~/.config/umbriel-shell/noctalia-colors.toml"

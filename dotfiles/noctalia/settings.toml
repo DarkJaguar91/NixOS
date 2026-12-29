@@ -2,50 +2,46 @@ config_version = 20
 
 [bar.default]
 background_opacity = 0.0
-capsule_thickness = 1.0
-center = [ "group:center" ]
-compositor_blur = false
-end = [ "group:right" ]
+capsule = true
+capsule_border = "outline_variant"
+capsule_border_width = 1.0
+capsule_fill = "surface"
+capsule_opacity = 0.55
+capsule_padding = 9.0
+capsule_thickness = 0.8
+center = [ "audio_visualizer", "clock", "media" ]
+compositor_blur = true
+end = [
+    "recording",
+    "tray",
+    "volume",
+    "brightness",
+    "battery",
+    "network",
+    "bluetooth",
+    "group:tools",
+    "notifications",
+    "control-center"
+]
+font_family = "Outfit"
 margin_ends = 0
-padding = 0
+padding = 8
 shadow = false
-start = [ "group:left" ]
+start = [ "launcher", "workspaces", "layout", "ram", "temp", "cpu" ]
+thickness = 40
+widget_spacing = 8
 
     [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
+    accordion = true
+    accordion_direction = "start"
+    border = "outline_variant"
     border_width = 1.0
     enabled = true
-    fill = "surface_container"
-    id = "left"
-    members = [ "launcher", "recorder", "bar", "widget", "bar_2", "video-wallpaper", "shaders-bar", "workspaces" ]
-    opacity = 0.8999999761581421
+    fill = "surface"
+    id = "tools"
+    members = [ "clipboard" ]
+    opacity = 0.55
     padding = 8.0
-    radius = 5.0
-
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    border_width = 1.0
-    enabled = true
-    fill = "surface_container"
-    id = "center"
-    members = [ "clock", "media" ]
-    opacity = 0.8999999761581421
-    padding = 8.0
-    radius = 5.0
-
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    border_width = 1.0
-    enabled = true
-    fill = "surface_container"
-    id = "right"
-    members = [ "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "session" ]
-    opacity = 0.8999999761581421
-    padding = 8.0
-    radius = 5.0
 
 [desktop_widgets]
 schema_version = 2
@@ -98,6 +94,10 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
     action = "screen_off"
     enabled = true
     timeout = 660.0
+
+[location]
+address = "Vancouver, Canada"
+auto_locate = true
 
 [lockscreen_widgets]
 enabled = true
@@ -183,6 +183,8 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@DP-3", "loc
         color = "on_primary"
 
 [plugin_settings."ishan0121/wallpaper-deck"]
+extra_wallpaper_dir = "~/Videos/Wallpapers"
+wallhaven_download_dir = "~/Pictures/Wallpapers"
 wallhaven_hires_preview = true
 
 [plugin_settings."noctalia/mpvpaper"]
@@ -191,13 +193,7 @@ video_directory = "/home/brandon/Videos/Wallpapers"
 
 [plugins]
 auto_update = "all"
-enabled = [
-    "ishan0121/wallpaper-deck",
-    "noctalia/mpvpaper",
-    "noctalia/umbriel-companion",
-    "alexander/screen-toolkit",
-    "barrulus/umbriel-shaders"
-]
+enabled = [ "ishan0121/wallpaper-deck", "noctalia/umbriel-companion", "brandon/yorha-rec" ]
 
 [shell]
 polkit_agent = true
@@ -216,74 +212,105 @@ umbriel_overview_type_to_launch_enabled = true
     open_near_click_session = true
     open_near_click_wallpaper = true
     session_placement = "floating"
+    transparency_mode = "glass"
     wallpaper_placement = "floating"
 
     [shell.screenshot]
     directory = "~/Pictures/Screenshots"
 
 [theme]
+builtin = "Ayu"
+community_palette = "ADW"
 mode = "dark"
 source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "kitty", "qt", "umbriel" ]
+    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "kitty", "qt" ]
     community_ids = [ "claude-code", "neovim", "steam", "bat", "eza" ]
 
 [wallpaper]
 directory = "/home/brandon/Pictures/Wallpapers"
+favorite = []
 
     [wallpaper.automation]
     enabled = true
 
     [wallpaper.default]
-    path = "/home/brandon/Pictures/Wallpapers/wallhaven-oglzx7.jpg"
+    path = "/home/brandon/Pictures/Wallpapers/columbina-moongoddess.png"
 
     [wallpaper.last]
-    path = "/home/brandon/.cache/noctalia/mpvpaper/_home_brandon_Videos_Wallpapers_columbina_moongoddess_3840x2160_mp4.jpg"
+    path = "/home/brandon/Pictures/Wallpapers/columbina-moongoddess.png"
 
     [wallpaper.monitors.DP-3]
     path = "/home/brandon/Pictures/Wallpapers/wallhaven-jel1jq.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/brandon/.cache/noctalia/mpvpaper/_home_brandon_Videos_Wallpapers_columbina_moongoddess_3840x2160_mp4.jpg"
+    path = "/home/brandon/Pictures/Wallpapers/columbina-moongoddess.png"
 
 [widget.audio_visualizer]
 bands = 32
-color_2 = "on_primary"
 show_when_idle = true
-width = 220
+width = 64
 
     [widget.audio_visualizer.actions]
     left = "panel-toggle control-center media"
 
-[widget.bar]
+[widget.clock]
+format = "{:%-I:%M %p}"
+tooltip_format = "{:%A, %B %d, %Y}"
+
+[widget.cpu]
+stat = "cpu_usage"
+type = "sysmon"
+visualization = "none"
+
+[widget.launcher]
+glyph = "binary-tree"
+
+    [widget.launcher.actions]
+    left = "exec quickshell -c dhr-launcher ipc call launcherWindow toggle"
+
+[widget.layout]
+show_layout_name = true
 type = "noctalia/umbriel-companion:bar"
 
-[widget.bar_2]
-type = "ishan0121/wallpaper-deck:bar"
-
 [widget.media]
+hide_album_art = true
+hide_artist = true
 hide_when_no_media = true
+max_length = 160
+min_length = 40
 show_progress = true
+title_scroll = "on_hover"
 
-[widget.recorder]
-type = "noctalia/screen_recorder:recorder"
+[widget.network]
+show_label = false
 
-[widget.shaders-bar]
-type = "barrulus/umbriel-shaders:shaders-bar"
+[widget.ram]
+stat = "ram_used"
+type = "sysmon"
+visualization = "none"
+
+[widget.recording]
+type = "brandon/yorha-rec:timer"
 
 [widget.spacer_2]
 type = "spacer"
 
-[widget.video-wallpaper]
-type = "noctalia/mpvpaper:mpvpaper"
+[widget.temp]
+stat = "cpu_temp"
+type = "sysmon"
+visualization = "none"
 
-[widget.widget]
-type = "alexander/screen-toolkit:widget"
+[widget.tray]
+drawer = true
 
 [widget.workspaces]
-hide_when_empty = true
-pill_scale = 0.4
+empty_color = "on_surface_variant"
+focused_color = "primary"
+hide_when_empty = false
+occupied_color = "on_surface"
+pill_scale = 0.6
 show_icons = false
 show_labels = false

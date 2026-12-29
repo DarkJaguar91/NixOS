@@ -1,9 +1,26 @@
-# Shell keybinds for the noctalia shell. Linked to
-# ~/.config/umbriel-shell/keybinds.toml by modules/desktop/shells/noctalia.nix
-# and included (optionally) from config.toml.
+# Everything umbriel needs only under the noctalia shell: keybinds, wallpaper
+# colours and shaders. Linked to ~/.config/umbriel-shell/keybinds.toml by
+# modules/desktop/shells/noctalia.nix and included from umbriel's config.toml,
+# so desktop.shell alone switches all of it.
+[include.optional]
+files = [
+  # written by noctalia on every wallpaper change (dotfiles/noctalia/umbriel-colors.toml)
+  "~/.config/umbriel-shell/noctalia-colors.toml",
+  # written by the Umbriel Shaders plugin. Its panel only looks in config.toml
+  # and will offer "Add for me": ignore that, it's already included here.
+  "~/.config/umbriel/noctalia-shaders.toml",
+]
+
 [keybinds]
-"Mod" = "spawn noctalia msg panel-toggle launcher"
+# Trie launcher (modules/desktop/shells/dhr-launcher.nix); noctalia's own on Mod+D
+"Mod" = "spawn quickshell -c dhr-launcher ipc call launcherWindow toggle"
+"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+
+# Wallpaper pickers: the Wallpaper Deck plugin, and noctalia's own. Mod+Ctrl+W
+# replaces column-toggle-tabbed (umbriel/keybinds.toml) under this shell.
+"Mod+Alt+W" = { action = "spawn noctalia msg panel-toggle ishan0121/wallpaper-deck:picker", repeat = false }
+"Mod+Ctrl+W" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
@@ -17,16 +34,15 @@
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
-# Screenshots (screen-toolkit plugin's Markup): capture opens in noctalia's
-# annotation editor. Region selection, whole monitor, picked window.
-"Mod+S" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all annotate", repeat = false }
-"Print" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all annotate", repeat = false }
-"Mod+Shift+S" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all annotateFullscreen", repeat = false }
-"Mod+Ctrl+S" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all annotateWindow", repeat = false }
-# Screen-toolkit tools panel (OCR, QR, colour picker, Lens, measure, ...)
-"Mod+Alt+S" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all toggle", repeat = false }
+# Screenshots, saved to ~/Pictures/Screenshots and copied. Region: yorha-shot
+# (modules/desktop/shells/yorha-shot.nix), drag then Enter. Whole monitor and
+# focused window: noctalia's own.
+"Mod+S" = { action = "spawn yorha-shot", repeat = false }
+"Print" = { action = "spawn yorha-shot", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Mod+Ctrl+S" = { action = "spawn noctalia msg screenshot-window", repeat = false }
 
-# Screen recording (screen-toolkit, MP4): whole monitor or a region;
-# either key stops a running recording (screen-toolkit-record, noctalia.nix)
-"Mod+R" = { action = "spawn screen-toolkit-record fullscreen", repeat = false }
-"Mod+Shift+R" = { action = "spawn screen-toolkit-record region", repeat = false }
+# Recording to ~/Videos/Recordings: whole monitor, or a region picked in
+# yorha-shot. Either key stops a running recording.
+"Mod+R" = { action = "spawn yorha-shot screen", repeat = false }
+"Mod+Shift+R" = { action = "spawn yorha-shot video", repeat = false }

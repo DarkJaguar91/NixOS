@@ -39,37 +39,27 @@
           adw-gtk3
           # region selection for the screen recorder plugin
           slurp
-          # screen-toolkit plugin: image processing, region/mic recording
-          # backend (gpu-screen-recorder covers fullscreen), and ffmpeg for
-          # finishing recordings, GIF conversion and thumbnails
           imagemagick
-          wl-screenrec
           ffmpeg
-          tesseract # OCR for screen-toolkit (all language packs included)
-          jq # screen-toolkit image uploads and Google Lens
+          jq
           # video wallpaper plugin (noctalia/mpvpaper): mpv is in apps.nix;
           # socat tracks slideshow state over mpv's JSON IPC
           mpvpaper
           socat
-          # Start/stop toggle for screen-toolkit recording (the plugin has no
-          # toggle, and ignores a start while recording). Bound in umbriel.
-          (writeShellApplication {
-            name = "screen-toolkit-record";
-            runtimeInputs = [ procps ];
-            text = ''
-              # usage: screen-toolkit-record fullscreen|region
-              ipc() { noctalia msg plugin alexander/screen-toolkit:service all "$1"; }
-              # match the command line: process names are cut to 15 chars,
-              # so gpu-screen-recorder shows up as "gpu-screen-reco"
-              if pgrep -u "$USER" -f '(^|/)(wl-screenrec|gpu-screen-recorder|wf-recorder)( |$)' >/dev/null; then
-                ipc recordStop
-              elif [ "''${1:-fullscreen}" = region ]; then
-                ipc recordMp4
-              else
-                ipc recordFullscreenMp4
-              fi
-            '';
-          })
+        ];
+
+        # Bar font (font_family in settings.toml). Fetched on its own: nixpkgs
+        # only has it inside google-fonts, whose source is the whole collection.
+        fonts.packages = [
+          (pkgs.runCommand "outfit-font" { } ''
+            install -Dm644 ${
+              pkgs.fetchurl {
+                name = "Outfit.ttf";
+                url = "https://raw.githubusercontent.com/google/fonts/c6f965a0afa8fa6ceb9909884fc9a6c035b5a29f/ofl/outfit/Outfit%5Bwght%5D.ttf";
+                hash = "sha256-/HKHJz5mkpd24rpU8UT+aZCAvsKfYb9knXDYcUaK6t4=";
+              }
+            } $out/share/fonts/truetype/Outfit.ttf
+          '')
         ];
 
         # backend for noctalia's screen recorder plugin
@@ -81,6 +71,14 @@
 
         dots.links.".local/state/noctalia/settings.toml" = "noctalia/settings.toml";
         dots.links.".config/umbriel-shell/keybinds.toml" = "config/umbriel-shell/noctalia.toml";
+
+        # Umbriel colours: noctalia's built-in "umbriel" template edits umbriel's
+        # config.toml (shared with the other shells), so it stays off in
+        # settings.toml. This user template renders the same colours to
+        # ~/.config/umbriel-shell/, where only umbriel-shell/noctalia.toml reads them.
+        dots.links.".config/noctalia/umbriel-colors.toml" = "noctalia/umbriel-colors.toml";
+        environment.etc."noctalia/umbriel-colors.toml".source =
+          "${config.programs.noctalia.package}/share/noctalia/assets/templates/umbriel/umbriel.toml";
 
         # Wallpaper automation rewrites the wallpaper paths in settings.toml on
         # every rotation. A git clean filter (wired up in .gitattributes) swaps

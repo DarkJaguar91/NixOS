@@ -22,7 +22,7 @@
       networking.hostName = "PX13";
 
       desktop.compositor = "umbriel";
-      desktop.shell = "ariel"; # or "noctalia"
+      desktop.shell = "noctalia"; # or "ariel"
 
       boot.loader.systemd-boot.enable = true;
       boot.loader.systemd-boot.configurationLimit = 10; # locally built kernels add up on /boot
