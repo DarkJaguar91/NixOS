@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798494238,
-        "narHash": "sha256-+fdQ2u2v5UQYoCiXb5ZH7zQHPIvZnKihxtz8UOrrFdc=",
+        "lastModified": 1798505271,
+        "narHash": "sha256-zdt5X943kVe5Tbci2v68Qd9fPHIdMfEqed/3XqOokk8=",
         "owner": "DarkJaguar91",
         "repo": "ariel",
-        "rev": "eff91a81cac29b3a2820a841498898cc9e265e44",
+        "rev": "d7e1653e28140c91142dd21b5773b063f7e7822c",
         "type": "github"
       },
       "original": {

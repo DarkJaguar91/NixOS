@@ -29,4 +29,5 @@
 "Mod+Shift+R" = { action = "spawn ariel msg record region", repeat = false }
 "Mod+Ctrl+R" = { action = "spawn ariel msg record window", repeat = false }
 
-# Not in ariel yet: clipboard history (Mod+V).
+# Clipboard history: search what was copied, Enter pastes it.
+"Mod+V" = { action = "spawn ariel msg clipboard", repeat = false }
