@@ -14,6 +14,7 @@ modules/
   hardware/   firmware.nix      -> firmware (fwupd, microcode, all firmware)
               storage.nix       -> storage  (fstrim, scrub, smartd, nvme-cli…)
               laptop.nix        -> laptop   (latest kernel, pipewire, bt, ppd, bolt)
+              le-audio/         -> le-audio (Bluetooth LE Audio + BlueZ patches)
   programs/   cli.nix           -> cli      (git, gh, bat, eza, claude-code, nixfmt…)
               neovim.nix        -> cli      (nvim, its build tools, nix-ld for Mason)
               fish.nix          -> fish     (fish + tide as vendor plugins)

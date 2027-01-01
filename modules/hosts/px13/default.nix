@@ -21,6 +21,7 @@ in
         firmware
         storage
         laptop
+        le-audio
         cli
         fish
         brandon

@@ -1,0 +1,60 @@
+--- a/src/shared/att.c
++++ b/src/shared/att.c
+@@ -53,6 +53,7 @@
+ 	bool in_req;			/* There's a pending incoming request */
+ 
+ 	uint8_t *buf;
++	uint16_t buf_len;		/* Size of buf, may exceed mtu */
+ 	uint16_t mtu;
+ };
+ 
+@@ -1082,7 +1083,7 @@
+ 	uint8_t *pdu;
+ 	ssize_t bytes_read;
+ 
+-	bytes_read = read(chan->fd, chan->buf, chan->mtu);
++	bytes_read = read(chan->fd, chan->buf, chan->buf_len);
+ 	if (bytes_read < 0)
+ 		return false;
+ 
+@@ -1269,7 +1270,9 @@
+ 	if (chan->mtu < BT_ATT_DEFAULT_LE_MTU)
+ 		goto fail;
+ 
+-	chan->buf = malloc(chan->mtu);
++	/* Some peers send PDUs larger than the MTU they agreed to */
++	chan->buf_len = MAX(chan->mtu, BT_ATT_MAX_LE_MTU);
++	chan->buf = malloc(chan->buf_len);
+ 	if (!chan->buf)
+ 		goto fail;
+ 
+@@ -1452,6 +1455,7 @@
+ bool bt_att_set_mtu(struct bt_att *att, uint16_t mtu)
+ {
+ 	struct bt_att_chan *chan;
++	uint16_t buf_len;
+ 	void *buf;
+ 
+ 	if (!att)
+@@ -1465,7 +1469,12 @@
+ 	if (!chan)
+ 		return -ENOTCONN;
+ 
+-	buf = malloc(mtu);
++	/* Never shrink below what we can receive: some peers (e.g. Moondrop
++	 * EVO 2) answer with an MTU of 103 but still send larger PDUs, which
++	 * would otherwise be truncated and fail service discovery.
++	 */
++	buf_len = MAX(mtu, BT_ATT_MAX_LE_MTU);
++	buf = malloc(buf_len);
+ 	if (!buf)
+ 		return false;
+ 
+@@ -1473,6 +1482,7 @@
+ 
+ 	chan->mtu = mtu;
+ 	chan->buf = buf;
++	chan->buf_len = buf_len;
+ 
+ 	if (chan->mtu > att->mtu) {
+ 		att->mtu = chan->mtu;
