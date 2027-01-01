@@ -50,7 +50,7 @@ submodules = true
 
 [inputs.luciole]
 # Pinned to releases; bump the tag to update
-url = "github:noctalia-dev/luciole/v1.2.0"
+url = "github:noctalia-dev/luciole/v1.3.0"
 
 [inputs.xembsni]
 # Exact commit, source reviewed 2026-12-18 (no releases yet). Re-review before bumping.

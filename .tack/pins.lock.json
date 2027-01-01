@@ -27,9 +27,9 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "luciole",
-    "rev": "0005e9057087d3924fe3b6f061bb8d81057f8e19",
-    "narHash": "sha256-OrLo4gV0JF9kNYSeZpy0Vk8KW3YjuUJMsdZsdd/wTZQ=",
-    "lastModified": 1797257131
+    "rev": "36ce1a3913c47397f4da41cc68fe0b720d3ade15",
+    "narHash": "sha256-gYDbi+9Ljy+xsvdeybLBd1XZ0yYAG3+ZpbOVKqJK5lQ=",
+    "lastModified": 1797938808
   },
   "nixpkgs": {
     "type": "github",
@@ -59,9 +59,9 @@
     "type": "git",
     "url": "https://github.com/noctalia-dev/umbriel",
     "ref": "HEAD",
-    "rev": "99191ca5d82b8823a97da71b8693c8f7fb2d90f3",
-    "narHash": "sha256-KI06YypT15HEoeKMgfNnohrxommcyHab+ROp20c/nf8=",
-    "lastModified": 1797567629,
+    "rev": "89aa49b28e6d9b8744a72d83717bf0ae1634a117",
+    "narHash": "sha256-CmEHgIuIhv8qxyovsHwpTJLAPTxonWqnaisK0VWPUEY=",
+    "lastModified": 1798736571,
     "submodules": true
   },
   "xembsni": {
