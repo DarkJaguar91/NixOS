@@ -28,6 +28,7 @@ in
         brandon
         desktop
         gaming
+        printing-3d
         # secure-boot # create the signing keys first, see README
       ]);
 

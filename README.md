@@ -20,6 +20,7 @@ modules/
               neovim.nix        -> cli      (nvim, its build tools, nix-ld for Mason)
               fish.nix          -> fish     (fish + tide as vendor plugins)
               gaming.nix        -> gaming   (Steam, GameMode, MangoHud, ProtonPlus)
+              printing-3d.nix   -> printing-3d (OrcaSlicer)
   users/      brandon.nix       -> brandon  (user + thin home-manager)
   desktop/    desktop.nix       -> desktop  (Umbriel + Noctalia + greeter + Luciole)
               apps.nix          -> desktop  (Loupe, mpv, Papers + default apps)
