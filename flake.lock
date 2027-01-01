@@ -271,15 +271,16 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1798736571,
-        "narHash": "sha256-CmEHgIuIhv8qxyovsHwpTJLAPTxonWqnaisK0VWPUEY=",
-        "owner": "noctalia-dev",
+        "lastModified": 1798802969,
+        "narHash": "sha256-U6JszJJDgCvv1KMhzFNvz9+vDLaVry0csW+hwWSTMbM=",
+        "owner": "DarkJaguar91",
         "repo": "umbriel",
-        "rev": "89aa49b28e6d9b8744a72d83717bf0ae1634a117",
+        "rev": "94b1352abf360d34ea5bda730a38e79505e6209b",
         "type": "github"
       },
       "original": {
-        "owner": "noctalia-dev",
+        "owner": "DarkJaguar91",
+        "ref": "feat/touch-combined",
         "repo": "umbriel",
         "type": "github"
       }

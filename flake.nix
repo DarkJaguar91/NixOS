@@ -41,8 +41,12 @@
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # My fork, for touchscreen swipes and scrolling the overview by touch. Go back
+    # to github:noctalia-dev/umbriel once both of these are closed upstream:
+    # https://github.com/noctalia-dev/umbriel/issues/807
+    # https://github.com/noctalia-dev/umbriel/issues/1435
     umbriel = {
-      url = "github:noctalia-dev/umbriel";
+      url = "github:DarkJaguar91/umbriel?ref=feat/touch-combined";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     luciole = {
