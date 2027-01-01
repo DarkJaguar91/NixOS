@@ -25,13 +25,16 @@ in
         fish
         brandon
         desktop
+        # secure-boot # create the signing keys first, see README
       ]);
 
       nixpkgs.hostPlatform = "x86_64-linux";
 
-      # Battery charge cap (nixos-hardware asus/battery.nix, applied at boot).
-      # `charge-upto 100` for a full charge before a trip; reverts on reboot.
-      hardware.asus.battery.chargeUpto = 80;
+      # The 80% charge limit is a switch in Noctalia's power tab; UPower remembers
+      # it. nixos-hardware's own limiter would undo it (writing 100% by default)
+      # at every boot and resume, so turn that off.
+      hardware.asus.battery.enableChargeUptoScript = false;
+      systemd.services.battery-charge-threshold.enable = false;
 
       boot.initrd.availableKernelModules = [
         "nvme"

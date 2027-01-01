@@ -4,8 +4,7 @@
   # Every .nix file under ./modules is a flake-parts module, auto-imported by
   # import-tree. Files/dirs whose path contains a segment starting with `_`
   # are ignored, which is handy for scratch work.
-  outputs =
-    inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -26,7 +25,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixos-hardware.url = "github:NixOS/nixos-hardware";
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Secure Boot. Pinned to a release, because this writes the boot loader.
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Desktop (upstream flakes so we track main, not the nixpkgs snapshot)
     noctalia = {

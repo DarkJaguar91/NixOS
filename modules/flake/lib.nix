@@ -1,7 +1,12 @@
 # Small helper so host files stay one-liners:
 #   flake.nixosConfigurations.foo = config.flake.lib.mkHost "foo";
 # which builds a system from `flake.modules.nixos.host-foo`.
-{ inputs, config, lib, ... }:
+{
+  inputs,
+  config,
+  lib,
+  ...
+}:
 {
   options.flake.lib = lib.mkOption {
     type = lib.types.attrsOf lib.types.raw;

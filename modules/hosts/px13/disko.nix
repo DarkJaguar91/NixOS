@@ -35,7 +35,11 @@
               extraFormatArgs = [ "--type luks2" ];
               content = {
                 type = "btrfs";
-                extraArgs = [ "-f" "-L" "nixos" ];
+                extraArgs = [
+                  "-f"
+                  "-L"
+                  "nixos"
+                ];
                 subvolumes =
                   let
                     opts = [

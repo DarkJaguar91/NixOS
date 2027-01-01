@@ -1,0 +1,2 @@
+# NixOS modules repeat `services.x`, `programs.y` on purpose, next to their comments.
+disabled = ["repeated_keys"]

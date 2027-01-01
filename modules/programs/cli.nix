@@ -3,13 +3,6 @@
   flake.modules.nixos.cli =
     { pkgs, ... }:
     {
-      programs.neovim = {
-        enable = true;
-        defaultEditor = true;
-        viAlias = true;
-        vimAlias = true;
-      };
-
       programs.git = {
         enable = true;
         lfs.enable = true;
@@ -23,12 +16,11 @@
         eza
         chezmoi
         claude-code
-        # neovim plugin toolchain (treesitter/mason/telescope expect these)
-        gcc
-        gnumake
-        nodejs
-        tree-sitter
-        wl-clipboard
+
+        # Tidying Nix code. `nix fmt` formats the whole repo.
+        nixfmt # formatter
+        statix # finds clumsy patterns: `statix check`
+        deadnix # finds unused code: `deadnix`
       ];
     };
 }
