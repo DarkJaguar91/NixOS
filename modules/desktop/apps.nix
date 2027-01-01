@@ -1,15 +1,29 @@
-# Aspect: desktop — viewers for images, video and PDFs, and what opens by default.
+# Aspect: desktop — viewers for images, video and PDFs, what opens by default, and
+# pen apps.
 {
   flake.modules.nixos.desktop =
     { pkgs, lib, ... }:
     let
       openWith = app: types: lib.genAttrs types (_: app);
+
+      # Krita picks X11 by default, which puts the cursor away from the pen on a
+      # scaled screen. Running it on Wayland fixes that.
+      krita-wayland = pkgs.symlinkJoin {
+        name = "krita-wayland-${pkgs.krita.version}";
+        paths = [ pkgs.krita ];
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''
+          wrapProgram $out/bin/krita --set-default QT_QPA_PLATFORM wayland
+        '';
+      };
     in
     {
       environment.systemPackages = with pkgs; [
         loupe # images
         mpv # video and audio
         papers # PDFs
+        krita-wayland # drawing and painting
+        rnote # handwritten notes
       ];
 
       xdg.mime.defaultApplications =

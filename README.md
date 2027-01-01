@@ -24,7 +24,7 @@ modules/
               printing-3d.nix   -> printing-3d (OrcaSlicer)
   users/      brandon.nix       -> brandon  (user + thin home-manager)
   desktop/    desktop.nix       -> desktop  (Umbriel + Noctalia + greeter + Luciole)
-              apps.nix          -> desktop  (Loupe, mpv, Papers + default apps)
+              apps.nix          -> desktop  (Loupe, mpv, Papers, Krita, Rnote + default apps)
               canopy.nix        -> desktop  (what the Canopy launcher/capture tool needs)
               claude-desktop.nix -> desktop (official .deb in an FHS environment)
   hosts/px13/ default.nix, disko.nix -> host-px13 + nixosConfigurations.px13 (laptop)

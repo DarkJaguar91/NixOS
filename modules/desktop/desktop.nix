@@ -61,6 +61,7 @@
         adwaita-icon-theme
         xdg-utils
         firefox
+        moonfin # Jellyfin and Emby client
       ];
 
       environment.sessionVariables.NIXOS_OZONE_WL = "1";
