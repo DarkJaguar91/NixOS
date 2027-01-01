@@ -22,6 +22,7 @@ in
         storage
         pc
         laptop
+        convertible
         le-audio
         cli
         fish

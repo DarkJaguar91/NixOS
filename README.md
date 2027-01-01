@@ -16,6 +16,7 @@ modules/
               pc.nix            -> pc       (latest kernel, graphics, pipewire, bt, ppd)
               laptop.nix        -> laptop   (bolt, backlight, battery tools; on top of pc)
               le-audio/         -> le-audio (Bluetooth LE Audio + BlueZ patches)
+              convertible/      -> convertible (tablet mode: rotation, backlight, on-screen keyboard)
   programs/   cli.nix           -> cli      (git, gh, bat, eza, claude-code, nixfmt…)
               neovim.nix        -> cli      (nvim, its build tools, nix-ld for Mason)
               fish.nix          -> fish     (fish + tide as vendor plugins)
