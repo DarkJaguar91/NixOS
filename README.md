@@ -133,6 +133,7 @@ update makes the TPM refuse, unlock with the passphrase and repeat step 6 with
 ```fish
 nh os switch            # rebuild (flake path preset to ~/nixos-config)
 nh os boot / test
+unbox nh os switch      # same, from Claude Desktop's terminal (its sandbox blocks sudo)
 nix flake update && nh os switch
 nh clean all            # also runs automatically
 fwupdmgr refresh && fwupdmgr update

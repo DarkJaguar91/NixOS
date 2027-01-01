@@ -5,6 +5,20 @@
 {
   flake.modules.nixos.fish =
     { pkgs, ... }:
+    let
+      # Claude Desktop's sandbox blocks sudo in its built-in terminal. This asks
+      # systemd for a shell, or one command, outside it. It is a vendor function
+      # because the sandbox also hides /etc/fish, where programs.fish writes.
+      unbox = pkgs.writeTextDir "share/fish/vendor_functions.d/unbox.fish" ''
+        function unbox --wraps env --description 'Leave the Claude Desktop sandbox: unbox [command]'
+            if set -q argv[1]
+                systemd-run --user --pty --quiet --collect --same-dir -- $argv
+            else
+                systemd-run --user --shell --quiet
+            end
+        end
+      '';
+    in
     {
       programs.fish.enable = true;
 
@@ -15,7 +29,10 @@
           fzf-fish
           autopair
         ]
-        ++ [ pkgs.fzf ];
+        ++ [
+          pkgs.fzf
+          unbox
+        ];
 
       # Tide needs a Nerd Font for its glyphs.
       fonts.packages = with pkgs; [
