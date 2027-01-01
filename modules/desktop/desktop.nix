@@ -61,7 +61,6 @@
         adwaita-icon-theme
         xdg-utils
         firefox
-        mangohud # game performance overlay
       ];
 
       environment.sessionVariables.NIXOS_OZONE_WL = "1";

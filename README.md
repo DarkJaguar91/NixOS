@@ -17,6 +17,7 @@ modules/
   programs/   cli.nix           -> cli      (git, gh, bat, eza, claude-code, nixfmt…)
               neovim.nix        -> cli      (nvim, its build tools, nix-ld for Mason)
               fish.nix          -> fish     (fish + tide as vendor plugins)
+              gaming.nix        -> gaming   (Steam, GameMode, MangoHud, ProtonPlus)
   users/      brandon.nix       -> brandon  (user + thin home-manager)
   desktop/    desktop.nix       -> desktop  (Umbriel + Noctalia + greeter + Luciole)
               apps.nix          -> desktop  (Loupe, mpv, Papers + default apps)
@@ -144,6 +145,8 @@ nix fmt                 # format; also `statix check` and `deadnix`
 
 - Timezone: `services.automatic-timezoned` + geoclue (beaconDB). Never set `time.timeZone`.
 - Disk: LUKS2 → BTRFS (`@root @home @nix @log @snapshots`), zstd:1, noatime, async discard. zram only.
+- Games: set the launch options in Steam to `gamemoderun mangohud %command%` to use
+  GameMode and MangoHud.
 - Battery: the 80% charge limit is a switch in Noctalia's power tab. Turn it off
   for a full charge before a trip.
 - The noctalia-greeter upstream repo is archived; we use the nixpkgs module.

@@ -25,6 +25,7 @@ in
         fish
         brandon
         desktop
+        gaming
         # secure-boot # create the signing keys first, see README
       ]);
 
