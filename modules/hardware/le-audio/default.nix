@@ -1,4 +1,4 @@
-# Aspect: le-audio — Bluetooth LE Audio (LC3), on top of the laptop aspect.
+# Aspect: le-audio — Bluetooth LE Audio (LC3), on top of the pc aspect.
 # Needs an adapter with LE Audio (CIS) support. Set up for Moondrop EVO 2 buds
 # in LE mode, which need the BlueZ patches below to show up and play.
 {

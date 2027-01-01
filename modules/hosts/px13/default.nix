@@ -20,6 +20,7 @@ in
         base
         firmware
         storage
+        pc
         laptop
         le-audio
         cli

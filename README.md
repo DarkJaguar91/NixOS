@@ -13,7 +13,8 @@ modules/
               secure-boot.nix   -> secure-boot (lanzaboote; not enabled yet, see below)
   hardware/   firmware.nix      -> firmware (fwupd, microcode, all firmware)
               storage.nix       -> storage  (fstrim, scrub, smartd, nvme-cli…)
-              laptop.nix        -> laptop   (latest kernel, pipewire, bt, ppd, bolt)
+              pc.nix            -> pc       (latest kernel, graphics, pipewire, bt, ppd)
+              laptop.nix        -> laptop   (bolt, backlight, battery tools; on top of pc)
               le-audio/         -> le-audio (Bluetooth LE Audio + BlueZ patches)
   programs/   cli.nix           -> cli      (git, gh, bat, eza, claude-code, nixfmt…)
               neovim.nix        -> cli      (nvim, its build tools, nix-ld for Mason)
@@ -24,10 +25,16 @@ modules/
               apps.nix          -> desktop  (Loupe, mpv, Papers + default apps)
               canopy.nix        -> desktop  (what the Canopy launcher/capture tool needs)
               claude-desktop.nix -> desktop (official .deb in an FHS environment)
-  hosts/px13/ default.nix, disko.nix -> host-px13 + nixosConfigurations.px13
+  hosts/px13/ default.nix, disko.nix -> host-px13 + nixosConfigurations.px13 (laptop)
+  hosts/darkjaguar/ default.nix, disko.nix -> host-darkjaguar + nixosConfigurations.darkjaguar (desktop)
 ```
 
 ## Installing from scratch
+
+The steps use `px13`; for the desktop, use `darkjaguar` everywhere instead. Its
+`disko.nix` erases only the 1 TB system NVMe; the 2 TB `storage` btrfs is kept and
+mounted at `/mnt/storage`. For TPM enrolment its LUKS partition is
+`/dev/disk/by-id/nvme-NVMe_CA6-8D1024_0023065003F2-part2` (nvme0/nvme1 can swap).
 
 **This erases the disk named in `disko.nix`.** Push this repo first, then boot the
 NixOS installer USB in UEFI mode, with Secure Boot off.
@@ -125,7 +132,7 @@ update makes the TPM refuse, unlock with the passphrase and repeat step 6 with
 ## Adding a host
 
 1. `modules/hosts/<name>/default.nix`: define `flake.modules.nixos.host-<name>`
-   importing the aspects it wants (skip `desktop`/`laptop` as needed) and
+   importing the aspects it wants (`pc` for real hardware, plus `laptop` on laptops; skip `desktop` for headless) and
    `flake.nixosConfigurations.<name> = config.flake.lib.mkHost "<name>";`
 2. `modules/hosts/<name>/disko.nix` for its disk layout.
 3. Files are picked up automatically — just `git add` them (flakes only see tracked files).
