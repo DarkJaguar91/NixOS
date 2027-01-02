@@ -58,6 +58,7 @@
       ]
       ++ (with pkgs; [
         kitty # Umbriel's default Mod+Return terminal
+        gpu-screen-recorder # Pollen's screen recording and Instant Replay
         bibata-cursors
         adwaita-icon-theme
         xdg-utils
