@@ -41,10 +41,13 @@
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # My fork, for touchscreen swipes and scrolling the overview by touch. Go back
-    # to github:noctalia-dev/umbriel once both of these are closed upstream:
-    # https://github.com/noctalia-dev/umbriel/issues/807
-    # https://github.com/noctalia-dev/umbriel/issues/1435
+    # My fork: touchscreen swipes, scrolling the overview by touch, and a pen fix.
+    # Umbriel, Luciole and the portal are now developed in noctalia-dev/pollen, and
+    # their old repos get no more changes. Switch to it once it has NixOS modules
+    # (discussion 30) and these are fixed there:
+    # https://github.com/noctalia-dev/pollen/discussions/36
+    # https://github.com/noctalia-dev/pollen/discussions/37
+    # https://github.com/noctalia-dev/pollen/discussions/38
     umbriel = {
       url = "github:DarkJaguar91/umbriel?ref=feat/touch-combined";
       inputs.nixpkgs.follows = "nixpkgs";
