@@ -130,26 +130,6 @@
         "type": "github"
       }
     },
-    "luciole": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798734344,
-        "narHash": "sha256-PLLaNhX4mtXdNgpSZ+y4q5UjIyvYwieFQmSo87pJEZ4=",
-        "owner": "noctalia-dev",
-        "repo": "luciole",
-        "rev": "1a7032aeb92eb0ea888326a8dac8c7ca4b32a839",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "repo": "luciole",
-        "type": "github"
-      }
-    },
     "nixos-hardware": {
       "inputs": {
         "nixpkgs": [
@@ -186,23 +166,24 @@
         "type": "github"
       }
     },
-    "noctalia": {
+    "pollen": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1798762619,
-        "narHash": "sha256-QIIKPyLeWO68e/15SQ6p9dwXqRqosHpdAZXg3mZ2hPY=",
-        "owner": "noctalia-dev",
-        "repo": "noctalia",
-        "rev": "232ae079548e116cb886b84da1b94269efce79ac",
+        "lastModified": 1798879344,
+        "narHash": "sha256-N+Ms1cPylXymcS2lxzPDyn/cjC96KCXNQBKtH3nfAn8=",
+        "owner": "DarkJaguar91",
+        "repo": "pollen",
+        "rev": "2517de5d08b6672dc3bd725af73a13aeb75c0059",
         "type": "github"
       },
       "original": {
-        "owner": "noctalia-dev",
-        "repo": "noctalia",
+        "owner": "DarkJaguar91",
+        "ref": "feat/touch-combined",
+        "repo": "pollen",
         "type": "github"
       }
     },
@@ -235,11 +216,9 @@
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "lanzaboote": "lanzaboote",
-        "luciole": "luciole",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
-        "noctalia": "noctalia",
-        "umbriel": "umbriel"
+        "pollen": "pollen"
       }
     },
     "rust-overlay": {
@@ -260,49 +239,6 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "umbriel": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
-      },
-      "locked": {
-        "lastModified": 1798857447,
-        "narHash": "sha256-sGhje/7SiAZ9bIXkEAMgoHfwRsiWdly/N9o7tLABJso=",
-        "owner": "DarkJaguar91",
-        "repo": "umbriel",
-        "rev": "e17994e10d6ff82f3ec17f071220173b804dbed0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "DarkJaguar91",
-        "ref": "feat/touch-combined",
-        "repo": "umbriel",
-        "type": "github"
-      }
-    },
-    "xdg-desktop-portal-umbriel": {
-      "inputs": {
-        "nixpkgs": [
-          "umbriel",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798840262,
-        "narHash": "sha256-POUo/l22uUYM36kCeq3dZKFmn1flifnzOJXFbvKRM0o=",
-        "owner": "noctalia-dev",
-        "repo": "xdg-desktop-portal-umbriel",
-        "rev": "5b7b7b25412405e69c6c29b83d18a128745c8cc7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "repo": "xdg-desktop-portal-umbriel",
         "type": "github"
       }
     }

@@ -35,7 +35,7 @@ in
 
       nixpkgs.hostPlatform = "x86_64-linux";
 
-      # The 80% charge limit is a switch in Noctalia's power tab; UPower remembers
+      # The 80% charge limit is a switch in Pollen's power tab; UPower remembers
       # it. nixos-hardware's own limiter would undo it (writing 100% by default)
       # at every boot and resume, so turn that off.
       hardware.asus.battery.enableChargeUptoScript = false;

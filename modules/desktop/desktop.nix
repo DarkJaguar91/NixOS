@@ -1,50 +1,43 @@
-# Aspect: desktop — Umbriel compositor + Noctalia shell + Noctalia greeter.
+# Aspect: desktop — Pollen: the Umbriel compositor, desktop shell, login and lock
+# screen, and Luciole. Follows docs/install-nixos.md in the Pollen repo.
 # Only hosts that import `desktop` get any of this.
 { inputs, ... }:
 {
   flake.modules.nixos.desktop =
     { pkgs, ... }:
+    let
+      pollen = inputs.pollen.packages.${pkgs.stdenv.hostPlatform.system};
+    in
     {
-      imports = [
-        inputs.umbriel.nixosModules.default
-        inputs.noctalia.nixosModules.default
-        inputs.luciole.nixosModules.default
+      imports = [ inputs.pollen.nixosModules.pollen-login ];
+
+      # Compositor and its portal (nixpkgs module, Pollen's packages)
+      programs.umbriel = {
+        enable = true;
+        package = pollen.umbriel;
+        portalPackage = pollen.xdg-desktop-portal-umbriel;
+      };
+
+      # The Pollen session starts the shell and the authentication agent.
+      services.displayManager.sessionPackages = [ pollen.pollen-session ];
+      services.displayManager.defaultSession = "pollen";
+      systemd.packages = [ pollen.pollen-session ];
+
+      # Login screen, the only display manager.
+      services.displayManager.pollen-login.enable = true;
+
+      xdg.portal.configPackages = [ pollen.pollen-session ];
+      xdg.portal.extraPortals = [
+        pollen.pollen-desktop
+        pollen.luciole # Open/Save dialog
       ];
 
-      # File manager: Luciole, as default for folders and as the Open/Save
-      # dialog. Umbriel's portals.conf already prefers `luciole;gtk` for
-      # FileChooser, so registering the backend is all it needs.
-      programs.luciole.enable = true;
-      xdg.portal.extraPortals = [
-        inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
-      ];
       xdg.mime.defaultApplications."inode/directory" = "dev.noctalia.luciole.desktop";
       services.gvfs.enable = true; # trash, SFTP/SMB/WebDAV, mounted drives
+      services.udisks2.enable = true; # USB drives in Luciole
 
-      # Compositor (registers the Umbriel session + xdg-desktop-portal-umbriel)
-      programs.umbriel.enable = true;
-
-      # Shell — started by systemd once the graphical session is up.
-      programs.noctalia = {
-        enable = true;
-        package = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
-        systemd.enable = true;
-        recommendedServices.enable = true; # NM, bluetooth, upower, power profiles
-      };
-
-      # Greeter — nixpkgs module (the upstream noctalia-greeter repo is archived).
-      # This is the only display manager; it lists Umbriel from sessionPackages.
-      services.displayManager.noctalia-greeter = {
-        enable = true;
-        settings.keyboard.layout = "us";
-        cursorTheme = {
-          package = pkgs.bibata-cursors;
-          name = "Bibata-Modern-Ice";
-        };
-      };
-
+      # Unlocked at login; the login screen's PAM service follows this.
       services.gnome.gnome-keyring.enable = true;
-      security.pam.services.greetd.enableGnomeKeyring = true;
 
       fonts = {
         enableDefaultPackages = true;
@@ -55,14 +48,22 @@
         ];
       };
 
-      environment.systemPackages = with pkgs; [
+      environment.systemPackages = [
+        pollen.pollen-session
+        pollen.pollen-desktop
+        pollen.pollen-settings
+        pollen.pollen-greeter # lock screen
+        pollen.luciole
+        pollen.pollen-calc
+      ]
+      ++ (with pkgs; [
         kitty # Umbriel's default Mod+Return terminal
         bibata-cursors
         adwaita-icon-theme
         xdg-utils
         firefox
         moonfin # Jellyfin and Emby client
-      ];
+      ]);
 
       environment.sessionVariables.NIXOS_OZONE_WL = "1";
     };

@@ -23,7 +23,7 @@ modules/
               gaming.nix        -> gaming   (Steam, GameMode, MangoHud, ProtonPlus)
               printing-3d.nix   -> printing-3d (OrcaSlicer)
   users/      brandon.nix       -> brandon  (user + thin home-manager)
-  desktop/    desktop.nix       -> desktop  (Umbriel + Noctalia + greeter + Luciole)
+  desktop/    desktop.nix       -> desktop  (Pollen: compositor, shell, login screen, Luciole)
               apps.nix          -> desktop  (Loupe, mpv, Papers, Krita, Rnote + default apps)
               canopy.nix        -> desktop  (what the Canopy launcher/capture tool needs)
               flatpak.nix       -> desktop  (Flatpak with Flathub)
@@ -87,7 +87,7 @@ NixOS installer USB in UEFI mode, with Secure Boot off.
    ```
 
 7. After logging in: `gh auth login`, then `chezmoi init --apply https://github.com/DarkJaguar91/dotfiles.git`.
-   Turn on the charge limit in Noctalia's power tab.
+   Turn on the charge limit in Pollen's power tab.
 
 If you forgot step 5, boot the USB again, repeat steps 1 and 3, run the disko command
 with `--mode mount` (**not** `destroy`), and do step 5.
@@ -158,9 +158,9 @@ nix fmt                 # format; also `statix check` and `deadnix`
 - Disk: LUKS2 → BTRFS (`@root @home @nix @log @snapshots`), zstd:1, noatime, async discard. zram only.
 - Games: set the launch options in Steam to `gamemoderun mangohud %command%` to use
   GameMode and MangoHud.
-- Battery: the 80% charge limit is a switch in Noctalia's power tab. Turn it off
+- Battery: the 80% charge limit is a switch in Pollen's power tab. Turn it off
   for a full charge before a trip.
-- The noctalia-greeter upstream repo is archived; we use the nixpkgs module.
+- Pollen is built from my fork, and no binary cache has it, so updating it compiles it.
 
 [flake-parts]: https://flake.parts
 [import-tree]: https://github.com/vic/import-tree

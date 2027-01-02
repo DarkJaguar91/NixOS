@@ -12,7 +12,7 @@
         enable32Bit = true;
       };
 
-      # Noctalia's power tab talks to these; upower also reports peripheral batteries.
+      # Pollen's power settings talk to these; upower also reports peripheral batteries.
       services.power-profiles-daemon.enable = true;
       services.upower.enable = true;
 

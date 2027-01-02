@@ -36,24 +36,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Desktop (upstream flakes so we track main, not the nixpkgs snapshot)
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # My fork: touchscreen swipes, scrolling the overview by touch, and a pen fix.
-    # Umbriel, Luciole and the portal are now developed in noctalia-dev/pollen, and
-    # their old repos get no more changes. Switch to it once it has NixOS modules
-    # (discussion 30) and these are fixed there:
+    # Desktop: compositor, shell, settings, login and lock screen, file manager.
+    # My fork's combined branch: touchscreen swipes, scrolling the overview by touch,
+    # and a pen fix. Switch to github:noctalia-dev/pollen once these are in:
     # https://github.com/noctalia-dev/pollen/discussions/36
     # https://github.com/noctalia-dev/pollen/discussions/37
     # https://github.com/noctalia-dev/pollen/discussions/38
-    umbriel = {
-      url = "github:DarkJaguar91/umbriel?ref=feat/touch-combined";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    luciole = {
-      url = "github:noctalia-dev/luciole";
+    pollen = {
+      url = "github:DarkJaguar91/pollen?ref=feat/touch-combined";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

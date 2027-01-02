@@ -8,7 +8,7 @@
     let
       python = pkgs.python3.withPackages (ps: [ ps.pywayland ]);
 
-      # Umbriel carries both protocol files, so they always match the compositor.
+      # Pollen carries both protocol files, so they always match the compositor.
       protocols =
         pkgs.runCommand "keyboard-protocols"
           {
@@ -22,8 +22,8 @@
             python3 -m pywayland.scanner -o $out/keyboard_protocols -i \
               ${pkgs.wayland-scanner}/share/wayland/wayland.xml \
               ${pkgs.wayland-protocols}/share/wayland-protocols/unstable/text-input/text-input-unstable-v3.xml \
-              ${inputs.umbriel}/protocols/input-method-unstable-v2.xml \
-              ${inputs.umbriel}/protocols/virtual-keyboard-unstable-v1.xml
+              ${inputs.pollen}/umbriel/protocols/input-method-unstable-v2.xml \
+              ${inputs.pollen}/protocols/wayland/virtual-keyboard-unstable-v1.xml
             touch $out/keyboard_protocols/__init__.py
           '';
 
