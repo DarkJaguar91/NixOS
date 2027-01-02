@@ -26,6 +26,7 @@ modules/
   desktop/    desktop.nix       -> desktop  (Umbriel + Noctalia + greeter + Luciole)
               apps.nix          -> desktop  (Loupe, mpv, Papers, Krita, Rnote + default apps)
               canopy.nix        -> desktop  (what the Canopy launcher/capture tool needs)
+              flatpak.nix       -> desktop  (Flatpak with Flathub)
               claude-desktop.nix -> desktop (official .deb in an FHS environment)
   hosts/px13/ default.nix, disko.nix -> host-px13 + nixosConfigurations.px13 (laptop)
   hosts/darkjaguar/ default.nix, disko.nix -> host-darkjaguar + nixosConfigurations.darkjaguar (desktop)
