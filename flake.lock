@@ -173,11 +173,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798879344,
-        "narHash": "sha256-N+Ms1cPylXymcS2lxzPDyn/cjC96KCXNQBKtH3nfAn8=",
+        "lastModified": 1798915440,
+        "narHash": "sha256-2SWZ1rMNNOEj6q3yKqu4tMNa4IRP9gYsZm8odvnhPUs=",
         "owner": "DarkJaguar91",
         "repo": "pollen",
-        "rev": "2517de5d08b6672dc3bd725af73a13aeb75c0059",
+        "rev": "6485d62dca4f135cccef4e5db1a161cbf8a8a9f7",
         "type": "github"
       },
       "original": {
