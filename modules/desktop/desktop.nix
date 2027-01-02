@@ -64,6 +64,7 @@
         xdg-utils
         firefox
         moonfin # Jellyfin and Emby client
+        pear-desktop # YouTube Music
       ]);
 
       environment.sessionVariables.NIXOS_OZONE_WL = "1";
